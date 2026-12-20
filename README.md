@@ -1,17 +1,19 @@
+<p align="center"><img src="packaging/art/cover.png" alt="PixelBeam" width="640"></p>
+
 # PixelBeam
 
-ROM-ok megosztása retró kézikonzolok között helyi hálózaton.
+Share ROMs between retro handhelds over your local network.
 
-Kipróbálva: GamePi20 (RetroPie 4.8.12) és Anbernic (muOS 2606.0).
+Tested on a GamePi20 (RetroPie 4.8.12) and an Anbernic (muOS 2606.0).
 
-## Telepítés
+## Install
 
-Töltsd le a készülékhez illő csomagot a [Releases](../../releases) oldalról. Kell hozzá SSH a készüléken.
+Download the package for your device from [Releases](../../releases). You need SSH access to the device.
 
-| Készülék | Csomag | Felhasználó |
+| Device | Package | User |
 |---|---|---|
-| RetroPie | `pixelbeam-<verzió>-retropie-armv6.tar.gz` | `pi` |
-| muOS | `pixelbeam-<verzió>-muos-arm64.tar.gz` | `root` |
+| RetroPie | `pixelbeam-<version>-retropie-armv6.tar.gz` | `pi` |
+| muOS | `pixelbeam-<version>-muos-arm64.tar.gz` | `root` |
 
 ```sh
 scp pixelbeam-0.1.0-muos-arm64.tar.gz root@<IP>:/tmp/
@@ -19,18 +21,20 @@ ssh root@<IP>
 cd /tmp && tar -xzf pixelbeam-0.1.0-muos-arm64.tar.gz && sh pixelbeam-0.1.0-muos-arm64/install.sh
 ```
 
-RetroPie-n ugyanez, `pi` felhasználóval és a `retropie-armv6` csomaggal; utána indítsd újra az EmulationStationt.
+For RetroPie, do the same with the `pi` user and the `retropie-armv6` package, then restart EmulationStation.
 
-Indítás: RetroPie → Ports → PixelBeam; muOS → Applications → PixelBeam.
+Start it from: RetroPie → Ports → PixelBeam; muOS → Applications → PixelBeam.
 
-Forrásból, Windowsról: `scripts\deploy.ps1 -GamePiIP <IP> -AnbernicIP <IP>` (eltávolítás: `-Remove`).
+From source, on Windows: `scripts\deploy.ps1 -GamePiIP <IP> -AnbernicIP <IP>` (uninstall: `-Remove`).
 
-## Gombok
+## Buttons
 
-A: kiválaszt · B: vissza · X: átviteli sor · Y: szűrő · L/R: lapozás · Start: menü · Select+Start: kilépés
+A: select · B: back · X: transfer queue · Y: filter · L/R: page · Start: menu · Select+Start: quit
 
-## Hibaelhárítás
+The interface is available in English and Hungarian (menu → Language).
 
-- Nem látják egymást: legyen mindkettő ugyanazon a Wi-Fi-n; a routeren a kliensizoláció legyen kikapcsolva; vagy add meg kézzel a másik gép IP-címét.
-- Portok: 47800/udp (felderítés), 47801/tcp (átvitel).
-- Naplófájl: RetroPie `~/.config/pixelbeam/pixelbeam.log`, muOS `MUOS/application/PixelBeam/data/pixelbeam.log`.
+## Troubleshooting
+
+- The devices don't see each other: put both on the same Wi-Fi, turn off client isolation on the router, or add the other device by IP address.
+- Ports: 47800/udp (discovery), 47801/tcp (transfer).
+- Log file: RetroPie `~/.config/pixelbeam/pixelbeam.log`, muOS `MUOS/application/PixelBeam/data/pixelbeam.log`.

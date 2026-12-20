@@ -1,12 +1,12 @@
-# Dokumentáció és promptok (helyi)
+# Local docs and prompts
 docs/
 
-# Build kimenet
+# Build output
 dist/
 *.exe
 *.zip
 
-# Futásidejű adatok
+# Runtime data
 data/
 *.log
 *.part
@@ -16,7 +16,7 @@ data/
 *.out
 coverage.*
 
-# Szerkesztők / OS
+# Editors / OS
 .vscode/
 .idea/
 .DS_Store
