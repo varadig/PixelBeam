@@ -16,6 +16,7 @@ type ipEditor struct {
 	fresh  bool // the next digit replaces the field
 	key    int  // selected key of the keypad
 	done   func(string)
+	passed bool // the last digit moved on by itself
 }
 
 // The wide OK key is last, below the grid of three columns.
@@ -40,7 +41,7 @@ func newIPEditor(value string, done func(string)) *ipEditor {
 }
 
 func (e *ipEditor) move(field int) {
-	e.field, e.fresh = max(0, min(3, field)), true
+	e.field, e.fresh, e.passed = max(0, min(3, field)), true, false
 }
 
 func (e *ipEditor) digit(d string) {
@@ -56,6 +57,44 @@ func (e *ipEditor) digit(d string) {
 	// No further digit fits: go on by itself.
 	if n*10 > 255 && e.field < 3 {
 		e.move(e.field + 1)
+		e.passed = true
+	}
+}
+
+func (e *ipEditor) typed(_ *App, r rune) {
+	switch {
+	case r >= '0' && r <= '9':
+		e.passed = false
+		e.digit(string(r))
+	case r == '.' || r == ',' || r == ' ':
+		// A dot typed after a full field must not skip the next one.
+		if e.passed {
+			e.passed = false
+		} else {
+			e.move(e.field + 1)
+		}
+	}
+}
+
+func (e *ipEditor) edit(a *App, k Key) {
+	switch k {
+	case KeyLeft:
+		e.move(e.field - 1)
+	case KeyRight, KeyTab:
+		e.move(e.field + 1)
+	case KeyHome:
+		e.move(0)
+	case KeyEnd:
+		e.move(3)
+	case KeyBackspace:
+		e.passed = false
+		e.erase()
+	case KeyDelete:
+		e.fields[e.field], e.passed = "", false
+	case KeyEnter:
+		e.accept(a)
+	case KeyEscape:
+		a.pop()
 	}
 }
 
@@ -197,6 +236,9 @@ func (e *ipEditor) draw(a *App, c gfx.Canvas, _ time.Time) bool {
 }
 
 func (e *ipEditor) footer(a *App) string {
+	if a.Keyboard {
+		return a.hints("hEnter", "hEsc")
+	}
 	return a.hints("hSelect", "hField", "hDelete", "hBack")
 }
 

@@ -3,6 +3,7 @@ package ui
 
 import (
 	"context"
+	"slices"
 	"strings"
 	"time"
 
@@ -31,6 +32,9 @@ type Backend interface {
 	Send(ctx context.Context, peer discovery.Peer, pin string, ids []string) (int, error)
 	Uploads() []server.Upload
 	Retry(id int)
+	Cancel(id int)
+	CancelAll()
+	CancelUpload(peer, id string)
 	Config() config.Config
 	SetConfig(func(*config.Config)) error
 	Name() string
@@ -57,12 +61,15 @@ type App struct {
 	seen    map[string]bool // finished transfers already announced
 	body    int             // height available to the screen
 	hits    []hit           // clickable hints of the footer
+	held    holding
 
 	// OpenFolder shows a folder in the file manager; nil where there is none.
 	OpenFolder func(dir string) error
 	// RawPresses drains the raw button codes; nil where they are not known.
 	RawPresses func() []string
 	Version    string
+	Keyboard   bool // text can be typed
+	order      sortOrder
 	repeat     input.Repeater
 	now        time.Time
 	quit       bool
@@ -113,11 +120,12 @@ type offer struct {
 	from   string
 	games  []library.Game
 	answer chan bool
+	ctx    context.Context // done: nobody waits for the answer
 }
 
 // Accept is called by the server when a peer wants to send games.
 func (a *App) Accept(ctx context.Context, from string, games []library.Game) bool {
-	q := offer{from, games, make(chan bool, 1)}
+	q := offer{from, games, make(chan bool, 1), ctx}
 	select {
 	case a.offers <- q:
 	case <-ctx.Done():
@@ -193,12 +201,29 @@ func (a *App) Update(held input.Held, now time.Time) bool {
 		}
 		break
 	}
+	before := len(a.stack)
+	a.stack = slices.DeleteFunc(a.stack, func(s screen) bool {
+		o, ok := s.(*offerScreen)
+		return ok && o.offer.ctx.Err() != nil
+	})
+	a.dirty = a.dirty || len(a.stack) != before
 	_, testing := a.top().(*buttonTest)
 	if held[input.Start] && held[input.Select] && !testing {
 		return false
 	}
+	// A release is handled before the new presses, which may move the selection.
+	down := held[input.A] || a.held.mouse
+	if !down {
+		a.checkHold(false)
+	}
 	for _, b := range a.repeat.Update(held, now) {
+		if b == input.A && a.startHold(false) {
+			continue
+		}
 		a.Press(b)
+	}
+	if down {
+		a.checkHold(true)
 	}
 	if t, ok := a.top().(ticker); ok {
 		t.tick(a, now)
@@ -221,8 +246,9 @@ func (a *App) Press(b input.Button) {
 	_, typingIP := a.top().(*ipEditor)
 	_, offered := a.top().(*offerScreen)
 	_, testing := a.top().(*buttonTest)
+	_, busy := a.top().(*busyScreen)
 	switch {
-	case testing || asking || editing || typingIP || offered:
+	case testing || asking || editing || typingIP || offered || busy:
 	case b == input.X:
 		if _, ok := a.top().(*queueScreen); !ok {
 			a.push(&queueScreen{})

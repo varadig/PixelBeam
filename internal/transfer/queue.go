@@ -20,10 +20,14 @@ const (
 	Done
 	Skipped
 	Failed
+	Canceled
 )
 
+// errCanceled tells a cancel by the user from the app shutting down.
+var errCanceled = errors.New("canceled")
+
 func (s State) String() string {
-	return [...]string{"waiting", "running", "done", "skipped", "failed"}[s]
+	return [...]string{"waiting", "running", "done", "skipped", "failed", "canceled"}[s]
 }
 
 type Source struct {
@@ -58,6 +62,7 @@ type Item struct {
 	Warning string
 	Err     string
 	source  Source
+	stop    context.CancelCauseFunc // set while running
 }
 
 type Options struct {
@@ -119,11 +124,36 @@ func (q *Queue) Add(src Source, g library.Game) int {
 // Retry puts a failed or skipped item back in the queue.
 func (q *Queue) Retry(id int) {
 	q.update(id, func(it *Item) {
-		if it.State == Failed || it.State == Skipped {
+		if it.State == Failed || it.State == Skipped || it.State == Canceled {
 			it.State, it.Err = Waiting, ""
 		}
 	})
 	signal(q.wake)
+}
+
+// Cancel drops a waiting item and stops a running one, which changes its state
+// only once it has cleaned up.
+func (q *Queue) Cancel(id int) {
+	q.update(id, cancel)
+}
+
+// CancelAll cancels everything waiting or running.
+func (q *Queue) CancelAll() {
+	q.mu.Lock()
+	defer q.mu.Unlock()
+	for _, it := range q.items {
+		cancel(it)
+	}
+	signal(q.Changed)
+}
+
+func cancel(it *Item) {
+	switch {
+	case it.State == Waiting:
+		it.State = Canceled
+	case it.State == Running && it.stop != nil:
+		it.stop(errCanceled)
+	}
 }
 
 func (q *Queue) Items() []Item {
@@ -146,23 +176,24 @@ func (q *Queue) update(id int, f func(*Item)) {
 	}
 }
 
-func (q *Queue) next() (Item, bool) {
+func (q *Queue) next(ctx context.Context) (context.Context, Item, bool) {
 	q.mu.Lock()
 	defer q.mu.Unlock()
 	for _, it := range q.items {
 		if it.State == Waiting {
 			it.State = Running
+			ctx, it.stop = context.WithCancelCause(ctx)
 			signal(q.Changed)
-			return *it, true
+			return ctx, *it, true
 		}
 	}
-	return Item{}, false
+	return ctx, Item{}, false
 }
 
 // Run works through the queue until ctx is done.
 func (q *Queue) Run(ctx context.Context) {
 	for ctx.Err() == nil {
-		it, ok := q.next()
+		run, it, ok := q.next(ctx)
 		if !ok {
 			select {
 			case <-ctx.Done():
@@ -170,8 +201,13 @@ func (q *Queue) Run(ctx context.Context) {
 			}
 			continue
 		}
-		state, err := q.download(ctx, it)
+		state, err := q.download(run, it)
 		q.update(it.ID, func(it *Item) {
+			if state != Done && context.Cause(run) == errCanceled {
+				state, err = Canceled, nil
+			}
+			it.stop(nil)
+			it.stop = nil
 			it.State, it.Speed, it.ETA = state, 0, 0
 			if err != nil && !errors.Is(err, context.Canceled) {
 				it.Err = err.Error()

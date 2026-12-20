@@ -10,8 +10,11 @@ import (
 // The footer hints double as buttons.
 var hintButtons = map[string]input.Button{
 	"hSelect": input.A, "hGet": input.A, "hSend": input.A, "hRetry": input.A, "hOK": input.A,
+	"hCancel": input.B, "hStop": input.A, "hMark": input.A, "hDownload": input.Y, "hSendMarked": input.Y,
+	"hAll": input.Select, "hOpen": input.Right,
 	"hBack": input.B, "hQueue": input.X, "hDelete": input.X, "hMenu": input.Start,
 	"hFilter": input.Y, "hFolder": input.Y, "hField": input.R,
+	"hEnter": input.Start, "hEsc": input.B,
 }
 
 type hit struct {
@@ -63,6 +66,19 @@ func (a *App) Hover(x, y int) bool {
 
 // Click handles the primary mouse button at a point of the logical screen.
 func (a *App) Click(x, y int) {
+	a.MouseDown(x, y)
+	a.MouseUp()
+}
+
+// MouseUp ends a press of the primary button.
+func (a *App) MouseUp() {
+	if a.held.mouse {
+		a.checkHold(false)
+	}
+}
+
+// MouseDown is a press of the primary button; holding it on a row marks it.
+func (a *App) MouseDown(x, y int) {
 	switch {
 	case a.now.Before(a.splashUntil):
 	case y >= gfx.Height-footerH:
@@ -82,7 +98,7 @@ func (a *App) Click(x, y int) {
 		} else if e, ok := a.top().(*editor); ok {
 			e.click(x, y)
 			a.dirty = true
-		} else if a.Hover(x, y) {
+		} else if a.Hover(x, y) && !a.startHold(true) {
 			a.Press(input.A)
 		}
 	}

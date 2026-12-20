@@ -52,7 +52,7 @@ func TestSend(t *testing.T) {
 	s.until("library", func() bool { return len(systems.systems) == 1 })
 	s.press(input.A)
 	games := sender.top().(*gamesScreen)
-	list := games.visible(games.there(sender))
+	list := games.visible(games.there(sender), sortOrder{})
 	if len(list) != 2 || list[0].Title != "Send me" || !games.there(sender)[core.Key(list[1])] {
 		t.Fatal("the shared game is not marked", list)
 	}

@@ -47,6 +47,7 @@ type file struct {
 	remote library.File
 	dest   string
 	have   bool
+	fresh  bool // nothing was there, so a cancel may remove it
 }
 
 func (q *Queue) download(ctx context.Context, it Item) (State, error) {
@@ -118,16 +119,41 @@ func (q *Queue) download(ctx context.Context, it Item) (State, error) {
 		}
 	}
 
+	if ctx.Err() != nil {
+		return Failed, ctx.Err()
+	}
+	for i := range files {
+		_, err := os.Stat(files[i].dest)
+		files[i].fresh = errors.Is(err, fs.ErrNotExist)
+	}
+
 	// The main file goes last: without it a half copied game does not show up
 	// in the frontend.
 	for i := len(files) - 1; i >= 0; i-- {
 		if f := files[i]; !f.have {
 			if err := j.fetch(ctx, f); err != nil {
+				if context.Cause(ctx) == errCanceled {
+					discard(files)
+				}
 				return Failed, fmt.Errorf("%s: %w", f.remote.Path, err)
 			}
 		}
 	}
 	return Done, nil
+}
+
+// discard removes what a cancelled download has put on the card.
+func discard(files []file) {
+	for _, f := range files {
+		if f.have {
+			continue
+		}
+		os.Remove(f.dest + ".part")
+		os.Remove(f.dest + ".etag.part")
+		if f.fresh {
+			os.Remove(f.dest)
+		}
+	}
 }
 
 // rename moves the game out of the way of the existing one. The files of a

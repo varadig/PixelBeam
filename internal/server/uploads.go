@@ -54,8 +54,11 @@ type Upload struct {
 	Sent  int64
 	Total int64
 	State UploadState
-	files map[string]int64
-	last  time.Time
+	// Canceled: we stopped it; State is then UploadStopped.
+	Canceled bool
+	refuse   bool // the next request for it
+	files    map[string]int64
+	last     time.Time
 }
 
 func (s *Server) handleOffer(w http.ResponseWriter, r *http.Request) {
@@ -124,6 +127,7 @@ func (s *Server) Expect(peer string, ids []string) {
 		// A small game may be through before the reply reaches us.
 		if u.State != UploadRunning && u.State != UploadDone {
 			u.State, u.last = UploadWaiting, time.Now()
+			u.Canceled, u.refuse = false, false
 		}
 	}
 }
@@ -150,19 +154,33 @@ func (s *Server) Uploads() []Upload {
 	return out
 }
 
+// Cancel stops sending a game. The receiver's next request is refused, which it
+// does not retry; a later one is served again.
+func (s *Server) Cancel(peer, id string) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	for _, u := range s.uploads {
+		if u.Peer == peer && u.ID == id && u.State != UploadDone {
+			u.State, u.Canceled, u.refuse, u.last = UploadStopped, true, true, time.Now()
+		}
+	}
+}
+
 type counter struct {
 	http.ResponseWriter
-	add func(int)
+	add func(int) bool
 }
 
 func (c counter) Write(p []byte) (int, error) {
 	n, err := c.ResponseWriter.Write(p)
-	c.add(n)
+	if !c.add(n) && err == nil {
+		err = errors.New("canceled")
+	}
 	return n, err
 }
 
-// track counts the bytes of one file request.
-func (s *Server) track(w http.ResponseWriter, r *http.Request, id, file string) http.ResponseWriter {
+// track counts the bytes of one file request; false: the upload was cancelled.
+func (s *Server) track(w http.ResponseWriter, r *http.Request, id, file string) (http.ResponseWriter, bool) {
 	peer, _, _ := net.SplitHostPort(r.RemoteAddr)
 	var from int64
 	if v, ok := strings.CutPrefix(r.Header.Get("Range"), "bytes="); ok {
@@ -170,6 +188,12 @@ func (s *Server) track(w http.ResponseWriter, r *http.Request, id, file string) 
 	}
 	s.mu.Lock()
 	u := s.upload(peer, id)
+	if u.refuse {
+		u.refuse = false
+		s.mu.Unlock()
+		return nil, false
+	}
+	u.Canceled = false
 	if u.State == UploadDone {
 		u.files = map[string]int64{}
 	}
@@ -177,13 +201,17 @@ func (s *Server) track(w http.ResponseWriter, r *http.Request, id, file string) 
 	u.files[file] = from
 	u.count()
 	s.mu.Unlock()
-	return counter{w, func(n int) {
+	return counter{w, func(n int) bool {
 		s.mu.Lock()
 		defer s.mu.Unlock()
+		if u.Canceled {
+			return false
+		}
 		u.files[file] += int64(n)
 		u.last = time.Now()
 		u.count()
-	}}
+		return true
+	}}, true
 }
 
 func (u *Upload) count() {

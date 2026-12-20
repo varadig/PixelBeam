@@ -31,12 +31,14 @@ type Game struct {
 type Options struct {
 	Folders    map[string][]string // system id -> folder names of this platform
 	Extensions map[string][]string // system id -> extensions, overriding the table
+	noPrograms bool
 }
 
 var (
 	skipDirs  = []string{"media", "images", "videos", "downloaded_images", "downloaded_media"}
 	skipExts  = []string{".txt", ".xml", ".srm", ".sav", ".part", ".mcd"}
 	skipRoots = []string{"ports"} // launch scripts and their data, not ROMs
+	programs  = []string{".bat", ".cmd", ".com", ".exe", ".msi", ".ps1", ".vbs", ".scr", ".lnk", ".sh"}
 )
 
 type entry struct {
@@ -48,6 +50,7 @@ type entry struct {
 type folder struct {
 	dir     string
 	exts    []string // empty: every file is a game
+	skip    []string
 	entries []entry
 	byName  map[string]int // lower-case rel -> index
 	claimed map[int]bool
@@ -91,6 +94,9 @@ func Scan(roots []string, o Options) ([]Game, []string) {
 
 func scanFolder(dir, name, id string, o Options) ([]Game, []string) {
 	f := &folder{dir: dir, exts: o.Extensions[id], byName: map[string]int{}, claimed: map[int]bool{}}
+	if o.noPrograms {
+		f.skip = programs
+	}
 	if len(f.exts) == 0 {
 		s, _ := systems.Get(id)
 		f.exts = s.Extensions
@@ -109,7 +115,7 @@ func sortGames(games []Game) {
 		if c := strings.Compare(a.System, b.System); c != 0 {
 			return c
 		}
-		if c := strings.Compare(sortKey(a.Title), sortKey(b.Title)); c != 0 {
+		if c := strings.Compare(SortKey(a.Title), SortKey(b.Title)); c != 0 {
 			return c
 		}
 		return strings.Compare(a.ID, b.ID)
@@ -136,10 +142,10 @@ func aliasLinks(root string, dirs []os.DirEntry) map[string]bool {
 	return out
 }
 
-// sortKey files accented letters under their base letter instead of after "z".
+// SortKey files accented letters under their base letter instead of after "z".
 var unaccent = strings.NewReplacer("á", "a", "é", "e", "í", "i", "ó", "o", "ö", "o", "ő", "o", "ú", "u", "ü", "u", "ű", "u")
 
-func sortKey(title string) string { return unaccent.Replace(strings.ToLower(title)) }
+func SortKey(title string) string { return unaccent.Replace(strings.ToLower(title)) }
 
 // read lists the files below rel. Symlinked subfolders are not followed.
 func (f *folder) read(rel string) []string {
@@ -162,7 +168,7 @@ func (f *folder) read(rel string) []string {
 			continue
 		}
 		ext := path.Ext(lower)
-		if slices.Contains(skipExts, ext) || strings.HasPrefix(ext, ".state") || isSaveSlot(ext) {
+		if slices.Contains(skipExts, ext) || slices.Contains(f.skip, ext) || strings.HasPrefix(ext, ".state") || isSaveSlot(ext) {
 			continue
 		}
 		info, err := os.Stat(filepath.Join(f.dir, filepath.FromSlash(p)))

@@ -23,6 +23,8 @@ type job struct {
 	eta         time.Duration
 	note        string
 	dir         string // where a download goes
+
+	peer, upload string // of an upload, for stopping
 }
 
 func (a *App) jobs() []job {
@@ -34,7 +36,7 @@ func (a *App) jobs() []job {
 		})
 	}
 	for _, u := range a.backend.Uploads() {
-		j := job{out: true, title: u.Title, done: u.Sent, total: u.Total}
+		j := job{out: true, title: u.Title, done: u.Sent, total: u.Total, peer: u.Peer, upload: u.ID}
 		switch u.State {
 		case server.UploadWaiting:
 			j.state = transfer.Waiting
@@ -44,6 +46,9 @@ func (a *App) jobs() []job {
 			j.state = transfer.Done
 		case server.UploadStopped:
 			j.state, j.note = transfer.Failed, a.tr("interrupted")
+			if u.Canceled {
+				j.state, j.note = transfer.Canceled, ""
+			}
 		}
 		out = append(out, j)
 	}

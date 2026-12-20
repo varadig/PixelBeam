@@ -23,8 +23,10 @@ type ShareReport struct {
 }
 
 // ScanShares returns the games of the shared folders and a report for each.
-// Unlike Scan it leaves unknown folders out: a shared disk holds other files too.
+// Unlike Scan it leaves unknown folders and programs out: a shared disk holds
+// other files too.
 func ScanShares(shares []Share, o Options) ([]Game, []ShareReport, []string) {
+	o.noPrograms = true
 	games := []Game{}
 	reports := make([]ShareReport, len(shares))
 	var warnings []string

@@ -53,7 +53,11 @@ For RetroPie, do the same with the `pi` user and the `retropie-armv6` package, t
 
 Start it from: RetroPie → Ports → PixelBeam; muOS → Applications → PixelBeam.
 
+Build and deploy scripts are in `build/`: `.ps1` for Windows, `.sh` for macOS, for example `build\build-windows.ps1` or `sh build/deploy-muos.sh`. There is no native macOS build yet.
+
 From source, on Windows: `scripts\deploy.ps1 -GamePiIP <IP> -AnbernicIP <IP>` (uninstall: `-Remove`).
+
+On a PC the device name, PIN and IP address can be typed on the keyboard: Enter accepts, Esc cancels.
 
 ## Without a network (Bluetooth)
 
@@ -76,18 +80,23 @@ cd /tmp && tar -xzf pixelbeam-<version>-server-armv5.tar.gz && sh pixelbeam-<ver
 The installer prints the address of the web interface (port 47802) and the password of `admin`. There you choose:
 
 - Shared folders: a ROM folder with a subfolder per system, or a single system's folder. If its name does not tell the system, pick it from the list. Folders of unknown systems are not shared.
+- Programs (`.bat`, `.cmd`, `.exe`, `.sh` and the like) are never listed, not even in DOS folders: pack DOS games as `.zip` or `.dosz`.
 - Games sent to this server: the folder that receives what devices send. Off by default.
 - Name and PIN mode.
 
-Open ports 47800/udp, 47801/tcp and 47802/tcp if the machine has a firewall. A server on another subnet is not found by itself: add it on the device by IP address.
+Open ports 47800/udp, 47801/tcp and 47802/tcp if the machine has a firewall. A server on another subnet is not found by itself: add it on the device by IP address. The address is remembered (`savedPeers` in `config.json`; remove the entry there to forget it).
 
 The web interface is plain HTTP: keep it on your home network. Uninstall with `sh install.sh remove`. On Alt-F the service survives a reboot only if Alt-F's settings are stored on a disk.
 
 ## Buttons
 
-A: select · B: back · X: transfer queue · Y: filter · L/R: page · Start: menu · Select+Start: quit
+A: select · B: back · X: transfer queue · Y: sort and filter (name, size, extension, missing only) · L/R: page · Start: menu · Select+Start: quit
 
 In a window: arrows, Enter/Z = A, Esc/X = B, A = X, S = Y, PageUp/PageDown = L/R, Tab/F1 = Start, Shift = Select, F11 = full screen. Gamepads work too (bottom button = A).
+
+To fetch or send several things at once, hold A (or the mouse button) on a row: checkboxes appear. A marks systems, games or whole subfolders, Right opens a subfolder, Select marks everything, Y starts the transfer of what is marked, B cancels. Games the other side already has are left out, and the folder structure is kept.
+
+Everything that takes time can be stopped: A on a running or waiting line of the Transfers screen stops that one or all of them (the half downloaded files are removed), a conflict question offers to stop all downloads, and B gives up waiting for an offer, a Bluetooth search, a connection or a game list.
 
 Mouse: click a row or a hint at the bottom, right click = back, wheel = up/down. To see the downloaded games, use menu → Open download folder, or Y on a transfer. They go into the system's folder under the ROM folder, e.g. `%USERPROFILE%\PixelBeam\roms\snes`.
 

@@ -283,7 +283,12 @@ func (s *Server) handleFile(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/octet-stream")
 	if r.Method == http.MethodGet {
 		q := r.URL.Query()
-		w = s.track(w, r, q.Get("game"), q.Get("file"))
+		tracked, ok := s.track(w, r, q.Get("game"), q.Get("file"))
+		if !ok {
+			http.Error(w, "canceled by the other device", http.StatusGone)
+			return
+		}
+		w = tracked
 	}
 	http.ServeContent(w, r, "", info.ModTime(), file)
 }

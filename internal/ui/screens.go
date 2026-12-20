@@ -1,8 +1,11 @@
 package ui
 
 import (
+	"context"
 	"errors"
 	"fmt"
+	"image/color"
+	"path"
 	"slices"
 	"strings"
 	"time"
@@ -11,7 +14,6 @@ import (
 	"pixelbeam/internal/core"
 	"pixelbeam/internal/discovery"
 	"pixelbeam/internal/library"
-	"pixelbeam/internal/server"
 	"pixelbeam/internal/systems"
 	"pixelbeam/internal/transfer"
 	"pixelbeam/internal/ui/gfx"
@@ -23,9 +25,8 @@ const pageRows = bodyH / rowH
 // ---- peers
 
 type peersScreen struct {
-	list      list
-	lastIP    string
-	searching bool // Bluetooth
+	list   list
+	lastIP string
 }
 
 // actions are the rows below the devices.
@@ -38,14 +39,9 @@ func (a *App) actions() []string {
 }
 
 func (s *peersScreen) searchBluetooth(a *App) {
-	if s.searching {
-		return
-	}
-	s.searching = true
-	a.run(func() func() {
-		n, err := a.backend.SearchBluetooth(a.ctx)
+	a.task(a.tr("btSearching"), func(ctx context.Context) func() {
+		n, err := a.backend.SearchBluetooth(ctx)
 		return func() {
-			s.searching = false
 			switch {
 			case err != nil:
 				a.push(&errorScreen{err.Error()})
@@ -56,7 +52,7 @@ func (s *peersScreen) searchBluetooth(a *App) {
 				a.notify(fmt.Sprintf("%s: %d", a.tr("btFound"), n))
 			}
 		}
-	})
+	}, nil)
 }
 
 func (s *peersScreen) header(a *App) string { return "PixelBeam" }
@@ -92,14 +88,14 @@ func (a *App) addByIP(value string, keep func(string)) {
 	}
 	a.push(newIPEditor(value, func(v string) {
 		keep(v)
-		a.run(func() func() {
-			_, err := a.backend.AddPeer(a.ctx, v)
+		a.task(a.tr("connecting"), func(ctx context.Context) func() {
+			_, err := a.backend.AddPeer(ctx, v)
 			return func() {
 				if err != nil {
 					a.push(&errorScreen{err.Error()})
 				}
 			}
-		})
+		}, nil)
 	}))
 }
 
@@ -121,11 +117,7 @@ func (s *peersScreen) draw(a *App, c gfx.Canvas, now time.Time) bool {
 	}
 	scrolls := s.list.draw(c, y, bodyTop+a.body-y, n, func(i int) row {
 		if i >= len(peers) {
-			key := actions[i-len(peers)]
-			if key == "btSearch" && s.searching {
-				key = "btSearching"
-			}
-			return row{text: a.tr(key)}
+			return row{text: a.tr(actions[i-len(peers)])}
 		}
 		p := peers[i]
 		return row{
@@ -133,7 +125,7 @@ func (s *peersScreen) draw(a *App, c gfx.Canvas, now time.Time) bool {
 			right: fmt.Sprintf("%s · %d %s", via(p), p.Games, a.tr("games")),
 		}
 	}, now)
-	return scrolls || searching || s.searching
+	return scrolls || searching
 }
 
 // ---- direction
@@ -190,13 +182,22 @@ type systemsScreen struct {
 	systems []systemCount
 	send    bool // list our games, to send them
 	theirs  map[string]bool
+	marked  marks // nil: not marking
+	cancel  context.CancelFunc
 }
+
+func (s *systemsScreen) canHold() bool { return s.marked == nil && !s.loading && len(s.systems) > 0 }
+
+func (s *systemsScreen) hold(a *App) { s.marked = marks{s.systems[s.list.sel].id: true} }
 
 func (s *systemsScreen) load(a *App) {
 	s.loading = true
 	src := s.src
+	ctx, cancel := context.WithCancel(a.ctx)
+	s.cancel = cancel
 	a.run(func() func() {
-		games, err := a.backend.RemoteGames(a.ctx, src)
+		defer cancel()
+		games, err := a.backend.RemoteGames(ctx, src)
 		return func() { s.loaded(a, games, err) }
 	})
 }
@@ -248,18 +249,72 @@ func (s *systemsScreen) loaded(a *App, games []library.Game, err error) {
 }
 
 func (s *systemsScreen) header(a *App) string {
+	if s.marked != nil {
+		return fmt.Sprintf("%s: %d", a.tr("marked"), len(s.marked))
+	}
 	if s.send {
 		return a.tr("sendTo") + ": " + s.peer.Name
 	}
 	return s.peer.Name
 }
 
-func (s *systemsScreen) footer(a *App) string { return a.hints("hSelect", "hBack", "hQueue") }
+func (s *systemsScreen) footer(a *App) string {
+	switch {
+	case s.loading:
+		return a.hints("hCancel")
+	case s.marked == nil:
+		return a.hints("hSelect", "hHold", "hBack", "hQueue")
+	case s.send:
+		return a.hints("hMark", "hSendMarked", "hAll", "hCancel")
+	}
+	return a.hints("hMark", "hDownload", "hAll", "hCancel")
+}
+
+// pressMarking handles the buttons of the checkbox mode.
+func (s *systemsScreen) pressMarking(a *App, b input.Button) {
+	switch b {
+	case input.B:
+		s.marked = nil
+	case input.A:
+		id := s.systems[s.list.sel].id
+		if s.marked[id] {
+			delete(s.marked, id)
+		} else {
+			s.marked[id] = true
+		}
+	case input.Select:
+		if len(s.marked) == len(s.systems) {
+			clear(s.marked)
+			return
+		}
+		for _, x := range s.systems {
+			s.marked[x.id] = true
+		}
+	case input.Y:
+		var games []library.Game
+		for _, x := range s.systems {
+			if s.marked[x.id] {
+				games = append(games, x.games...)
+			}
+		}
+		if len(games) == 0 {
+			a.notify(a.tr("noneMarked"))
+			return
+		}
+		a.take(&gamesScreen{peer: s.peer, src: s.src, send: s.send, theirs: s.theirs, offered: map[string]bool{}}, games)
+		s.marked = nil
+	}
+}
 
 func (s *systemsScreen) press(a *App, b input.Button) {
 	s.list.press(b, len(s.systems), pageRows, a.now)
 	switch {
+	case s.marked != nil:
+		s.pressMarking(a, b)
 	case b == input.B:
+		if s.loading {
+			s.cancel()
+		}
 		a.pop()
 	case b == input.A && s.list.sel < len(s.systems):
 		a.push(&gamesScreen{peer: s.peer, src: s.src, send: s.send, theirs: s.theirs, system: s.systems[s.list.sel], offered: map[string]bool{}})
@@ -277,7 +332,11 @@ func (s *systemsScreen) draw(a *App, c gfx.Canvas, now time.Time) bool {
 	}
 	return s.list.draw(c, bodyTop, a.body, len(s.systems), func(i int) row {
 		x := s.systems[i]
-		return row{icon: gfx.Folder, iconColor: gfx.Accent, text: x.name, right: fmt.Sprint(len(x.games))}
+		r := row{icon: gfx.Folder, iconColor: gfx.Accent, text: x.name, right: fmt.Sprint(len(x.games))}
+		if s.marked != nil {
+			r.icon, r.iconColor = box(s.marked[x.id])
+		}
+		return r
 	}, now)
 }
 
@@ -292,6 +351,59 @@ type gamesScreen struct {
 	send    bool
 	theirs  map[string]bool // what the peer has, when sending
 	offered map[string]bool
+
+	dir    string // the subfolder shown, "" for the system folder
+	marked marks  // nil: not marking; shared with the subfolders opened while marking
+	// marking was started on this screen, so B cancels it instead of going back
+	markRoot bool
+
+	filter  filter
+	shown   []library.Game
+	entries []entry
+	key     visibleKey
+	cached  bool
+}
+
+// free tells whether the receiving side still lacks the game.
+func (s *gamesScreen) free(g library.Game, there map[string]bool) bool {
+	return !there[core.Key(g)] && !(s.send && s.offered[g.ID])
+}
+
+// under returns the games of a row that can be marked.
+func (s *gamesScreen) under(e entry, there map[string]bool) []library.Game {
+	if e.up {
+		return nil
+	}
+	games := e.games
+	if e.folder == "" {
+		games = []library.Game{e.game}
+	}
+	return slices.DeleteFunc(slices.Clone(games), func(g library.Game) bool { return !s.free(g, there) })
+}
+
+// toggle marks the games, or unmarks them if all are marked already.
+func (s *gamesScreen) toggle(games []library.Game) {
+	all := !slices.ContainsFunc(games, func(g library.Game) bool { return !s.marked[g.ID] })
+	for _, g := range games {
+		if all {
+			delete(s.marked, g.ID)
+		} else {
+			s.marked[g.ID] = true
+		}
+	}
+}
+
+func (s *gamesScreen) canHold() bool { return s.marked == nil && s.list.sel < len(s.entries) && !s.entries[s.list.sel].up }
+
+func (s *gamesScreen) hold(a *App) {
+	s.marked, s.markRoot = marks{}, true
+	s.toggle(s.under(s.entries[s.list.sel], s.there(a)))
+}
+
+func (s *gamesScreen) open(a *App, folder string) {
+	child := *s
+	child.dir, child.list, child.cached, child.markRoot = folder, list{moved: a.now}, false, false
+	a.push(&child)
 }
 
 // owned holds the keys of the local games.
@@ -311,90 +423,129 @@ func (s *gamesScreen) there(a *App) map[string]bool {
 	return a.owned()
 }
 
-func (s *gamesScreen) visible(owned map[string]bool) []library.Game {
-	if !s.missing {
-		return s.system.games
+func (s *gamesScreen) header(a *App) string {
+	if s.marked != nil {
+		return fmt.Sprintf("%s: %d", a.tr("marked"), len(s.marked))
 	}
-	var out []library.Game
-	for _, g := range s.system.games {
-		if !owned[core.Key(g)] {
-			out = append(out, g)
-		}
+	out := s.system.name
+	if s.dir != "" {
+		out += "/" + s.dir
+	}
+	if s.missing {
+		out += " – " + a.tr("missingOnly")
+	}
+	if s.filter != (filter{}) {
+		out += " – " + a.tr("filtered")
 	}
 	return out
 }
 
-func (s *gamesScreen) header(a *App) string {
-	if s.missing {
-		return s.system.name + " – " + a.tr("missingOnly")
-	}
-	return s.system.name
-}
-
 func (s *gamesScreen) footer(a *App) string {
-	do := "hGet"
+	do, marked := "hGet", "hDownload"
 	if s.send {
-		do = "hSend"
+		do, marked = "hSend", "hSendMarked"
 	}
-	return a.hints(do, "hBack", "hQueue", "hFilter")
+	if s.marked == nil {
+		return a.hints(do, "hHold", "hBack", "hFilter")
+	}
+	if slices.ContainsFunc(s.entries, func(e entry) bool { return e.folder != "" }) {
+		return a.hints("hMark", "hOpen", marked, "hAll", "hCancel")
+	}
+	return a.hints("hMark", marked, "hAll", "hCancel")
 }
 
 func (s *gamesScreen) press(a *App, b input.Button) {
-	owned := s.there(a)
-	games := s.visible(owned)
-	s.list.press(b, len(games), s.rows(), a.now)
+	there := s.there(a)
+	s.visible(there, a.order)
+	s.list.press(b, len(s.entries), s.page(), a.now)
+	var e *entry
+	if s.list.sel < len(s.entries) {
+		e = &s.entries[s.list.sel]
+	}
+	if e != nil && e.up && b == input.A {
+		a.pop()
+		return
+	}
+	if s.marked != nil {
+		s.pressMarking(a, b, e, there)
+		return
+	}
 	switch b {
 	case input.B:
 		a.pop()
 	case input.Y:
-		s.missing = !s.missing
-		s.list = list{moved: a.now}
+		a.push(&viewScreen{games: s})
 	case input.A:
-		if s.list.sel >= len(games) {
-			return
-		}
-		g := games[s.list.sel]
-		if owned[core.Key(g)] {
+		switch {
+		case e == nil:
+		case e.folder != "":
+			s.open(a, e.folder)
+		case there[core.Key(e.game)]:
 			key := "owned"
 			if s.send {
 				key = "theyHave"
 			}
 			a.notify(a.tr(key))
-			return
+		case s.send:
+			a.offer(s, []library.Game{e.game})
+		default:
+			a.backend.Enqueue(s.src, e.game)
+			a.notify(a.tr("queued"))
 		}
-		if s.send {
-			s.offer(a, g)
-			return
-		}
-		a.backend.Enqueue(s.src, g)
-		a.notify(a.tr("queued"))
 	}
 }
 
-func (s *gamesScreen) offer(a *App, g library.Game) {
-	s.offered[g.ID] = true
-	a.notify(a.tr("offering"))
-	peer, pin := s.peer, s.src.PIN
-	a.run(func() func() {
-		n, err := a.backend.Send(a.ctx, peer, pin, []string{g.ID})
-		return func() {
-			switch {
-			case errors.Is(err, server.ErrDeclined):
-				delete(s.offered, g.ID)
-				a.notify(a.tr("declined"))
-			case err != nil:
-				delete(s.offered, g.ID)
-				a.push(&errorScreen{err.Error()})
-			case n == 0:
-				a.notify(a.tr("theyHave"))
-			default:
-				a.notify(a.tr("sending"))
+func (s *gamesScreen) pressMarking(a *App, b input.Button, e *entry, there map[string]bool) {
+	switch b {
+	case input.B:
+		if s.markRoot {
+			s.marked, s.markRoot = nil, false
+		} else {
+			a.pop()
+		}
+	case input.A:
+		if e != nil {
+			s.toggle(s.under(*e, there))
+		}
+	case input.Right:
+		if e != nil && e.folder != "" {
+			s.open(a, e.folder)
+		}
+	case input.Select:
+		var all []library.Game
+		for _, e := range s.entries {
+			all = append(all, s.under(e, there)...)
+		}
+		s.toggle(all)
+	case input.Y:
+		var games []library.Game
+		for _, g := range s.system.games {
+			if s.marked[g.ID] {
+				games = append(games, g)
 			}
 		}
-	})
+		if len(games) == 0 {
+			a.notify(a.tr("noneMarked"))
+			return
+		}
+		a.take(s, games)
+		// Back to where the marking started; every screen on the way leaves the mode.
+		for {
+			x, ok := a.top().(*gamesScreen)
+			if !ok {
+				return
+			}
+			root := x.markRoot
+			x.marked, x.markRoot = nil, false
+			if root {
+				return
+			}
+			a.pop()
+		}
+	}
 }
 
-func (s *gamesScreen) rows() int {
+func (s *gamesScreen) page() int {
 	if s.system.id == "arcade" {
 		return pageRows - 1
 	}
@@ -409,10 +560,13 @@ func (s *gamesScreen) draw(a *App, c gfx.Canvas, now time.Time) bool {
 		y += rowH
 	}
 	owned := s.there(a)
-	games := s.visible(owned)
-	if len(games) == 0 {
-		c.Text(12, y+28, gfx.Width-24, 0, a.tr("allOwned"), gfx.Regular, gfx.Muted)
-		return false
+	s.visible(owned, a.order)
+	if len(s.entries) == 1 {
+		key := "allOwned"
+		if s.filter != (filter{}) {
+			key = "noMatch"
+		}
+		c.Text(12, y+rowH+28, gfx.Width-24, 0, a.tr(key), gfx.Regular, gfx.Muted)
 	}
 	queued := map[string]bool{}
 	for _, it := range a.backend.Items() {
@@ -420,9 +574,37 @@ func (s *gamesScreen) draw(a *App, c gfx.Canvas, now time.Time) bool {
 			queued[it.Game.ID] = true
 		}
 	}
-	return s.list.draw(c, y, bodyTop+a.body-y, len(games), func(i int) row {
-		g := games[i]
+	return s.list.draw(c, y, bodyTop+a.body-y, len(s.entries), func(i int) row {
+		e := s.entries[i]
+		if e.up {
+			return row{icon: gfx.Folder, iconColor: gfx.Accent, text: ".."}
+		}
+		if e.folder != "" {
+			r := row{icon: gfx.Folder, iconColor: gfx.Accent, text: path.Base(e.folder) + "/", right: fmt.Sprint(len(e.games))}
+			if s.marked != nil {
+				free := s.under(e, owned)
+				n := 0
+				for _, g := range free {
+					if s.marked[g.ID] {
+						n++
+					}
+				}
+				switch {
+				case len(free) == 0:
+					r.icon, r.iconColor = gfx.Check, gfx.Muted
+				case n > 0 && n < len(free):
+					r.icon, r.iconColor = gfx.BoxPart, gfx.Accent
+				default:
+					r.icon, r.iconColor = box(n > 0)
+				}
+			}
+			return r
+		}
+		g := e.game
 		r := row{text: g.Title, right: size(g.TotalSize)}
+		if a.order.by == byExt {
+			r.right = ext(g) + " · " + r.right
+		}
 		switch {
 		case owned[core.Key(g)]:
 			r.icon, r.iconColor = gfx.Check, gfx.Good
@@ -431,8 +613,23 @@ func (s *gamesScreen) draw(a *App, c gfx.Canvas, now time.Time) bool {
 		case !s.send && queued[g.ID]:
 			r.icon, r.iconColor = gfx.Download, gfx.Accent
 		}
+		if s.marked != nil {
+			switch {
+			case owned[core.Key(g)]:
+				r.iconColor = gfx.Muted
+			case s.free(g, owned):
+				r.icon, r.iconColor = box(s.marked[g.ID])
+			}
+		}
 		return r
 	}, now)
+}
+
+func box(on bool) (gfx.Icon, color.RGBA) {
+	if on {
+		return gfx.BoxOn, gfx.Accent
+	}
+	return gfx.Box, gfx.Muted
 }
 
 // ---- queue
@@ -442,10 +639,14 @@ type queueScreen struct{ list list }
 func (s *queueScreen) header(a *App) string { return a.tr("queue") }
 
 func (s *queueScreen) footer(a *App) string {
-	if a.OpenFolder != nil {
-		return a.hints("hRetry", "hBack", "hFolder")
+	do := "hRetry"
+	if jobs := a.jobs(); s.list.sel < len(jobs) && jobs[s.list.sel].pending() {
+		do = "hStop"
 	}
-	return a.hints("hRetry", "hBack")
+	if a.OpenFolder != nil {
+		return a.hints(do, "hBack", "hFolder")
+	}
+	return a.hints(do, "hBack")
 }
 
 func (s *queueScreen) press(a *App, b input.Button) {
@@ -454,6 +655,8 @@ func (s *queueScreen) press(a *App, b input.Button) {
 	switch {
 	case b == input.B || b == input.X:
 		a.pop()
+	case b == input.A && s.list.sel < len(jobs) && jobs[s.list.sel].pending():
+		a.push(&stopScreen{job: jobs[s.list.sel]})
 	case b == input.A && s.list.sel < len(jobs) && !jobs[s.list.sel].out:
 		a.backend.Retry(jobs[s.list.sel].id)
 	case b == input.Y && s.list.sel < len(jobs) && jobs[s.list.sel].dir != "":
@@ -484,6 +687,8 @@ func (s *queueScreen) draw(a *App, c gfx.Canvas, now time.Time) bool {
 			r.iconColor, r.right = gfx.Good, a.tr("done")
 		case transfer.Skipped:
 			r.right = a.tr("skipped")
+		case transfer.Canceled:
+			r.right = a.tr("canceled")
 		case transfer.Failed:
 			r.icon, r.iconColor, r.right = gfx.Warning, gfx.Bad, a.tr("failed")
 		}
@@ -557,7 +762,7 @@ type confirmScreen struct {
 var decisions = []struct {
 	key string
 	d   transfer.Decision
-}{{"skip", transfer.Skip}, {"rename", transfer.Rename}, {"overwrite", transfer.Overwrite}}
+}{{"skip", transfer.Skip}, {"rename", transfer.Rename}, {"overwrite", transfer.Overwrite}, {"stopAll", transfer.Skip}}
 
 func (s *confirmScreen) header(a *App) string { return a.tr("conflict") }
 
@@ -569,6 +774,9 @@ func (s *confirmScreen) press(a *App, b input.Button) {
 	switch b {
 	case input.A:
 		d = decisions[s.list.sel].d
+		if decisions[s.list.sel].key == "stopAll" {
+			a.backend.CancelAll()
+		}
 	case input.B:
 	default:
 		return
@@ -582,7 +790,7 @@ func (s *confirmScreen) draw(a *App, c gfx.Canvas, now time.Time) bool {
 	x := s.ask.conflict
 	c.Text(12, 30, gfx.Width-24, 0, x.Game.Title, gfx.Bold, gfx.Foreground)
 	c.Text(12, 52, gfx.Width-24, 0, fmt.Sprintf("%s: %s   %s: %s", a.tr("here"), size(x.Have), a.tr("there"), size(x.New)), gfx.Regular, gfx.Muted)
-	return s.list.draw(c, 88, 3*rowH, len(decisions), func(i int) row { return row{text: a.tr(decisions[i].key)} }, now)
+	return s.list.draw(c, 88, len(decisions)*rowH, len(decisions), func(i int) row { return row{text: a.tr(decisions[i].key)} }, now)
 }
 
 // ---- menu

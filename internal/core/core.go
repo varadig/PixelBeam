@@ -32,6 +32,8 @@ import (
 
 var ErrPIN = errors.New("the other device asks for a PIN")
 
+const reconnectInterval = 10 * time.Second
+
 type Config = config.Config
 
 type Options struct {
@@ -175,6 +177,9 @@ func (c *Core) Start(ctx context.Context) <-chan error {
 			failed <- fmt.Errorf("discovery: %w", err)
 		}
 	}()
+	for _, s := range c.Config().SavedPeers {
+		go c.reconnect(ctx, s.Addr)
+	}
 	go c.Queue.Run(ctx)
 	go c.watchQueue(ctx)
 	return failed
@@ -361,7 +366,43 @@ func (c *Core) beacon() discovery.Beacon {
 
 func (c *Core) AddPeer(ctx context.Context, addr string) (discovery.Peer, error) {
 	port, _ := c.Ports()
-	return c.Peers.AddManual(ctx, addr, port)
+	p, err := c.Peers.AddManual(ctx, addr, port)
+	// Bluetooth devices are kept in BluetoothPeers.
+	if err != nil || bt.Is(addr) {
+		return p, err
+	}
+	if err := c.savePeer(config.SavedPeer{Addr: addr, ID: p.ID}); err != nil {
+		return p, fmt.Errorf("cannot save the address: %w", err)
+	}
+	return p, nil
+}
+
+// savePeer replaces what was known about the same address or device.
+func (c *Core) savePeer(s config.SavedPeer) error {
+	if slices.Contains(c.Config().SavedPeers, s) {
+		return nil
+	}
+	return c.SetConfig(func(cfg *Config) {
+		old := slices.DeleteFunc(slices.Clone(cfg.SavedPeers), func(x config.SavedPeer) bool {
+			return x.Addr == s.Addr || x.ID == s.ID
+		})
+		cfg.SavedPeers = append(old, s)
+	})
+}
+
+// reconnect tries until the saved device answers; it may be switched on later.
+func (c *Core) reconnect(ctx context.Context, addr string) {
+	port, _ := c.Ports()
+	for {
+		if _, err := c.Peers.AddManual(ctx, addr, port); err == nil {
+			return
+		}
+		select {
+		case <-ctx.Done():
+			return
+		case <-time.After(reconnectInterval):
+		}
+	}
 }
 
 // RemoteGames fetches a peer's whole library.
@@ -407,6 +448,12 @@ func (c *Core) Enqueue(src transfer.Source, g library.Game) { c.Queue.Add(src, g
 func (c *Core) Items() []transfer.Item { return c.Queue.Items() }
 
 func (c *Core) Retry(id int) { c.Queue.Retry(id) }
+
+func (c *Core) Cancel(id int) { c.Queue.Cancel(id) }
+
+func (c *Core) CancelAll() { c.Queue.CancelAll() }
+
+func (c *Core) CancelUpload(peer, id string) { c.server.Cancel(peer, id) }
 
 func (c *Core) Info() *platform.Platform { return c.Platform }
 

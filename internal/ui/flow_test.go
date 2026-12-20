@@ -151,7 +151,13 @@ func TestWholeFlow(t *testing.T) {
 	d.until("rescan", func() bool { return len(a.Local()) == 2 })
 	d.save("owned")
 	d.press(input.Y)
-	if got := games.visible(app.owned()); len(got) != 1 || got[0].Title != "Zeta" {
+	for range slices.Index(viewItems, "missingFilter") {
+		d.press(input.Down)
+	}
+	d.press(input.A)
+	d.save("view")
+	d.press(input.B)
+	if got := games.visible(app.owned(), app.order); len(got) != 1 || got[0].Title != "Zeta" {
 		t.Fatalf("missing only: %+v", got)
 	}
 

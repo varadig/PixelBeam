@@ -39,3 +39,11 @@ func TestScanShares(t *testing.T) {
 		t.Errorf("reports = %+v", reports)
 	}
 }
+
+func TestSharesLeaveProgramsOut(t *testing.T) {
+	root := tree(t, map[string]string{"dos/a.zip": "1", "dos/run.BAT": "1", "dos/setup.exe": "1"})
+	games, _, _ := ScanShares([]Share{{Path: root}}, Options{})
+	if len(games) != 1 || games[0].Title != "a" {
+		t.Errorf("%v", summary(games))
+	}
+}

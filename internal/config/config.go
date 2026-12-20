@@ -21,12 +21,19 @@ type Config struct {
 	Verify          bool              `json:"verify"`
 	Bluetooth       bool              `json:"bluetooth"`
 	BluetoothPeers  []string          `json:"bluetoothPeers"` // found earlier
-	AcceptOffers    string            `json:"acceptOffers"` // ask, always, never
+	SavedPeers      []SavedPeer       `json:"savedPeers"`     // added by address
+	AcceptOffers    string            `json:"acceptOffers"`   // ask, always, never
 	Rotation        int               `json:"rotation"`
 	Keymap          string            `json:"keymap"`
 	CustomKeymap    map[string]int    `json:"customKeymap"`
 	HTTPPort        int               `json:"httpPort"`
 	DiscoveryPort   int               `json:"discoveryPort"`
+}
+
+// SavedPeer is found again by its address: beacons do not cross subnets.
+type SavedPeer struct {
+	Addr string `json:"addr"`
+	ID   string `json:"id"`
 }
 
 func Default() Config {

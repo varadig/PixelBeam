@@ -21,6 +21,13 @@ var gamepad = map[uint16]Button{
 	544: Up, 545: Down, 546: Left, 547: Right,
 }
 
+// The H700 handhelds have X and Y the other way round, going by their labels.
+// Measured on an RG35XX Plus with muOS 2606.
+var h700 = map[uint16]Button{
+	304: A, 305: B, 307: X, 308: Y, 310: L, 311: R, 315: Start, 314: Select,
+	544: Up, 545: Down, 546: Left, 547: Right,
+}
+
 // muOS 2601 passes the H700 kernel codes through; later versions translate them.
 // Measured on an RG35XX H, https://github.com/varadig/PixelBeam/issues/1
 var h700Raw = map[uint16]Button{
@@ -54,8 +61,10 @@ func Keymap(name string, custom map[string]int) (map[uint16]Button, error) {
 		}
 	}
 	switch name {
-	case "gamepi20", "muos-h700":
+	case "gamepi20":
 		add(gamepad)
+	case "muos-h700":
+		add(h700)
 	case "muos-h700-raw":
 		add(h700Raw)
 	case "keyboard":

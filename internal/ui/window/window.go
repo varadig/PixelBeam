@@ -70,6 +70,44 @@ type game struct {
 	started    time.Time
 	f11        bool
 	cursor     image.Point
+	// Keys used for typing do not count as buttons until released.
+	typed map[ebiten.Key]bool
+}
+
+var editKeys = map[ebiten.Key]ui.Key{
+	ebiten.KeyArrowLeft: ui.KeyLeft, ebiten.KeyArrowRight: ui.KeyRight,
+	ebiten.KeyHome: ui.KeyHome, ebiten.KeyEnd: ui.KeyEnd, ebiten.KeyTab: ui.KeyTab,
+	ebiten.KeyBackspace: ui.KeyBackspace, ebiten.KeyDelete: ui.KeyDelete,
+	ebiten.KeyEnter: ui.KeyEnter, ebiten.KeyNumpadEnter: ui.KeyEnter, ebiten.KeyEscape: ui.KeyEscape,
+}
+
+// repeats tells whether a key held for so many ticks types again.
+func repeats(ticks int) bool {
+	delay, every := ebiten.TPS()*3/10, max(1, ebiten.TPS()/15)
+	return ticks == 1 || (ticks > delay && (ticks-delay)%every == 0)
+}
+
+func (g *game) keyboard() {
+	for _, r := range ebiten.AppendInputChars(nil) {
+		g.app.Type(r)
+	}
+	for _, k := range inpututil.AppendPressedKeys(nil) {
+		if !repeats(inpututil.KeyPressDuration(k)) {
+			continue
+		}
+		switch e, ok := editKeys[k]; {
+		case ok:
+			g.app.Key(e)
+		case k == ebiten.KeyArrowUp:
+			g.app.Press(input.Up)
+		case k == ebiten.KeyArrowDown:
+			g.app.Press(input.Down)
+		}
+		// Enter or Escape may have closed the editor.
+		if !g.app.Typing() {
+			return
+		}
+	}
 }
 
 func (g *game) Update() error {
@@ -80,10 +118,21 @@ func (g *game) Update() error {
 		return ebiten.Termination
 	default:
 	}
+	typing := g.app.Typing()
+	for k := range g.typed {
+		if !ebiten.IsKeyPressed(k) {
+			delete(g.typed, k)
+		}
+	}
+	if typing {
+		for _, k := range inpututil.AppendPressedKeys(nil) {
+			g.typed[k] = true
+		}
+	}
 	var held input.Held
 	for b, list := range keys {
 		for _, k := range list {
-			held[b] = held[b] || ebiten.IsKeyPressed(k)
+			held[b] = held[b] || (ebiten.IsKeyPressed(k) && !g.typed[k])
 		}
 	}
 	gamepads(&held, ebiten.AppendGamepadIDs(nil))
@@ -98,6 +147,9 @@ func (g *game) Update() error {
 	now := time.Now()
 	if !g.app.Update(held, now) {
 		return ebiten.Termination
+	}
+	if typing {
+		g.keyboard()
 	}
 	g.mouse()
 	if g.app.NeedsDraw(now) {
@@ -120,7 +172,10 @@ func (g *game) mouse() {
 		g.app.Hover(at.X, at.Y)
 	}
 	if inpututil.IsMouseButtonJustPressed(ebiten.MouseButtonLeft) {
-		g.app.Click(at.X, at.Y)
+		g.app.MouseDown(at.X, at.Y)
+	}
+	if inpututil.IsMouseButtonJustReleased(ebiten.MouseButtonLeft) {
+		g.app.MouseUp()
 	}
 	if inpututil.IsMouseButtonJustPressed(ebiten.MouseButtonRight) {
 		g.app.Press(input.B)
@@ -154,6 +209,7 @@ func (g *game) Layout(int, int) (int, int) { return gfx.Width, gfx.Height }
 
 func Run(ctx context.Context, app *ui.App, failed <-chan error, screenshot string, fullscreen bool) error {
 	app.OpenFolder = opener()
+	app.Keyboard = true
 	app.Splash(time.Now().Add(ui.SplashTime))
 	icon, err := png.Decode(bytes.NewReader(art.Icon))
 	if err != nil {
@@ -165,7 +221,7 @@ func Run(ctx context.Context, app *ui.App, failed <-chan error, screenshot strin
 	ebiten.SetWindowSize(gfx.Width*scale, gfx.Height*scale)
 	ebiten.SetWindowTitle("PixelBeam")
 	ebiten.SetRunnableOnUnfocused(true)
-	g := &game{ctx: ctx, app: app, canvas: gfx.New(), failed: failed, screenshot: screenshot, started: time.Now()}
+	g := &game{ctx: ctx, app: app, canvas: gfx.New(), failed: failed, screenshot: screenshot, started: time.Now(), typed: map[ebiten.Key]bool{}}
 	// The class name ties the window to the desktop entry, and so to its icon.
 	return ebiten.RunGameWithOptions(g, &ebiten.RunGameOptions{X11ClassName: "PixelBeam", X11InstanceName: "PixelBeam"})
 }
