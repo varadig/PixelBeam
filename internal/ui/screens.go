@@ -147,23 +147,46 @@ func via(p discovery.Peer) string {
 func (s *directionScreen) footer(a *App) string { return a.hints("hSelect", "hBack", "hQueue") }
 
 func (s *directionScreen) press(a *App, b input.Button) {
-	s.list.press(b, 2, pageRows, a.now)
+	rows := s.rows()
+	s.list.press(b, len(rows), pageRows, a.now)
 	switch b {
 	case input.B:
 		a.pop()
 	case input.A:
-		g := &systemsScreen{peer: s.peer, src: transfer.Source{URL: s.peer.URL()}, send: s.list.sel == 1}
-		a.push(g)
-		g.load(a)
+		src := transfer.Source{URL: s.peer.URL()}
+		switch key := rows[s.list.sel]; key {
+		case "backupSaves":
+			g := &savesScreen{peer: s.peer, src: src, send: true}
+			g.transfer(a, a.backend.LocalSaves)
+		case "getSaves", "sendSaves":
+			g := &savesScreen{peer: s.peer, src: src, send: key == "sendSaves"}
+			a.push(g)
+			g.load(a)
+		default:
+			g := &systemsScreen{peer: s.peer, src: src, send: key == "sendTo"}
+			a.push(g)
+			g.load(a)
+		}
 	}
 }
 
+func (s *directionScreen) rows() []string {
+	rows := []string{"getFrom", "sendTo", "getSaves", "sendSaves"}
+	// The server's beacon names its device profile.
+	if s.peer.Device == "server" {
+		rows = slices.Insert(rows, 2, "backupSaves")
+	}
+	return rows
+}
+
 func (s *directionScreen) draw(a *App, c gfx.Canvas, now time.Time) bool {
-	return s.list.draw(c, bodyTop, a.body, 2, func(i int) row {
-		if i == 0 {
-			return row{icon: gfx.Download, iconColor: gfx.Accent, text: a.tr("getFrom")}
+	rows := s.rows()
+	return s.list.draw(c, bodyTop, a.body, len(rows), func(i int) row {
+		icon := gfx.Download
+		if rows[i] == "sendTo" || rows[i] == "sendSaves" || rows[i] == "backupSaves" {
+			icon = gfx.Upload
 		}
-		return row{icon: gfx.Upload, iconColor: gfx.Accent, text: a.tr("sendTo")}
+		return row{icon: icon, iconColor: gfx.Accent, text: a.tr(rows[i])}
 	}, now)
 }
 
@@ -393,7 +416,9 @@ func (s *gamesScreen) toggle(games []library.Game) {
 	}
 }
 
-func (s *gamesScreen) canHold() bool { return s.marked == nil && s.list.sel < len(s.entries) && !s.entries[s.list.sel].up }
+func (s *gamesScreen) canHold() bool {
+	return s.marked == nil && s.list.sel < len(s.entries) && !s.entries[s.list.sel].up
+}
 
 func (s *gamesScreen) hold(a *App) {
 	s.marked, s.markRoot = marks{}, true
@@ -490,7 +515,7 @@ func (s *gamesScreen) press(a *App, b input.Button) {
 			a.offer(s, []library.Game{e.game})
 		default:
 			a.backend.Enqueue(s.src, e.game)
-			a.notify(a.tr("queued"))
+			a.notify(a.warnSaves(a.tr("queued")))
 		}
 	}
 }
@@ -733,15 +758,28 @@ func (s *offerScreen) press(a *App, b input.Button) {
 }
 
 func (s *offerScreen) draw(a *App, c gfx.Canvas, now time.Time) bool {
-	g := s.offer.games[0]
-	c.Text(12, 28, gfx.Width-24, 0, s.offer.from+" "+a.tr("wantsToSend"), gfx.Regular, gfx.Muted)
-	c.Text(12, 48, gfx.Width-24, 0, g.Title, gfx.Bold, gfx.Foreground)
-	sys, _ := systems.Get(g.System)
-	info := sys.Name + " · " + size(g.TotalSize)
-	if n := len(s.offer.games) - 1; n > 0 {
+	title, system, total, n := "", "", int64(0), 0
+	if sets := s.offer.saves; len(sets) > 0 {
+		title, system, total, n = sets[0].Name, sets[0].System, saveSize(sets[0]), len(sets)-1
+	} else {
+		g := s.offer.games[0]
+		title, system, total, n = g.Title, g.System, g.TotalSize, len(s.offer.games)-1
+	}
+	wants := "wantsToSend"
+	if len(s.offer.saves) > 0 {
+		wants = "savesFrom"
+	}
+	c.Text(12, 28, gfx.Width-24, 0, s.offer.from+" "+a.tr(wants), gfx.Regular, gfx.Muted)
+	c.Text(12, 48, gfx.Width-24, 0, title, gfx.Bold, gfx.Foreground)
+	sys, _ := systems.Get(system)
+	info := sys.Name + " · " + size(total)
+	if n > 0 {
 		info += fmt.Sprintf("  +%d", n)
 	}
 	c.Text(12, 68, gfx.Width-24, 0, info, gfx.Small, gfx.Muted)
+	if s.offer.withSaves {
+		c.Text(12, 80, gfx.Width-24, 0, a.tr("withSavesOffer"), gfx.Small, gfx.Accent)
+	}
 	scrolls := s.list.draw(c, 92, 2*rowH, 2, func(i int) row {
 		if i == 0 {
 			return row{text: a.tr("accept")}
@@ -797,7 +835,7 @@ func (s *confirmScreen) draw(a *App, c gfx.Canvas, now time.Time) bool {
 
 type menuScreen struct{ list list }
 
-var menuItems = []string{"name", "pinMode", "offers", "verify", "language", "rescan", "addIP", "info", "debug", "quit"}
+var menuItems = []string{"name", "pinMode", "offers", "withSaves", "verify", "language", "rescan", "addIP", "info", "debug", "quit"}
 
 func (a *App) menu() []string {
 	items := slices.Clone(menuItems)
@@ -852,6 +890,11 @@ func (s *menuScreen) press(a *App, b input.Button) {
 			}
 			c.AcceptOffers = next
 		})
+	case "withSaves":
+		a.save(func(c *config.Config) { c.SavesWithGames = !c.SavesWithGames })
+		if a.backend.Config().SavesWithGames {
+			a.notify(a.tr("withSavesOn"))
+		}
 	case "verify":
 		a.save(func(c *config.Config) { c.Verify = !c.Verify })
 	case "language":
@@ -903,6 +946,8 @@ func (s *menuScreen) draw(a *App, c gfx.Canvas, now time.Time) bool {
 			}
 		case "offers":
 			r.right = a.tr("offers_" + cfg.AcceptOffers)
+		case "withSaves":
+			r.right = onOff(cfg.SavesWithGames)
 		case "verify":
 			r.right = onOff(cfg.Verify)
 		case "bluetooth":

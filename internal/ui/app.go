@@ -11,6 +11,7 @@ import (
 	"pixelbeam/internal/discovery"
 	"pixelbeam/internal/library"
 	"pixelbeam/internal/platform"
+	"pixelbeam/internal/saves"
 	"pixelbeam/internal/server"
 	"pixelbeam/internal/transfer"
 	"pixelbeam/internal/ui/gfx"
@@ -31,6 +32,10 @@ type Backend interface {
 	Items() []transfer.Item
 	Send(ctx context.Context, peer discovery.Peer, pin string, ids []string) (int, error)
 	Uploads() []server.Upload
+	LocalSaves() []saves.Set
+	RemoteSaves(ctx context.Context, src transfer.Source) ([]saves.Set, error)
+	FetchSaves(ctx context.Context, src transfer.Source, sets []saves.Set) (server.SaveResult, error)
+	SendSaves(ctx context.Context, peer discovery.Peer, pin string, sets []saves.Set) (server.SaveResult, error)
 	Retry(id int)
 	Cancel(id int)
 	CancelAll()
@@ -119,13 +124,25 @@ func (a *App) Decide(ctx context.Context, c transfer.Conflict) transfer.Decision
 type offer struct {
 	from   string
 	games  []library.Game
+	saves  []saves.Set // instead of games
 	answer chan bool
-	ctx    context.Context // done: nobody waits for the answer
+	// withSaves: the saves of the games come along
+	withSaves bool
+	ctx       context.Context // done: nobody waits for the answer
 }
 
 // Accept is called by the server when a peer wants to send games.
-func (a *App) Accept(ctx context.Context, from string, games []library.Game) bool {
-	q := offer{from, games, make(chan bool, 1), ctx}
+func (a *App) Accept(ctx context.Context, from string, games []library.Game, withSaves bool) bool {
+	return a.askOffer(ctx, offer{from: from, games: games, withSaves: withSaves})
+}
+
+// AcceptSaves is called by the server when a peer wants to send saves.
+func (a *App) AcceptSaves(ctx context.Context, from string, sets []saves.Set) bool {
+	return a.askOffer(ctx, offer{from: from, saves: sets})
+}
+
+func (a *App) askOffer(ctx context.Context, q offer) bool {
+	q.answer, q.ctx = make(chan bool, 1), ctx
 	select {
 	case a.offers <- q:
 	case <-ctx.Done():
@@ -167,6 +184,14 @@ func (a *App) hints(keys ...string) string {
 
 func (a *App) notify(msg string) {
 	a.toast, a.toastUntil, a.dirty = msg, a.now.Add(2*time.Second), true
+}
+
+// warnSaves adds to a notice that the saves go along.
+func (a *App) warnSaves(msg string) string {
+	if a.backend.Config().SavesWithGames {
+		return msg + " + save state!"
+	}
+	return msg
 }
 
 // run does work off the UI thread; the returned function is applied on it.

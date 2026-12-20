@@ -89,6 +89,7 @@ func (q *Queue) download(ctx context.Context, it Item) (State, error) {
 		case Skip:
 			return Skipped, fmt.Errorf("already exists with another size: %s", conflict.Path)
 		case Rename:
+			q.update(it.ID, func(x *Item) { x.Renamed = true })
 			if err := rename(files, dir); err != nil {
 				return Failed, err
 			}

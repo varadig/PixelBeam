@@ -19,6 +19,7 @@ type Config struct {
 	SystemOverrides map[string]string `json:"systemOverrides"`
 	RequirePin      bool              `json:"requirePin"`
 	Verify          bool              `json:"verify"`
+	SavesWithGames  bool              `json:"savesWithGames"`
 	Bluetooth       bool              `json:"bluetooth"`
 	BluetoothPeers  []string          `json:"bluetoothPeers"` // found earlier
 	SavedPeers      []SavedPeer       `json:"savedPeers"`     // added by address

@@ -27,6 +27,10 @@ button{cursor:pointer}button.main{background:#6c4cf0;border-color:#6c4cf0}
 <div class="dim" data-t="incomingHelp"></div>
 <div class="row"><span class="path" id="incoming"></span><button id="pick" data-t="choose"></button><button id="off" data-t="turnOff"></button></div>
 
+<h2 data-t="saves"></h2>
+<div class="dim" data-t="savesHelp"></div>
+<div class="row"><span class="path" id="saves"></span><button id="pickSaves" data-t="choose"></button><button id="savesOff" data-t="turnOff"></button></div>
+
 <div id="browser" hidden>
   <div class="row"><button id="up">⬆</button><span class="path" id="cwd"></span><button id="use" class="main" data-t="use"></button><button id="close">✕</button></div>
   <div id="dirs"></div>
@@ -40,8 +44,8 @@ button{cursor:pointer}button.main{background:#6c4cf0;border-color:#6c4cf0}
 
 <script>
 const T = {
-en: {shared:"Shared folders", add:"Add folder…", incoming:"Games sent to this server", incomingHelp:"A ROM folder with one subfolder per system (snes, nes…). Games sent from a device are saved there without asking. Off: they are refused.", choose:"Choose folder…", turnOff:"Turn off", off:"Off", use:"Use this folder", device:"Server", name:"Name", pinMode:"Ask devices for a PIN", save:"Save", rescan:"Save and rescan", saved:"Saved.", unsaved:"Unsaved changes", auto:"Automatic (by folder name)", games:"games", missing:"folder not found", skipped:"Not shared (unknown system, add them one by one):", scanning:"scanning…", peers:"devices seen", remove:"Remove", none:"Nothing is shared yet."},
-hu: {shared:"Megosztott mappák", add:"Mappa hozzáadása…", incoming:"A szerverre küldött játékok", incomingHelp:"ROM mappa, rendszerenként egy almappával (snes, nes…). A készülékekről küldött játékok kérdés nélkül ide kerülnek. Kikapcsolva a szerver elutasítja őket.", choose:"Mappa választása…", turnOff:"Kikapcsolás", off:"Kikapcsolva", use:"Ezt a mappát", device:"Szerver", name:"Név", pinMode:"PIN kérése a készülékektől", save:"Mentés", rescan:"Mentés és újraolvasás", saved:"Elmentve.", unsaved:"Nem mentett módosítás", auto:"Automatikus (mappanév alapján)", games:"játék", missing:"a mappa nem található", skipped:"Nincs megosztva (ismeretlen rendszer, egyenként add hozzá):", scanning:"beolvasás…", peers:"látott készülék", remove:"Törlés", none:"Még nincs megosztott mappa."}
+en: {shared:"Shared folders", add:"Add folder…", incoming:"Games sent to this server", incomingHelp:"A ROM folder with one subfolder per system (snes, nes…). Games sent from a device are saved there without asking. Off: they are refused.", choose:"Choose folder…", saves:"Save backups", savesHelp:"Saves and save states sent from devices are kept here, apart for every device, with their last 10 versions, and can be fetched back. Off: they are refused.", turnOff:"Turn off", off:"Off", use:"Use this folder", device:"Server", name:"Name", pinMode:"Ask devices for a PIN", save:"Save", rescan:"Save and rescan", saved:"Saved.", unsaved:"Unsaved changes", auto:"Automatic (by folder name)", games:"games", missing:"folder not found", skipped:"Not shared (unknown system, add them one by one):", scanning:"scanning…", peers:"devices seen", remove:"Remove", none:"Nothing is shared yet."},
+hu: {shared:"Megosztott mappák", add:"Mappa hozzáadása…", incoming:"A szerverre küldött játékok", incomingHelp:"ROM mappa, rendszerenként egy almappával (snes, nes…). A készülékekről küldött játékok kérdés nélkül ide kerülnek. Kikapcsolva a szerver elutasítja őket.", choose:"Mappa választása…", saves:"Mentések tárolása", savesHelp:"A készülékekről küldött mentések és save state-ek készülékenként külön ide kerülnek, az utolsó 10 változattal együtt, és visszatölthetők. Kikapcsolva a szerver elutasítja őket.", turnOff:"Kikapcsolás", off:"Kikapcsolva", use:"Ezt a mappát", device:"Szerver", name:"Név", pinMode:"PIN kérése a készülékektől", save:"Mentés", rescan:"Mentés és újraolvasás", saved:"Elmentve.", unsaved:"Nem mentett módosítás", auto:"Automatikus (mappanév alapján)", games:"játék", missing:"a mappa nem található", skipped:"Nincs megosztva (ismeretlen rendszer, egyenként add hozzá):", scanning:"beolvasás…", peers:"látott készülék", remove:"Törlés", none:"Még nincs megosztott mappa."}
 }[navigator.language.startsWith("hu") ? "hu" : "en"];
 const $ = id => document.getElementById(id);
 for (const e of document.querySelectorAll("[data-t]")) e.textContent = T[e.dataset.t];
@@ -79,6 +83,7 @@ function render() {
     list.append(row);
   });
   $("incoming").textContent = draft.incoming || T.off;
+  $("saves").textContent = draft.saves || T.off;
   $("pin").textContent = state.pin ? "PIN: " + state.pin : "";
   $("problems").textContent = dirty ? "" : (state.problems || []).slice(0, 10).join("\n");
 }
@@ -88,7 +93,7 @@ async function load() {
   if (!res.ok) return;
   state = await res.json();
   if (!dirty) {
-    draft = {shares: state.shares, incoming: state.incoming};
+    draft = {shares: state.shares, incoming: state.incoming, saves: state.saves};
     if (document.activeElement !== $("name")) $("name").value = state.name;
     $("pinMode").checked = state.pinMode;
   }
@@ -116,11 +121,13 @@ function open(what) { target = what; $("browser").hidden = false; browse(cwd); $
 $("add").onclick = () => open("share");
 $("pick").onclick = () => open("incoming");
 $("off").onclick = () => { draft.incoming = ""; touch(); };
+$("pickSaves").onclick = () => open("saves");
+$("savesOff").onclick = () => { draft.saves = ""; touch(); };
 $("close").onclick = () => $("browser").hidden = true;
 $("up").onclick = () => browse(cwd.replace(/\/[^/]*$/, "") || "/");
 $("use").onclick = () => {
   $("browser").hidden = true;
-  if (target === "incoming") draft.incoming = cwd;
+  if (target !== "share") draft[target] = cwd;
   else if (!draft.shares.some(s => s.path === cwd)) draft.shares.push({path: cwd, system: ""});
   touch();
 };

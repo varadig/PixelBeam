@@ -67,6 +67,16 @@ Linux only (handhelds and Linux PCs, not Windows). Keep the two devices close, s
 
 While Bluetooth is on, anyone nearby running PixelBeam can see your games; turn PIN mode on if that matters. It is off by default.
 
+## Saves and save states
+
+Choose a device, then "Send saves" or "Download saves": A copies one game's saves, hold A to mark several, Select marks all, Y starts. Only the saves of games the receiving device has are listed (a server takes all). A replaced save is kept (the last 10 versions) in `save-history` in the data folder.
+
+Menu → "Saves with games" (off by default) makes a downloaded or sent game bring its saves and save states, without replacing any the receiver already has.
+
+A server can keep them too: set "Save backups" in its web interface. "Back up all saves" then uploads everything, apart for every device, and any device can download from there, older versions included.
+
+Save states depend on the emulator and often on the processor, so one made on another device may not load; in-game saves usually do. On muOS, a save from another kind of device goes to the emulator core the other games of that system use, else to the usual one.
+
 ## Server (NAS, single-board computer, Linux box)
 
 `pixelbeam-server` shares ROM folders from a Linux machine without a screen; the handhelds and PCs list it like any other device. Packages: `pixelbeam-<version>-server-<arch>.tar.gz` for `armv5` (any 32-bit ARM: Banana Pi, Raspberry Pi, old NAS such as the D-Link DNS-323), `arm64`, `amd64` and `386`. It installs as a systemd, OpenRC or SysV service:

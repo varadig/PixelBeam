@@ -101,7 +101,7 @@ func (a *App) offer(s *gamesScreen, games []library.Game) {
 			case n == 0:
 				a.notify(a.tr("theyHave"))
 			default:
-				a.notify(a.tr("sending"))
+				a.notify(a.warnSaves(a.tr("sending")))
 			}
 		}
 	}, func() { forget(batches) })
@@ -128,5 +128,5 @@ func (a *App) take(s *gamesScreen, games []library.Game) {
 		a.backend.Enqueue(s.src, g)
 		total += g.TotalSize
 	}
-	a.notify(fmt.Sprintf("%s: %d (%s)", a.tr("queued"), len(games), size(total)))
+	a.notify(a.warnSaves(fmt.Sprintf("%s: %d (%s)", a.tr("queued"), len(games), size(total))))
 }

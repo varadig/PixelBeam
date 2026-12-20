@@ -49,7 +49,7 @@ func runWindow(p *platform.Platform, f flags) error {
 	app.Version = version
 	o := coreOptions(f)
 	o.Decide = app.Decide
-	o.Accept = app.Accept
+	o.Accept, o.AcceptSaves = app.Accept, app.AcceptSaves
 	c, err := core.New(p, o)
 	if err != nil {
 		return err

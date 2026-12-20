@@ -1,5 +1,6 @@
 // Package server is the HTTP API other devices download from. Nothing can be
-// written through it: to send a game is to ask the other side to download it.
+// written through it: to send a game or a save is to ask the other side to
+// download it.
 package server
 
 import (
@@ -18,6 +19,7 @@ import (
 	"time"
 
 	"pixelbeam/internal/library"
+	"pixelbeam/internal/saves"
 	"pixelbeam/internal/systems"
 )
 
@@ -64,6 +66,8 @@ type SystemInfo struct {
 
 type Server struct {
 	OnOffer OfferHandler // set before serving
+	OnSaves SaveHandler
+	Saves   func() *saves.Box
 
 	info  Info
 	roots []string
@@ -135,6 +139,9 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/file", s.guard(s.handleFile))
 	mux.HandleFunc("GET /api/hash", s.guard(s.handleHash))
 	mux.HandleFunc("POST /api/offer", s.guard(s.handleOffer))
+	mux.HandleFunc("GET /api/saves", s.guard(s.handleSaves))
+	mux.HandleFunc("GET /api/savefile", s.guard(s.handleSaveFile))
+	mux.HandleFunc("POST /api/saveoffer", s.guard(s.handleSaveOffer))
 	return mux
 }
 

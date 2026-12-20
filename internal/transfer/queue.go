@@ -31,8 +31,9 @@ func (s State) String() string {
 }
 
 type Source struct {
-	URL string // http://ip:port
-	PIN string
+	URL   string // http://ip:port
+	PIN   string
+	Saves bool // take the saves of the game too
 }
 
 type Decision int
@@ -61,8 +62,12 @@ type Item struct {
 	Dir     string
 	Warning string
 	Err     string
-	source  Source
-	stop    context.CancelCauseFunc // set while running
+	Renamed bool // kept beside another game of the same name
+	// SaveNote tells what became of the saves: "", SavesCopying, SavesCopied,
+	// SavesKept or an error.
+	SaveNote string
+	source   Source
+	stop     context.CancelCauseFunc // set while running
 }
 
 type Options struct {
@@ -119,6 +124,19 @@ func (q *Queue) Add(src Source, g library.Game) int {
 	signal(q.wake)
 	signal(q.Changed)
 	return it.ID
+}
+
+const (
+	SavesCopying = "copying"
+	SavesCopied  = "copied"
+	SavesKept    = "kept"
+)
+
+// Source is where the item comes from.
+func (it Item) Source() Source { return it.source }
+
+func (q *Queue) SetSaveNote(id int, note string) {
+	q.update(id, func(it *Item) { it.SaveNote = note })
 }
 
 // Retry puts a failed or skipped item back in the queue.

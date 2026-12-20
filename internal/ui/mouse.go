@@ -34,6 +34,8 @@ func (s *offerScreen) items() *list     { return &s.list }
 func (s *confirmScreen) items() *list   { return &s.list }
 func (s *menuScreen) items() *list      { return &s.list }
 func (s *infoScreen) items() *list      { return &s.list }
+func (s *savesScreen) items() *list     { return &s.list }
+func (s *saveConfirm) items() *list     { return &s.list }
 
 func (a *App) footerHits(c gfx.Canvas, footer string) {
 	a.hits = a.hits[:0]

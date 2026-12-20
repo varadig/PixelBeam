@@ -35,7 +35,7 @@ func instance(t *testing.T, name, roms string, decide func(context.Context, tran
 	p.Config.HTTPPort, p.Config.DiscoveryPort = 0, 0
 	o := core.Options{Decide: decide}
 	for _, app := range accept {
-		o.Accept = app.Accept
+		o.Accept, o.AcceptSaves = app.Accept, app.AcceptSaves
 	}
 	c, err := core.New(p, o)
 	if err != nil {

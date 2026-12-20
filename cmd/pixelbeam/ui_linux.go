@@ -77,7 +77,7 @@ func runFramebuffer(p *platform.Platform, f flags) error {
 	app.RawPresses, app.Version = reader.Presses, version
 	o := coreOptions(f)
 	o.Decide = app.Decide
-	o.Accept = app.Accept
+	o.Accept, o.AcceptSaves = app.Accept, app.AcceptSaves
 	c, err := core.New(p, o)
 	if err != nil {
 		return fail(err)

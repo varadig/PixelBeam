@@ -28,7 +28,7 @@ func (c *Core) onOffer(ctx context.Context, ip string, o server.Offer) ([]string
 	if mode == "never" {
 		return nil, server.ErrDeclined
 	}
-	src := transfer.Source{URL: "http://" + net.JoinHostPort(ip, strconv.Itoa(o.Port)), PIN: o.PIN}
+	src := transfer.Source{URL: "http://" + net.JoinHostPort(ip, strconv.Itoa(o.Port)), PIN: o.PIN, Saves: c.savesWithGames(o.Saves)}
 	// Titles and file lists come from the sender's own library, not the offer.
 	theirs, err := RemoteGames(ctx, src)
 	if err != nil {
@@ -49,7 +49,7 @@ func (c *Core) onOffer(ctx context.Context, ip string, o server.Offer) ([]string
 	if mode != "always" && !trusted {
 		ctx, cancel := context.WithTimeout(ctx, answerTime)
 		defer cancel()
-		if c.o.Accept == nil || !c.o.Accept(ctx, o.Name, games) {
+		if c.o.Accept == nil || !c.o.Accept(ctx, o.Name, games, src.Saves) {
 			return nil, server.ErrDeclined
 		}
 		c.mu.Lock()
@@ -70,7 +70,7 @@ func (c *Core) Send(ctx context.Context, peer discovery.Peer, pin string, ids []
 	ctx, cancel := context.WithTimeout(ctx, answerTime+15*time.Second)
 	defer cancel()
 	port, _ := c.Ports()
-	body, err := json.Marshal(server.Offer{Name: c.Name(), Port: port, PIN: c.PIN(), Games: ids})
+	body, err := json.Marshal(server.Offer{Name: c.Name(), Port: port, PIN: c.PIN(), Games: ids, Saves: c.savesWithGames(false)})
 	if err != nil {
 		return 0, err
 	}

@@ -20,6 +20,7 @@ type Offer struct {
 	Port  int      `json:"port"`
 	PIN   string   `json:"pin,omitempty"`
 	Games []string `json:"games"`
+	Saves bool     `json:"saves,omitempty"` // their saves too
 }
 
 type OfferReply struct {

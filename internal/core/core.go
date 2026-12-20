@@ -22,10 +22,12 @@ import (
 
 	"pixelbeam/internal/bt"
 	"pixelbeam/internal/config"
+	"pixelbeam/internal/detect"
 	"pixelbeam/internal/discovery"
 	"pixelbeam/internal/disk"
 	"pixelbeam/internal/library"
 	"pixelbeam/internal/platform"
+	"pixelbeam/internal/saves"
 	"pixelbeam/internal/server"
 	"pixelbeam/internal/transfer"
 )
@@ -43,7 +45,9 @@ type Options struct {
 	Decide        func(context.Context, transfer.Conflict) transfer.Decision
 	// Accept asks the user about games another device wants to send; nil
 	// declines unless the config accepts them all.
-	Accept func(ctx context.Context, from string, games []library.Game) bool
+	Accept func(ctx context.Context, from string, games []library.Game, withSaves bool) bool
+	// AcceptSaves is the same for saves, which replace ours.
+	AcceptSaves func(ctx context.Context, from string, sets []saves.Set) bool
 }
 
 type Core struct {
@@ -57,6 +61,7 @@ type Core struct {
 	server *server.Server
 	ln     net.Listener
 	rescan sync.Mutex
+	saving sync.Mutex   // one batch of saves is written at a time
 	http   *http.Server // set by Start
 
 	btLock     sync.Mutex
@@ -69,6 +74,7 @@ type Core struct {
 	local   []library.Game
 	roots   []string // downloads go here
 	shares  []library.Share
+	store   *string // nil: saves stay with the games
 	reports []library.ShareReport
 	pin     string
 	ctx     context.Context
@@ -101,6 +107,7 @@ func New(p *platform.Platform, o Options) (*Core, error) {
 	}
 	c.server = server.New(info, p.RomRoots, "", c.FreeBytes)
 	c.server.OnOffer = c.onOffer
+	c.server.OnSaves, c.server.Saves = c.onSaves, c.saveBox
 	if cfg.RequirePin {
 		if err := c.newPIN(); err != nil {
 			return nil, err
@@ -130,6 +137,8 @@ func New(p *platform.Platform, o Options) (*Core, error) {
 	c.Rescan()
 	return c, nil
 }
+
+func (c *Core) env() detect.Env { return detect.Env{Facts: c.Platform.Facts, Live: true} }
 
 func (c *Core) context() context.Context {
 	c.mu.Lock()
@@ -198,13 +207,21 @@ func (c *Core) watchQueue(ctx context.Context) {
 		case <-tick.C:
 		}
 		changed := false
+		var saved []transfer.Item
 		for _, it := range c.Queue.Items() {
 			if it.State == transfer.Done && !done[it.ID] {
 				done[it.ID], changed = true, true
+				if it.Source().Saves && !it.Renamed {
+					saved = append(saved, it)
+					c.Queue.SetSaveNote(it.ID, transfer.SavesCopying)
+				}
 			}
 		}
 		if changed {
 			c.Rescan()
+		}
+		for _, it := range saved {
+			c.Queue.SetSaveNote(it.ID, c.gameSaves(ctx, it.Source(), it.Game))
 		}
 	}
 }
@@ -443,7 +460,10 @@ func RemoteGames(ctx context.Context, src transfer.Source) ([]library.Game, erro
 // The methods below complete the front end's view of the core.
 func (c *Core) PeerList() []discovery.Peer { return c.Peers.List() }
 
-func (c *Core) Enqueue(src transfer.Source, g library.Game) { c.Queue.Add(src, g) }
+func (c *Core) Enqueue(src transfer.Source, g library.Game) {
+	src.Saves = c.savesWithGames(false)
+	c.Queue.Add(src, g)
+}
 
 func (c *Core) Items() []transfer.Item { return c.Queue.Items() }
 

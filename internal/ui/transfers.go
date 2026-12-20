@@ -32,7 +32,7 @@ func (a *App) jobs() []job {
 	for _, it := range a.backend.Items() {
 		out = append(out, job{
 			id: it.ID, title: it.Game.Title, state: it.State, done: it.Done, total: it.Total,
-			speed: it.Speed, eta: it.ETA, dir: it.Dir, note: strings.TrimSpace(it.Err + " " + it.Warning),
+			speed: it.Speed, eta: it.ETA, dir: it.Dir, note: strings.TrimSpace(it.Err + " " + it.Warning + " " + a.saveNote(it.SaveNote)),
 		})
 	}
 	for _, u := range a.backend.Uploads() {
@@ -122,4 +122,16 @@ func (a *App) announce() {
 			a.notify(a.tr("failed") + ": " + j.title)
 		}
 	}
+}
+
+func (a *App) saveNote(note string) string {
+	switch note {
+	case transfer.SavesCopying:
+		return a.tr("savesCopying")
+	case transfer.SavesCopied:
+		return a.tr("savesCopied")
+	case transfer.SavesKept:
+		return a.tr("savesKept")
+	}
+	return note
 }

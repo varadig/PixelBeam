@@ -30,6 +30,7 @@ const retryMissing = 30 * time.Second
 type settings struct {
 	Shares   []library.Share `json:"shares"`
 	Incoming string          `json:"incoming"` // empty: nothing is accepted
+	Saves    string          `json:"saves"`    // empty: no saves are kept
 }
 
 type admin struct {
@@ -69,6 +70,7 @@ func (a *admin) apply() {
 	a.scanning = true
 	a.mu.Unlock()
 	a.core.SetShares(set.Shares, set.Incoming)
+	a.core.SetSaveStore(set.Saves)
 	select {
 	case a.rescan <- struct{}{}:
 	default:
@@ -223,6 +225,12 @@ func (c *change) check() error {
 	if c.Incoming != "" {
 		var err error
 		if c.Incoming, err = folder(c.Incoming); err != nil {
+			return err
+		}
+	}
+	if c.Saves != "" {
+		var err error
+		if c.Saves, err = folder(c.Saves); err != nil {
 			return err
 		}
 	}
