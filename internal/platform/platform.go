@@ -19,6 +19,9 @@ const (
 	genericDevice = "generic"
 )
 
+// NoRomFolder is the warning a desktop build withdraws once it has made one.
+const NoRomFolder = "no ROM folder"
+
 type Platform struct {
 	OS         profiles.OS
 	Device     profiles.Device
@@ -192,7 +195,7 @@ func (p *Platform) romRoots(env detect.Env, o Options) {
 		}
 	}
 	if len(p.RomRoots) == 0 {
-		p.Warnings = append(p.Warnings, "no ROM folder")
+		p.Warnings = append(p.Warnings, NoRomFolder)
 	}
 }
 

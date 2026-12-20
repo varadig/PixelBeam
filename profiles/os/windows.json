@@ -5,7 +5,7 @@
     "all": [{"pathExists": "C:/Windows/System32"}]
   },
   "paths": {
-    "romRoots": ["C:/RetroBat/roms", "~/roms"],
+    "romRoots": ["C:/RetroBat/roms", "~/PixelBeam/roms"],
     "saves": "{romDir}",
     "states": "{romDir}",
     "dataDir": "~/AppData/Roaming/pixelbeam"

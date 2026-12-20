@@ -26,11 +26,11 @@ The same menu works on 64-bit Raspberry Pi and on x86/x64 PCs running RetroPie.
 
 ### Windows
 
-Unpack `pixelbeam-<version>-windows-amd64.zip` (or `-386` for 32-bit) and run `pixelbeam.exe`. Allow it on private networks when the firewall asks. ROMs are taken from `C:\RetroBat\roms`, else `%USERPROFILE%\roms`; to use another folder, set `romRoots` in `%APPDATA%\pixelbeam\config.json`.
+Unpack `pixelbeam-<version>-windows-amd64.zip` (or `-386` for 32-bit) and run `pixelbeam.exe`. Allow it on private networks when the firewall asks. ROMs are taken from `C:\RetroBat\roms`, else `%USERPROFILE%\PixelBeam\roms`, which is created on first start; to use another folder, set `romRoots` in `%APPDATA%\pixelbeam\config.json`.
 
 ### Linux PC
 
-Unpack `pixelbeam-<version>-linux-amd64.tar.gz` (or `-386`) and run `./pixelbeam`, or `sh install.sh` to add it to the application menu. ROMs are taken from `~/roms` or `/roms`; other folders go in `romRoots` in `~/.config/pixelbeam/config.json`.
+Unpack `pixelbeam-<version>-linux-amd64.tar.gz` (or `-386`) and run `./pixelbeam`, or `sh install.sh` to add it to the application menu. ROMs are taken from `~/PixelBeam/roms` (created on first start) or `/roms`; other folders go in `romRoots` in `~/.config/pixelbeam/config.json`.
 
 ### Batocera (x86/x64)
 
@@ -61,7 +61,7 @@ A: select · B: back · X: transfer queue · Y: filter · L/R: page · Start: me
 
 In a window: arrows, Enter/Z = A, Esc/X = B, A = X, S = Y, PageUp/PageDown = L/R, Tab/F1 = Start, Shift = Select, F11 = full screen. Gamepads work too (bottom button = A).
 
-Mouse: click a row or a hint at the bottom, right click = back, wheel = up/down. To see the downloaded games, use menu → Open download folder, or Y on a transfer. They go into the system's folder under the ROM folder, e.g. `%USERPROFILE%\roms\snes`.
+Mouse: click a row or a hint at the bottom, right click = back, wheel = up/down. To see the downloaded games, use menu → Open download folder, or Y on a transfer. They go into the system's folder under the ROM folder, e.g. `%USERPROFILE%\PixelBeam\roms\snes`.
 
 The interface is available in English and Hungarian (menu → Language).
 

@@ -10,6 +10,7 @@ import (
 	"os"
 	"os/signal"
 	"path/filepath"
+	"slices"
 
 	"pixelbeam/internal/config"
 	"pixelbeam/internal/core"
@@ -22,11 +23,12 @@ import (
 // A PC may have no ROM folder yet, and the user needs a config.json to edit.
 func prepareDesktop(p *platform.Platform) {
 	if len(p.RomRoots) == 0 && len(p.Config.RomRoots) == 0 {
-		dir := platform.Expand(detect.Env{Facts: p.Facts, Live: true}, "~/roms")
+		dir := platform.Expand(detect.Env{Facts: p.Facts, Live: true}, "~/PixelBeam/roms")
 		if err := os.MkdirAll(dir, 0o755); err != nil {
 			fmt.Fprintln(os.Stderr, "ROM folder:", err)
 		} else {
 			p.RomRoots = []string{dir}
+			p.Warnings = slices.DeleteFunc(p.Warnings, func(w string) bool { return w == platform.NoRomFolder })
 		}
 	}
 	if _, err := os.Stat(filepath.Join(p.DataDir, "config.json")); errors.Is(err, fs.ErrNotExist) {
