@@ -10,6 +10,7 @@
     "bios": "/mnt/mmc/MUOS/bios",
     "saves": "/mnt/mmc/MUOS/save/file",
     "states": "/mnt/mmc/MUOS/save/state",
+    "pickles": "/mnt/mmc/MUOS/pickles",
     "media": "/mnt/mmc/MUOS/info/catalogue",
     "dataDir": "/mnt/mmc/MUOS/application/PixelBeam/data"
   },

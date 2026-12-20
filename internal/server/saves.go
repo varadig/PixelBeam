@@ -53,7 +53,7 @@ func (s *Server) handleSaveFile(w http.ResponseWriter, r *http.Request) {
 	}
 	q := r.URL.Query()
 	set := saves.Set{Device: q.Get("device"), System: q.Get("system"), Name: q.Get("name"), Version: q.Get("version")}
-	p, ok := b.Open(set, q.Get("core"), q.Get("suffix"))
+	content, ok := b.Open(set, q.Get("core"), q.Get("suffix"))
 	if !ok {
 		http.Error(w, http.StatusText(http.StatusNotFound), http.StatusNotFound)
 		return
@@ -62,7 +62,8 @@ func (s *Server) handleSaveFile(w http.ResponseWriter, r *http.Request) {
 	if s.OnSaveSent != nil {
 		w = counter{w, func(n int) bool { s.OnSaveSent(n); return true }}
 	}
-	http.ServeFile(w, r, p)
+	defer content.Close()
+	http.ServeContent(w, r, "", content.MTime, content)
 }
 
 // SaveHandler takes the offered saves and answers when they are written.

@@ -114,7 +114,9 @@ func (c *Core) saveBox() *saves.Box {
 		}
 		return platform.Expand(c.env(), dir)
 	}
-	return saves.Device(games, expand(p.OS.Paths.Saves), expand(p.OS.Paths.States), filepath.Join(p.DataDir, "save-history"))
+	b := saves.Device(games, expand(p.OS.Paths.Saves), expand(p.OS.Paths.States), filepath.Join(p.DataDir, "save-history"))
+	b.Pickles(p.OS.Paths.Pickles)
+	return b
 }
 
 // LocalSaves lists the current saves of this device.

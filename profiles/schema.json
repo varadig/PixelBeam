@@ -32,7 +32,7 @@
         "paths": {"type": "object", "additionalProperties": false, "required": ["romRoots", "dataDir"],
           "properties": {
             "romRoots": {"$ref": "#/$defs/strings"}, "bios": {"type": "string"}, "saves": {"type": "string"},
-            "states": {"type": "string"}, "media": {"type": "string"}, "dataDir": {"type": "string"}
+            "states": {"type": "string"}, "pickles": {"type": "string"}, "media": {"type": "string"}, "dataDir": {"type": "string"}
           }},
         "systemSource": {"type": "object", "additionalProperties": false, "required": ["type"],
           "properties": {"type": {"type": "string", "enum": ["es_systems", "folders"]}, "files": {"$ref": "#/$defs/strings"}}},

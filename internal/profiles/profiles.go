@@ -45,6 +45,7 @@ type OS struct {
 		BIOS     string   `json:"bios"`
 		Saves    string   `json:"saves"`
 		States   string   `json:"states"`
+		Pickles  string   `json:"pickles"`
 		Media    string   `json:"media"`
 		DataDir  string   `json:"dataDir"`
 	} `json:"paths"`

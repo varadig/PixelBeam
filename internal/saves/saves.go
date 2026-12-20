@@ -66,7 +66,27 @@ type ref struct{ device, system, name string }
 
 type located struct {
 	File
-	path string
+	path    string
+	wrapped bool // behind muOS's header, which is not copied
+}
+
+// Content is a save as it is copied.
+type Content struct {
+	io.ReadSeeker
+	io.Closer
+	MTime time.Time
+}
+
+func (f located) open() (Content, error) {
+	file, err := os.Open(f.path)
+	if err != nil {
+		return Content{}, err
+	}
+	var r io.ReadSeeker = file
+	if f.wrapped {
+		r = io.NewSectionReader(file, pklHeader, f.Size)
+	}
+	return Content{r, file, time.Unix(f.MTime, 0)}, nil
 }
 
 type listing map[string][]os.DirEntry
@@ -86,7 +106,13 @@ type Box struct {
 	refs    func() []ref
 	current func(ref, listing) []located
 	dest    func(ref, File, []located) (string, error)
+	// Set for a muOS device.
+	pickles pickles
+	game    func(ref) (library.Game, bool)
 }
+
+// Pickles adds the saves of muOS's own runtime, kept in dir.
+func (b *Box) Pickles(dir string) { b.pickles.root = dir }
 
 // Name is what the emulators call the saves of a game.
 func Name(g library.Game) string {
@@ -107,7 +133,7 @@ func match(l listing, dir, core, name string) []located {
 		if err != nil || !info.Mode().IsRegular() || info.Size() > MaxSize {
 			continue
 		}
-		out = append(out, located{File{core, n[len(name):], info.Size(), info.ModTime().Unix()}, p})
+		out = append(out, located{File: File{core, n[len(name):], info.Size(), info.ModTime().Unix()}, path: p})
 	}
 	return out
 }
@@ -136,13 +162,16 @@ func Device(games []library.Game, savesDir, statesDir, history string) *Box {
 	beside := func(g library.Game) string {
 		return filepath.Join(g.Dir, filepath.FromSlash(path.Dir(g.Files[0].Path)))
 	}
-	b := &Box{history: history, refs: func() []ref { return refs }}
+	b := &Box{history: history, refs: func() []ref { return refs }, game: game}
 	b.current = func(r ref, l listing) []located {
 		g, ok := game(r)
 		if !ok {
 			return nil
 		}
 		var out []located
+		if b.pickles.root != "" {
+			out = b.pickles.files(g, l)
+		}
 		var seen []string
 		for _, root := range []string{savesDir, statesDir} {
 			if root == romDir || root == "" {
@@ -179,7 +208,7 @@ func Device(games []library.Game, savesDir, statesDir, history string) *Box {
 				continue
 			}
 			for _, f := range b.current(r, l) {
-				if f.Core == "" {
+				if f.Core == "" || strings.HasPrefix(f.Core, pkl) {
 					continue
 				}
 				count[f.Core]++
@@ -198,6 +227,13 @@ func Device(games []library.Game, savesDir, statesDir, history string) *Box {
 		if !ok {
 			return "", ErrNoGame
 		}
+		if dest := b.pickles.dest(g, f, have); dest != "" {
+			return dest, nil
+		}
+		// A core of muOS's runtime means nothing to RetroArch.
+		if strings.HasPrefix(f.Core, pkl) {
+			f.Core = ""
+		}
 		root := savesDir
 		if f.State() {
 			root = statesDir
@@ -215,7 +251,7 @@ func Device(games []library.Game, savesDir, statesDir, history string) *Box {
 		}
 		// An emulator this device already uses for the game.
 		for _, h := range have {
-			if h.Core != "" {
+			if h.Core != "" && !strings.HasPrefix(h.Core, pkl) {
 				return filepath.Join(root, h.Core, file), nil
 			}
 		}
@@ -391,7 +427,7 @@ func (b *Box) Has(system, name string) bool {
 
 // Open returns the path of a listed file. Nothing of the request is used to
 // build a path unless it names something that exists.
-func (b *Box) Open(s Set, core, sfx string) (string, bool) {
+func (b *Box) Open(s Set, core, sfx string) (Content, bool) {
 	r := ref{s.Device, s.System, s.Name}
 	var list []located
 	switch {
@@ -402,10 +438,11 @@ func (b *Box) Open(s Set, core, sfx string) (string, bool) {
 	}
 	for _, f := range list {
 		if f.Core == core && f.Suffix == sfx {
-			return f.path, true
+			c, err := f.open()
+			return c, err == nil
 		}
 	}
-	return "", false
+	return Content{}, false
 }
 
 type incoming struct {
@@ -449,6 +486,11 @@ func (b *Box) Put(s Set, fetch func(File) (io.ReadCloser, error)) (changed bool,
 		if err := download(dest+".part", f, fetch); err != nil {
 			return false, err
 		}
+		if b.pickles.isState(dest) {
+			if err := wrap(dest + ".part"); err != nil {
+				return false, err
+			}
+		}
 	}
 	in = slices.DeleteFunc(in, func(f incoming) bool {
 		if !same(f.part, f.dest) {
@@ -470,6 +512,12 @@ func (b *Box) Put(s Set, fetch func(File) (io.ReadCloser, error)) (changed bool,
 		if f.MTime > 0 {
 			t := time.Unix(f.MTime, 0)
 			os.Chtimes(f.dest, t, t)
+		}
+		if b.pickles.isState(f.dest) {
+			g, _ := b.game(r)
+			if err := b.pickles.list(g, f.dest, f.MTime); err != nil {
+				return true, err
+			}
 		}
 	}
 	return true, nil
@@ -529,7 +577,12 @@ func (b *Box) snapshot(r ref, have []located) error {
 		version = filepath.Join(root, fmt.Sprintf("%s-%02d", stamp, n))
 	}
 	for _, f := range have {
-		data, err := os.ReadFile(f.path)
+		content, err := f.open()
+		if err != nil {
+			return err
+		}
+		data, err := io.ReadAll(content)
+		content.Close()
 		if err != nil {
 			return err
 		}
