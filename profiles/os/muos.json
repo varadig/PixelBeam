@@ -1,0 +1,21 @@
+{
+  "id": "muos",
+  "name": "muOS",
+  "match": {
+    "all": [{"pathExists": "/opt/muos"}],
+    "any": [{"osRelease": {"ID": "muos"}}, {"pathExists": "/mnt/mmc/MUOS"}]
+  },
+  "paths": {
+    "romRoots": ["/mnt/mmc/ROMS", "/mnt/sdcard/ROMS", "/mnt/usb/ROMS"],
+    "bios": "/mnt/mmc/MUOS/bios",
+    "saves": "/mnt/mmc/MUOS/save/file",
+    "states": "/mnt/mmc/MUOS/save/state",
+    "media": "/mnt/mmc/MUOS/info/catalogue",
+    "dataDir": "/mnt/mmc/MUOS/application/PixelBeam/data"
+  },
+  "systemSource": {"type": "folders"},
+  "systemFolders": {"nes": ["NES"], "snes": ["SNES"], "gb": ["GB"], "gbc": ["GBC"], "gba": ["GBA"], "md": ["MD"], "sms": ["MS"], "gg": ["GG"],
+    "pce": ["PCE"], "psx": ["PS"], "n64": ["N64"], "arcade": ["ARCADE"], "ngp": ["NGP"], "atari2600": ["A2600"], "pico8": ["PICO8"]},
+  "createMissingFolders": true,
+  "launcher": {"type": "muos-application", "dir": "/mnt/mmc/MUOS/application"}
+}

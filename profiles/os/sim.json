@@ -1,0 +1,7 @@
+{
+  "id": "sim",
+  "name": "Simulator",
+  "paths": {"romRoots": [], "saves": "{romDir}", "states": "{romDir}", "dataDir": "./data"},
+  "systemSource": {"type": "folders"},
+  "createMissingFolders": true
+}

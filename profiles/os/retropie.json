@@ -1,0 +1,20 @@
+{
+  "id": "retropie",
+  "name": "RetroPie",
+  "match": {
+    "all": [{"pathExists": "/opt/retropie"}],
+    "any": [{"osRelease": {"ID": "raspbian|debian"}}]
+  },
+  "paths": {
+    "romRoots": ["~/RetroPie/roms"],
+    "bios": "~/RetroPie/BIOS",
+    "saves": "{romDir}",
+    "states": "{romDir}",
+    "media": "~/.emulationstation/downloaded_images",
+    "dataDir": "~/.config/pixelbeam"
+  },
+  "systemSource": {"type": "es_systems", "files": ["~/.emulationstation/es_systems.cfg", "/etc/emulationstation/es_systems.cfg"]},
+  "systemFolders": {"md": ["megadrive", "genesis"], "arcade": ["arcade", "fba", "mame-libretro", "mame-mame4all"], "ngp": ["ngp", "ngpc"]},
+  "createMissingFolders": true,
+  "launcher": {"type": "retropie-port", "dir": "~/RetroPie/roms/ports"}
+}

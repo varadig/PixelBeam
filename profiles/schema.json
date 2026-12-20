@@ -1,0 +1,63 @@
+{
+  "$defs": {
+    "strings": {"type": "array", "items": {"type": "string"}},
+    "matcher": {
+      "type": "object", "additionalProperties": false, "minProperties": 1, "maxProperties": 1,
+      "properties": {
+        "pathExists": {"type": "string"},
+        "fileContains": {"type": "object", "required": ["path", "regex"], "additionalProperties": false,
+          "properties": {"path": {"type": "string"}, "regex": {"type": "string"}}},
+        "osRelease": {"type": "object", "additionalProperties": {"type": "string"}},
+        "deviceTreeModel": {"type": "string"},
+        "cpuinfo": {"type": "object", "additionalProperties": {"type": "string"}},
+        "arch": {"type": "string"},
+        "processRunning": {"type": "string"},
+        "inputName": {"type": "string"},
+        "fbResolution": {"type": "object", "required": ["w", "h"], "additionalProperties": false,
+          "properties": {"w": {"type": "integer"}, "h": {"type": "integer"}}},
+        "hasAnalog": {"type": "boolean"}
+      }
+    },
+    "match": {"type": "object", "additionalProperties": false,
+      "properties": {
+        "all": {"type": "array", "items": {"$ref": "#/$defs/matcher"}},
+        "any": {"type": "array", "items": {"$ref": "#/$defs/matcher"}}
+      }},
+    "os": {
+      "type": "object", "additionalProperties": false, "required": ["id", "name", "paths"],
+      "properties": {
+        "id": {"type": "string"},
+        "name": {"type": "string"},
+        "match": {"$ref": "#/$defs/match"},
+        "paths": {"type": "object", "additionalProperties": false, "required": ["romRoots", "dataDir"],
+          "properties": {
+            "romRoots": {"$ref": "#/$defs/strings"}, "bios": {"type": "string"}, "saves": {"type": "string"},
+            "states": {"type": "string"}, "media": {"type": "string"}, "dataDir": {"type": "string"}
+          }},
+        "systemSource": {"type": "object", "additionalProperties": false, "required": ["type"],
+          "properties": {"type": {"type": "string", "enum": ["es_systems", "folders"]}, "files": {"$ref": "#/$defs/strings"}}},
+        "systemFolders": {"type": "object", "additionalProperties": {"$ref": "#/$defs/strings"}},
+        "createMissingFolders": {"type": "boolean"},
+        "launcher": {"type": "object", "additionalProperties": false, "required": ["type"],
+          "properties": {"type": {"type": "string"}, "dir": {"type": "string"}}}
+      }
+    },
+    "device": {
+      "type": "object", "additionalProperties": false, "required": ["id", "name", "display", "input"],
+      "properties": {
+        "id": {"type": "string"},
+        "name": {"type": "string"},
+        "os": {"$ref": "#/$defs/strings"},
+        "match": {"$ref": "#/$defs/match"},
+        "arch": {"$ref": "#/$defs/strings"},
+        "display": {"type": "object", "additionalProperties": false, "required": ["width", "height"],
+          "properties": {"width": {"type": "integer"}, "height": {"type": "integer"},
+            "rotation": {"type": "integer", "enum": [0, 90, 180, 270]}, "fb": {"type": "string"}}},
+        "input": {"type": "object", "additionalProperties": false, "required": ["keymap"],
+          "properties": {"keymap": {"type": "string"}, "analog": {"type": "boolean"}}},
+        "network": {"type": "object", "additionalProperties": false,
+          "properties": {"wifi": {"type": "boolean"}, "iface": {"type": "string"}}}
+      }
+    }
+  }
+}

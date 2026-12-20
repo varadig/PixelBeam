@@ -1,0 +1,10 @@
+{
+  "id": "rg35xx-2024",
+  "name": "Anbernic RG35XX 2024",
+  "os": ["muos"],
+  "match": {"all": [{"fileContains": {"path": "/opt/muos/device/config/board/name", "regex": "^(rg35xx-2024)\\s*$"}}]},
+  "arch": ["aarch64"],
+  "display": {"width": 640, "height": 480, "rotation": 0, "fb": "/dev/fb0"},
+  "input": {"keymap": "muos-h700", "analog": false},
+  "network": {"wifi": true, "iface": "wlan0"}
+}

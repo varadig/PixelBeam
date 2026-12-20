@@ -1,0 +1,74 @@
+{
+  "a": {
+    "device": "muOS-Keys",
+    "type": "EV_KEY",
+    "code": 304,
+    "value": 1
+  },
+  "b": {
+    "device": "muOS-Keys",
+    "type": "EV_KEY",
+    "code": 305,
+    "value": 1
+  },
+  "down": {
+    "device": "muOS-Keys",
+    "type": "EV_ABS",
+    "code": 17,
+    "value": 1
+  },
+  "l": {
+    "device": "muOS-Keys",
+    "type": "EV_KEY",
+    "code": 310,
+    "value": 1
+  },
+  "left": {
+    "device": "muOS-Keys",
+    "type": "EV_ABS",
+    "code": 16,
+    "value": -1
+  },
+  "r": {
+    "device": "muOS-Keys",
+    "type": "EV_KEY",
+    "code": 311,
+    "value": 1
+  },
+  "right": {
+    "device": "muOS-Keys",
+    "type": "EV_ABS",
+    "code": 16,
+    "value": 1
+  },
+  "select": {
+    "device": "muOS-Keys",
+    "type": "EV_KEY",
+    "code": 314,
+    "value": 1
+  },
+  "start": {
+    "device": "muOS-Keys",
+    "type": "EV_KEY",
+    "code": 315,
+    "value": 1
+  },
+  "up": {
+    "device": "muOS-Keys",
+    "type": "EV_ABS",
+    "code": 17,
+    "value": -1
+  },
+  "x": {
+    "device": "muOS-Keys",
+    "type": "EV_KEY",
+    "code": 308,
+    "value": 1
+  },
+  "y": {
+    "device": "muOS-Keys",
+    "type": "EV_KEY",
+    "code": 307,
+    "value": 1
+  }
+}

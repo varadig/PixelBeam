@@ -1,0 +1,13 @@
+{
+  "id": "gamepi20",
+  "name": "Waveshare GamePi20",
+  "os": ["retropie"],
+  "match": {
+    "all": [{"deviceTreeModel": "Raspberry Pi Zero (2 )?W"}],
+    "any": [{"processRunning": "^fbcp$"}, {"inputName": "GPIO Controller"}]
+  },
+  "arch": ["armv6l", "armv7l", "aarch64"],
+  "display": {"width": 640, "height": 480, "rotation": 0, "fb": "/dev/fb0"},
+  "input": {"keymap": "gamepi20", "analog": false},
+  "network": {"wifi": true, "iface": "wlan0"}
+}

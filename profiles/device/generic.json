@@ -1,0 +1,7 @@
+{
+  "id": "generic",
+  "name": "Generic device",
+  "display": {"width": 0, "height": 0, "fb": "/dev/fb0"},
+  "input": {"keymap": "keyboard"},
+  "network": {"wifi": true}
+}

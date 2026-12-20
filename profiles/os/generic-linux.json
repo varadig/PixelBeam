@@ -1,0 +1,7 @@
+{
+  "id": "generic-linux",
+  "name": "Generic Linux",
+  "paths": {"romRoots": ["~/roms", "/roms"], "saves": "{romDir}", "states": "{romDir}", "dataDir": "~/.config/pixelbeam"},
+  "systemSource": {"type": "folders"},
+  "createMissingFolders": true
+}

@@ -1,0 +1,4 @@
+{
+  "facts-gamepi20-2026-12-20.json": {"os": "retropie", "device": "gamepi20"},
+  "facts-muos-7b1f12-2026-12-20.json": {"os": "muos", "device": "rg35xx-plus"}
+}

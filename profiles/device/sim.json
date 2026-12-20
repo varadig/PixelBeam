@@ -1,0 +1,7 @@
+{
+  "id": "sim",
+  "name": "Simulator",
+  "os": ["sim"],
+  "display": {"width": 320, "height": 240},
+  "input": {"keymap": "sim"}
+}

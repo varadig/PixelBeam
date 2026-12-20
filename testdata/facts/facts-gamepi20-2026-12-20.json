@@ -1,0 +1,945 @@
+{
+  "time": "2026-12-20T07:35:23Z",
+  "hostname": "gamepi20",
+  "goarch": "arm",
+  "kernel": {
+    "sysname": "Linux",
+    "release": "5.10.103-v7+",
+    "version": "#1529 SMP Tue Mar 8 12:21:37 GMT 2022",
+    "machine": "armv7l"
+  },
+  "osRelease": {
+    "BUG_REPORT_URL": "http://www.raspbian.org/RaspbianBugs",
+    "HOME_URL": "http://www.raspbian.org/",
+    "ID": "raspbian",
+    "ID_LIKE": "debian",
+    "NAME": "Raspbian GNU/Linux",
+    "PRETTY_NAME": "Raspbian GNU/Linux 10 (buster)",
+    "SUPPORT_URL": "http://www.raspbian.org/RaspbianForums",
+    "VERSION": "10 (buster)",
+    "VERSION_CODENAME": "buster",
+    "VERSION_ID": "10"
+  },
+  "deviceTreeModel": "Raspberry Pi Zero 2 W Rev 1.0",
+  "cpuinfo": {
+    "CPU architecture": "7",
+    "Hardware": "BCM2835",
+    "Model": "Raspberry Pi Zero 2 W Rev 1.0",
+    "Revision": "902120",
+    "model name": "ARMv7 Processor rev 4 (v7l)"
+  },
+  "memTotalKB": 243564,
+  "paths": {
+    "/mnt/mmc": false,
+    "/mnt/mmc/MUOS": false,
+    "/mnt/sdcard": false,
+    "/mnt/union": false,
+    "/opt/muos": false,
+    "/opt/retropie": true,
+    "/storage": false,
+    "/userdata": false
+  },
+  "framebuffers": [
+    {
+      "device": "/dev/fb0",
+      "id": "BCM2708 FB",
+      "width": 640,
+      "height": 480,
+      "virtualWidth": 640,
+      "virtualHeight": 480,
+      "xOffset": 0,
+      "yOffset": 0,
+      "bpp": 32,
+      "stride": 2560,
+      "memLen": 1228800,
+      "rotate": 0,
+      "red": {
+        "offset": 16,
+        "length": 8
+      },
+      "green": {
+        "offset": 8,
+        "length": 8
+      },
+      "blue": {
+        "offset": 0,
+        "length": 8
+      },
+      "alpha": {
+        "offset": 24,
+        "length": 8
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "path": "/dev/input/event0",
+      "name": "GPIO Controller 1",
+      "phys": "input0",
+      "bus": 21,
+      "vendor": 1,
+      "product": 5,
+      "keys": [
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315
+      ],
+      "abs": [
+        {
+          "code": 0,
+          "min": -1,
+          "max": 1,
+          "flat": 0
+        },
+        {
+          "code": 1,
+          "min": -1,
+          "max": 1,
+          "flat": 0
+        }
+      ]
+    }
+  ],
+  "processes": [
+    "(sd-pam)",
+    "DWC Notificatio",
+    "SMIO",
+    "alsactl",
+    "avahi-daemon",
+    "bash",
+    "blkcg_punt_bio",
+    "bluetoothd",
+    "brcmf_wdog/mmc1",
+    "brcmf_wq/mmc1:0",
+    "cfg80211",
+    "cleanupd",
+    "cpuhp/0",
+    "cpuhp/1",
+    "cpuhp/2",
+    "cpuhp/3",
+    "cron",
+    "dbus-daemon",
+    "dhcpcd",
+    "ext4-rsv-conver",
+    "fbcp",
+    "hciattach",
+    "ipv6_addrconf",
+    "iscsi_destroy",
+    "iscsi_eh",
+    "jbd2/mmcblk0p2-",
+    "kauditd",
+    "kblockd",
+    "kcompactd0",
+    "kdevtmpfs",
+    "khungtaskd",
+    "ksoftirqd/0",
+    "ksoftirqd/1",
+    "ksoftirqd/2",
+    "ksoftirqd/3",
+    "kswapd0",
+    "kthreadd",
+    "kworker/0:0-events",
+    "kworker/0:0H-mmc_complete",
+    "kworker/0:1-events",
+    "kworker/0:1H",
+    "kworker/0:2-events",
+    "kworker/0:2H-mmc_complete",
+    "kworker/1:0",
+    "kworker/1:0H",
+    "kworker/1:1-mm_percpu_wq",
+    "kworker/1:1H-kblockd",
+    "kworker/1:2H",
+    "kworker/2:0",
+    "kworker/2:0H",
+    "kworker/2:1-mm_percpu_wq",
+    "kworker/2:1H-kblockd",
+    "kworker/2:2-events",
+    "kworker/2:2H",
+    "kworker/3:0-mm_percpu_wq",
+    "kworker/3:0H",
+    "kworker/3:1-events_power_efficient",
+    "kworker/3:1H-kblockd",
+    "kworker/3:2H",
+    "kworker/3:5-events_power_efficient",
+    "kworker/u8:0-events_unbound",
+    "kworker/u8:1-brcmf_wq/mmc1:0001:1",
+    "kworker/u8:2-events_unbound",
+    "kworker/u9:1-hci0",
+    "kworker/u9:2-hci0",
+    "login",
+    "lpqd",
+    "migration/0",
+    "migration/1",
+    "migration/2",
+    "migration/3",
+    "mm_percpu_wq",
+    "mmal-vchiq",
+    "mmc_complete",
+    "netns",
+    "nfsiod",
+    "nmbd",
+    "oom_reaper",
+    "probe-armv6",
+    "rcu_gp",
+    "rcu_par_gp",
+    "rcu_sched",
+    "rcu_tasks_rude_",
+    "rcu_tasks_trace",
+    "rngd",
+    "rpciod",
+    "rsyslogd",
+    "sleep",
+    "smbd",
+    "smbd-notifyd",
+    "sshd",
+    "systemd",
+    "systemd-journal",
+    "systemd-logind",
+    "systemd-timesyn",
+    "systemd-udevd",
+    "thd",
+    "vchiq-keep/0",
+    "vchiq-recy/0",
+    "vchiq-slot/0",
+    "vchiq-sync/0",
+    "watchdogd",
+    "wpa_supplicant",
+    "writeback",
+    "xprtiod",
+    "zswap-shrink"
+  ],
+  "network": [
+    {
+      "name": "lo",
+      "up": true,
+      "addrs": [
+        "127.0.0.1/8"
+      ]
+    },
+    {
+      "name": "wlan0",
+      "up": true,
+      "addrs": [
+        "192.168.68.118/24"
+      ]
+    }
+  ],
+  "mounts": [
+    {
+      "device": "/dev/root",
+      "point": "/",
+      "fstype": "ext4",
+      "options": "rw,noatime",
+      "totalBytes": 15352541184,
+      "freeBytes": 6259716096
+    },
+    {
+      "device": "devtmpfs",
+      "point": "/dev",
+      "fstype": "devtmpfs",
+      "options": "rw,relatime,size=88500k,nr_inodes=22125,mode=755",
+      "totalBytes": 90624000,
+      "freeBytes": 90624000
+    },
+    {
+      "device": "tmpfs",
+      "point": "/dev/shm",
+      "fstype": "tmpfs",
+      "options": "rw,nosuid,nodev",
+      "totalBytes": 124702720,
+      "freeBytes": 124686336
+    },
+    {
+      "device": "tmpfs",
+      "point": "/run",
+      "fstype": "tmpfs",
+      "options": "rw,nosuid,nodev,mode=755",
+      "totalBytes": 124702720,
+      "freeBytes": 121753600
+    },
+    {
+      "device": "tmpfs",
+      "point": "/run/lock",
+      "fstype": "tmpfs",
+      "options": "rw,nosuid,nodev,noexec,relatime,size=5120k",
+      "totalBytes": 5242880,
+      "freeBytes": 5238784
+    },
+    {
+      "device": "tmpfs",
+      "point": "/sys/fs/cgroup",
+      "fstype": "tmpfs",
+      "options": "ro,nosuid,nodev,noexec,mode=755",
+      "totalBytes": 124702720,
+      "freeBytes": 124702720
+    },
+    {
+      "device": "systemd-1",
+      "point": "/proc/sys/fs/binfmt_misc",
+      "fstype": "autofs",
+      "options": "rw,relatime,fd=34,pgrp=1,timeout=0,minproto=5,maxproto=5,direct",
+      "totalBytes": 0,
+      "freeBytes": 0
+    },
+    {
+      "device": "sunrpc",
+      "point": "/run/rpc_pipefs",
+      "fstype": "rpc_pipefs",
+      "options": "rw,relatime",
+      "totalBytes": 0,
+      "freeBytes": 0
+    },
+    {
+      "device": "/dev/mmcblk0p1",
+      "point": "/boot",
+      "fstype": "vfat",
+      "options": "rw,relatime,fmask=0022,dmask=0022,codepage=437,iocharset=ascii,shortname=mixed,errors=remount-ro",
+      "totalBytes": 268152832,
+      "freeBytes": 216940544
+    },
+    {
+      "device": "tmpfs",
+      "point": "/run/user/1000",
+      "fstype": "tmpfs",
+      "options": "rw,nosuid,nodev,relatime,size=24356k,mode=700,uid=1000,gid=1000",
+      "totalBytes": 24940544,
+      "freeBytes": 24940544
+    }
+  ],
+  "samples": [
+    {
+      "path": "/opt/retropie",
+      "isDir": true,
+      "mode": "drwxr-xr-x",
+      "size": 4096,
+      "entries": [
+        "VERSION",
+        "admin",
+        "configs",
+        "emulators",
+        "lib",
+        "libretrocores",
+        "ports",
+        "supplementary"
+      ]
+    },
+    {
+      "path": "/opt/retropie/VERSION",
+      "isDir": false,
+      "mode": "-rw-r--r--",
+      "size": 7,
+      "content": "4.8.12\n"
+    },
+    {
+      "path": "/opt/retropie/configs",
+      "isDir": true,
+      "mode": "drwxr-xr-x",
+      "size": 4096,
+      "entries": [
+        "all",
+        "amstradcpc",
+        "arcade",
+        "atari2600",
+        "atari5200",
+        "atari7800",
+        "atari800",
+        "atarilynx",
+        "c64",
+        "channelf",
+        "coleco",
+        "dreamcast",
+        "fba",
+        "fds",
+        "gamegear",
+        "gb",
+        "gba",
+        "gbc",
+        "mame-libretro",
+        "mame-mame4all",
+        "mastersystem",
+        "megadrive",
+        "msx",
+        "n64",
+        "neogeo",
+        "nes",
+        "ngp",
+        "ngpc",
+        "pcengine",
+        "ports",
+        "psx",
+        "sega32x",
+        "segacd",
+        "sg-1000",
+        "snes",
+        "tic80",
+        "vectrex",
+        "zxspectrum"
+      ]
+    },
+    {
+      "path": "/boot/config.txt",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 2073,
+      "content": "# For more options and information see\n# http://rpf.io/configtxt\n# Some settings may impact device functionality. See link above for details\n\n# uncomment if you get no picture on HDMI for a default \"safe\" mode\n#hdmi_safe=1\n\n# uncomment this if your display has a black border of unused pixels visible\n# and your display can output without overscan\ndisable_overscan=1\n\n# uncomment the following to adjust overscan. Use positive numbers if console\n# goes off screen, and negative if there is too much border\n#overscan_left=16\n#overscan_right=16\n#overscan_top=16\n#overscan_bottom=16\n\n# uncomment to force a console size. By default it will be display's size minus\n# overscan.\n#framebuffer_width=1280\n#framebuffer_height=720\n\n# uncomment if hdmi display is not detected and composite is being output\n#hdmi_force_hotplug=1\n\n# uncomment to force a specific HDMI mode (this will force VGA)\n#hdmi_group=1\n#hdmi_mode=1\n\n# uncomment to force a HDMI mode rather than DVI. This can make audio work in\n# DMT (computer monitor) modes\n#hdmi_drive=2\n\n# uncomment to increase signal to HDMI, if you have interference, blanking, or\n# no display\n#config_hdmi_boost=4\n\n# uncomment for composite PAL\n#sdtv_mode=2\n\n#uncomment to overclock the arm. 700 MHz is the default.\n#arm_freq=800\n\n# Uncomment some or all of these to enable the optional hardware interfaces\n#dtparam=i2c_arm=on\n#dtparam=i2s=on\n#dtparam=spi=on\n\n# Uncomment this to enable infrared communication.\n#dtoverlay=gpio-ir,gpio_pin=17\n#dtoverlay=gpio-ir-tx,gpio_pin=18\n\n# Additional overlays and parameters are documented /boot/overlays/README\n\n# Enable audio (loads snd_bcm2835)\ndtparam=audio=on\n\n[pi4]\n# Enable DRM VC4 V3D driver on top of the dispmanx display stack\ndtoverlay=vc4-fkms-v3d\nmax_framebuffers=2\n\n[all]\n#dtoverlay=vc4-fkms-v3d\ngpu_mem_256=128\ngpu_mem_512=256\ngpu_mem_1024=256\n#overscan_scale=1\n\nhdmi_force_hotplug=1\nhdmi_cvt=640 480 60 1 0 0 0\nhdmi_group=2\nhdmi_mode=1\nhdmi_mode=87\ndisplay_rotate=0\ndtoverlay=audremap,pins_18_19\ndtoverlay=dwc2,dr_mode=host\n\ndtparam=act_led_trigger=actpwr\ndtoverlay=dwc2,dr_mode=host\n"
+    },
+    {
+      "path": "/etc/rc.local",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 425,
+      "content": "#!/bin/sh -e\n#\n# rc.local\n#\n# This script is executed at the end of each multiuser runlevel.\n# Make sure that the script will \"exit 0\" on success or any other\n# value on error.\n#\n# In order to enable or disable this script just change the execution\n# bits.\n#\n# By default this script does nothing.\n\n# Print the IP address\n_IP=$(hostname -I) || true\nif [ \"$_IP\" ]; then\n  printf \"My IP address is %s\\n\" \"$_IP\"\nfi\nfbcp\u0026\nexit 0\n"
+    },
+    {
+      "path": "/home/pi/RetroPie/roms/ports",
+      "isDir": true,
+      "mode": "drwxr-xr-x",
+      "size": 4096,
+      "entries": [
+        "Kodi.sh",
+        "Minecraft.sh",
+        "Quake II.sh",
+        "Quake III Arena.sh",
+        "quake2",
+        "quake3"
+      ]
+    },
+    {
+      "path": "/home/pi/RetroPie/BIOS",
+      "isDir": true,
+      "mode": "drwxr-xr-x",
+      "size": 4096,
+      "entries": [
+        "amiga",
+        "fast.bin",
+        "fbneo",
+        "mame2003",
+        "palettes",
+        "skip.bin",
+        "system.bin"
+      ]
+    },
+    {
+      "path": "/home/pi/.emulationstation/gamelists",
+      "isDir": true,
+      "mode": "drwxr-xr-x",
+      "size": 4096,
+      "entries": [
+        "gba",
+        "nes",
+        "ports",
+        "psx",
+        "retropie",
+        "snes",
+        "tic80",
+        "zxspectrum"
+      ]
+    },
+    {
+      "path": "/home/pi/.emulationstation/downloaded_images",
+      "isDir": true,
+      "mode": "drwxr-xr-x",
+      "size": 4096,
+      "entries": [
+        "gba",
+        "nes",
+        "psx",
+        "snes",
+        "zxspectrum"
+      ]
+    }
+  ],
+  "esSystems": [
+    {
+      "file": "/etc/emulationstation/es_systems.cfg",
+      "name": "amstradcpc",
+      "path": "/home/pi/RetroPie/roms/amstradcpc",
+      "extension": ".cdt .cpc .cpr .dsk .m3u .tap .zip .CDT .CPC .CPR .DSK .M3U .TAP .ZIP"
+    },
+    {
+      "file": "/etc/emulationstation/es_systems.cfg",
+      "name": "arcade",
+      "path": "/home/pi/RetroPie/roms/arcade",
+      "extension": ".7z .cue .fba .iso .zip .7Z .CUE .FBA .ISO .ZIP"
+    },
+    {
+      "file": "/etc/emulationstation/es_systems.cfg",
+      "name": "atari2600",
+      "path": "/home/pi/RetroPie/roms/atari2600",
+      "extension": ".7z .a26 .bin .rom .zip .gz .7Z .A26 .BIN .ROM .ZIP .GZ"
+    },
+    {
+      "file": "/etc/emulationstation/es_systems.cfg",
+      "name": "atari5200",
+      "path": "/home/pi/RetroPie/roms/atari5200",
+      "extension": ".7z .a52 .bin .car .zip .7Z .A52 .BIN .CAR .ZIP"
+    },
+    {
+      "file": "/etc/emulationstation/es_systems.cfg",
+      "name": "atari7800",
+      "path": "/home/pi/RetroPie/roms/atari7800",
+      "extension": ".7z .a78 .bin .zip .7Z .A78 .BIN .ZIP"
+    },
+    {
+      "file": "/etc/emulationstation/es_systems.cfg",
+      "name": "atari800",
+      "path": "/home/pi/RetroPie/roms/atari800",
+      "extension": ".7z .atr .atr.gz .atx .bas .bin .car .cas .com .dcm .rom .xex .xfd .xfd.gz .zip .7Z .ATR .ATR.GZ .ATX .BAS .BIN .CAR .CAS .COM .DCM .ROM .XEX .XFD .XFD.GZ .ZIP"
+    },
+    {
+      "file": "/etc/emulationstation/es_systems.cfg",
+      "name": "atarilynx",
+      "path": "/home/pi/RetroPie/roms/atarilynx",
+      "extension": ".7z .lnx .zip .7Z .LNX .ZIP"
+    },
+    {
+      "file": "/etc/emulationstation/es_systems.cfg",
+      "name": "c64",
+      "path": "/home/pi/RetroPie/roms/c64",
+      "extension": ".cmd .crt .d64 .d71 .d80 .d81 .g64 .prg .m3u .t64 .tap .x64 .zip .vsf .CMD .CRT .D64 .D71 .D80 .D81 .G64 .PRG .M3U .T64 .TAP .X64 .ZIP .VSF"
+    },
+    {
+      "file": "/etc/emulationstation/es_systems.cfg",
+      "name": "channelf",
+      "path": "/home/pi/RetroPie/roms/channelf",
+      "extension": ".bin .rom .zip .7z .BIN .ROM .ZIP .7Z"
+    },
+    {
+      "file": "/etc/emulationstation/es_systems.cfg",
+      "name": "coleco",
+      "path": "/home/pi/RetroPie/roms/coleco",
+      "extension": ".bin .col .rom .zip .BIN .COL .ROM .ZIP"
+    },
+    {
+      "file": "/etc/emulationstation/es_systems.cfg",
+      "name": "fba",
+      "path": "/home/pi/RetroPie/roms/fba",
+      "extension": ".7z .cue .fba .iso .zip .7Z .CUE .FBA .ISO .ZIP"
+    },
+    {
+      "file": "/etc/emulationstation/es_systems.cfg",
+      "name": "fds",
+      "path": "/home/pi/RetroPie/roms/fds",
+      "extension": ".7z .nes .fds .zip .7Z .NES .FDS .ZIP"
+    },
+    {
+      "file": "/etc/emulationstation/es_systems.cfg",
+      "name": "gamegear",
+      "path": "/home/pi/RetroPie/roms/gamegear",
+      "extension": ".7z .gg .bin .sms .zip .7Z .GG .BIN .SMS .ZIP"
+    },
+    {
+      "file": "/etc/emulationstation/es_systems.cfg",
+      "name": "gb",
+      "path": "/home/pi/RetroPie/roms/gb",
+      "extension": ".7z .gb .zip .7Z .GB .ZIP"
+    },
+    {
+      "file": "/etc/emulationstation/es_systems.cfg",
+      "name": "gba",
+      "path": "/home/pi/RetroPie/roms/gba",
+      "extension": ".7z .gba .zip .7Z .GBA .ZIP"
+    },
+    {
+      "file": "/etc/emulationstation/es_systems.cfg",
+      "name": "gbc",
+      "path": "/home/pi/RetroPie/roms/gbc",
+      "extension": ".7z .gbc .zip .7Z .GBC .ZIP"
+    },
+    {
+      "file": "/etc/emulationstation/es_systems.cfg",
+      "name": "mame-libretro",
+      "path": "/home/pi/RetroPie/roms/mame-libretro",
+      "extension": ".zip .ZIP"
+    },
+    {
+      "file": "/etc/emulationstation/es_systems.cfg",
+      "name": "mame-mame4all",
+      "path": "/home/pi/RetroPie/roms/mame-mame4all",
+      "extension": ".zip .ZIP"
+    },
+    {
+      "file": "/etc/emulationstation/es_systems.cfg",
+      "name": "mastersystem",
+      "path": "/home/pi/RetroPie/roms/mastersystem",
+      "extension": ".7z .sms .bin .zip .7Z .SMS .BIN .ZIP"
+    },
+    {
+      "file": "/etc/emulationstation/es_systems.cfg",
+      "name": "megadrive",
+      "path": "/home/pi/RetroPie/roms/megadrive",
+      "extension": ".7z .smd .bin .gen .md .sg .zip .7Z .SMD .BIN .GEN .MD .SG .ZIP"
+    },
+    {
+      "file": "/etc/emulationstation/es_systems.cfg",
+      "name": "msx",
+      "path": "/home/pi/RetroPie/roms/msx",
+      "extension": ".cas .rom .mx1 .mx2 .col .dsk .zip .m3u .CAS .ROM .MX1 .MX2 .COL .DSK .ZIP .M3U"
+    },
+    {
+      "file": "/etc/emulationstation/es_systems.cfg",
+      "name": "n64",
+      "path": "/home/pi/RetroPie/roms/n64",
+      "extension": ".z64 .n64 .v64 .zip .Z64 .N64 .V64 .ZIP"
+    },
+    {
+      "file": "/etc/emulationstation/es_systems.cfg",
+      "name": "neogeo",
+      "path": "/home/pi/RetroPie/roms/neogeo",
+      "extension": ".7z .chd .cue .fba .iso .zip .7Z .CHD .CUE .FBA .ISO .ZIP"
+    },
+    {
+      "file": "/etc/emulationstation/es_systems.cfg",
+      "name": "nes",
+      "path": "/home/pi/RetroPie/roms/nes",
+      "extension": ".7z .nes .zip .7Z .NES .ZIP"
+    },
+    {
+      "file": "/etc/emulationstation/es_systems.cfg",
+      "name": "ngp",
+      "path": "/home/pi/RetroPie/roms/ngp",
+      "extension": ".7z .ngp .zip .7Z .NGP .ZIP"
+    },
+    {
+      "file": "/etc/emulationstation/es_systems.cfg",
+      "name": "ngpc",
+      "path": "/home/pi/RetroPie/roms/ngpc",
+      "extension": ".7z .ngc .zip .7Z .NGC .ZIP"
+    },
+    {
+      "file": "/etc/emulationstation/es_systems.cfg",
+      "name": "pcengine",
+      "path": "/home/pi/RetroPie/roms/pcengine",
+      "extension": ".7z .pce .ccd .chd .cue .zip .7Z .PCE .CCD .CHD .CUE .ZIP"
+    },
+    {
+      "file": "/etc/emulationstation/es_systems.cfg",
+      "name": "ports",
+      "path": "/home/pi/RetroPie/roms/ports",
+      "extension": ".sh .SH"
+    },
+    {
+      "file": "/etc/emulationstation/es_systems.cfg",
+      "name": "psx",
+      "path": "/home/pi/RetroPie/roms/psx",
+      "extension": ".cue .cbn .chd .img .iso .m3u .mdf .pbp .toc .z .znx .CUE .CBN .CHD .IMG .ISO .M3U .MDF .PBP .TOC .Z .ZNX"
+    },
+    {
+      "file": "/etc/emulationstation/es_systems.cfg",
+      "name": "retropie",
+      "path": "/home/pi/RetroPie/retropiemenu",
+      "extension": ".rp .sh"
+    },
+    {
+      "file": "/etc/emulationstation/es_systems.cfg",
+      "name": "sega32x",
+      "path": "/home/pi/RetroPie/roms/sega32x",
+      "extension": ".7z .32x .smd .bin .md .zip .7Z .32X .SMD .BIN .MD .ZIP"
+    },
+    {
+      "file": "/etc/emulationstation/es_systems.cfg",
+      "name": "segacd",
+      "path": "/home/pi/RetroPie/roms/segacd",
+      "extension": ".iso .cue .chd .m3u .ISO .CUE .CHD .M3U"
+    },
+    {
+      "file": "/etc/emulationstation/es_systems.cfg",
+      "name": "sg-1000",
+      "path": "/home/pi/RetroPie/roms/sg-1000",
+      "extension": ".7z .sg .bin .zip .7Z .SG .BIN .ZIP"
+    },
+    {
+      "file": "/etc/emulationstation/es_systems.cfg",
+      "name": "snes",
+      "path": "/home/pi/RetroPie/roms/snes",
+      "extension": ".7z .bin .bs .smc .sfc .fig .swc .mgd .zip .7Z .BIN .BS .SMC .SFC .FIG .SWC .MGD .ZIP"
+    },
+    {
+      "file": "/etc/emulationstation/es_systems.cfg",
+      "name": "tic80",
+      "path": "/home/pi/RetroPie/roms/tic80",
+      "extension": ".tic .zip .TIC .ZIP"
+    },
+    {
+      "file": "/etc/emulationstation/es_systems.cfg",
+      "name": "vectrex",
+      "path": "/home/pi/RetroPie/roms/vectrex",
+      "extension": ".7z .vec .gam .bin .zip .7Z .VEC .GAM .BIN .ZIP"
+    },
+    {
+      "file": "/etc/emulationstation/es_systems.cfg",
+      "name": "zxspectrum",
+      "path": "/home/pi/RetroPie/roms/zxspectrum",
+      "extension": ".7z .sh .sna .szx .z80 .tap .tzx .gz .udi .mgt .img .trd .scl .dsk .zip .rzx .7Z .SH .SNA .SZX .Z80 .TAP .TZX .GZ .UDI .MGT .IMG .TRD .SCL .DSK .ZIP .RZX"
+    }
+  ],
+  "romRoots": [
+    {
+      "path": "/home/pi/RetroPie/roms",
+      "folders": [
+        {
+          "name": "amstradcpc",
+          "files": 0,
+          "extensions": {}
+        },
+        {
+          "name": "arcade",
+          "files": 0,
+          "extensions": {}
+        },
+        {
+          "name": "atari2600",
+          "files": 0,
+          "extensions": {}
+        },
+        {
+          "name": "atari5200",
+          "files": 0,
+          "extensions": {}
+        },
+        {
+          "name": "atari7800",
+          "files": 0,
+          "extensions": {}
+        },
+        {
+          "name": "atari800",
+          "files": 0,
+          "extensions": {}
+        },
+        {
+          "name": "atarilynx",
+          "files": 0,
+          "extensions": {}
+        },
+        {
+          "name": "c64",
+          "files": 0,
+          "extensions": {}
+        },
+        {
+          "name": "channelf",
+          "files": 0,
+          "extensions": {}
+        },
+        {
+          "name": "coleco",
+          "files": 0,
+          "extensions": {}
+        },
+        {
+          "name": "fba",
+          "files": 0,
+          "extensions": {}
+        },
+        {
+          "name": "fds",
+          "files": 0,
+          "extensions": {}
+        },
+        {
+          "name": "gamegear",
+          "files": 0,
+          "extensions": {}
+        },
+        {
+          "name": "gb",
+          "files": 0,
+          "extensions": {}
+        },
+        {
+          "name": "gba",
+          "files": 29,
+          "extensions": {
+            ".gba": 20,
+            ".srm": 6,
+            ".state": 3
+          }
+        },
+        {
+          "name": "gbc",
+          "files": 0,
+          "extensions": {}
+        },
+        {
+          "name": "genesis",
+          "files": 0,
+          "extensions": {}
+        },
+        {
+          "name": "mame-libretro",
+          "files": 0,
+          "extensions": {}
+        },
+        {
+          "name": "mame-mame4all",
+          "files": 0,
+          "extensions": {}
+        },
+        {
+          "name": "mastersystem",
+          "files": 0,
+          "extensions": {}
+        },
+        {
+          "name": "megadrive",
+          "files": 0,
+          "extensions": {}
+        },
+        {
+          "name": "msx",
+          "files": 0,
+          "extensions": {}
+        },
+        {
+          "name": "n64",
+          "files": 0,
+          "extensions": {}
+        },
+        {
+          "name": "neogeo",
+          "files": 0,
+          "extensions": {}
+        },
+        {
+          "name": "nes",
+          "files": 82,
+          "extensions": {
+            ".dat": 7,
+            ".exe": 2,
+            ".ini": 1,
+            ".me": 1,
+            ".nes": 48,
+            ".pcx": 6,
+            ".pif": 1,
+            ".srm": 1,
+            ".st0": 1,
+            ".state": 4,
+            ".txt": 8,
+            ".url": 1,
+            ".vlp": 1
+          }
+        },
+        {
+          "name": "ngp",
+          "files": 0,
+          "extensions": {}
+        },
+        {
+          "name": "ngpc",
+          "files": 0,
+          "extensions": {}
+        },
+        {
+          "name": "pcengine",
+          "files": 25,
+          "extensions": {
+            ".bat": 1,
+            ".dat": 7,
+            ".diz": 1,
+            ".exe": 1,
+            ".me": 1,
+            ".pcx": 11,
+            ".pif": 2,
+            ".xxx": 1
+          }
+        },
+        {
+          "name": "ports",
+          "files": 258,
+          "extensions": {
+            ".bin": 1,
+            ".bmp": 48,
+            ".cab": 3,
+            ".dat": 2,
+            ".ex_": 1,
+            ".gif": 64,
+            ".html": 38,
+            ".ico": 1,
+            ".ini": 1,
+            ".ins": 1,
+            ".jpg": 20,
+            ".lid": 1,
+            ".md2": 2,
+            ".pak": 1,
+            ".pcx": 54,
+            ".pk3": 9,
+            ".sh": 4,
+            ".spd": 1,
+            ".tag": 1,
+            ".txt": 4,
+            ".wav": 1
+          }
+        },
+        {
+          "name": "psx",
+          "files": 69,
+          "extensions": {
+            ".bin": 45,
+            ".cue": 8,
+            ".html": 5,
+            ".mcd": 2,
+            ".srm": 8,
+            ".state": 1
+          }
+        },
+        {
+          "name": "sega32x",
+          "files": 0,
+          "extensions": {}
+        },
+        {
+          "name": "segacd",
+          "files": 0,
+          "extensions": {}
+        },
+        {
+          "name": "sg-1000",
+          "files": 0,
+          "extensions": {}
+        },
+        {
+          "name": "snes",
+          "files": 17,
+          "extensions": {
+            ".sfc": 11,
+            ".sfc 2": 1,
+            ".srm": 2,
+            ".state": 3
+          }
+        },
+        {
+          "name": "tic80",
+          "files": 0,
+          "extensions": {}
+        },
+        {
+          "name": "vectrex",
+          "files": 0,
+          "extensions": {}
+        },
+        {
+          "name": "zxspectrum",
+          "files": 6,
+          "extensions": {
+            ".ldci": 1,
+            ".scl": 1,
+            ".tap": 2,
+            ".trd": 1,
+            ".txt": 1
+          }
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

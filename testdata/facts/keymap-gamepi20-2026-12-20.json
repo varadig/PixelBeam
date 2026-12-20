@@ -1,0 +1,74 @@
+{
+  "a": {
+    "device": "GPIO Controller 1",
+    "type": "EV_KEY",
+    "code": 304,
+    "value": 1
+  },
+  "b": {
+    "device": "GPIO Controller 1",
+    "type": "EV_KEY",
+    "code": 305,
+    "value": 1
+  },
+  "down": {
+    "device": "GPIO Controller 1",
+    "type": "EV_ABS",
+    "code": 1,
+    "value": 1
+  },
+  "l": {
+    "device": "GPIO Controller 1",
+    "type": "EV_KEY",
+    "code": 310,
+    "value": 1
+  },
+  "left": {
+    "device": "GPIO Controller 1",
+    "type": "EV_ABS",
+    "code": 0,
+    "value": -1
+  },
+  "r": {
+    "device": "GPIO Controller 1",
+    "type": "EV_KEY",
+    "code": 311,
+    "value": 1
+  },
+  "right": {
+    "device": "GPIO Controller 1",
+    "type": "EV_ABS",
+    "code": 0,
+    "value": 1
+  },
+  "select": {
+    "device": "GPIO Controller 1",
+    "type": "EV_KEY",
+    "code": 314,
+    "value": 1
+  },
+  "start": {
+    "device": "GPIO Controller 1",
+    "type": "EV_KEY",
+    "code": 315,
+    "value": 1
+  },
+  "up": {
+    "device": "GPIO Controller 1",
+    "type": "EV_ABS",
+    "code": 1,
+    "value": -1
+  },
+  "x": {
+    "device": "GPIO Controller 1",
+    "type": "EV_KEY",
+    "code": 308,
+    "value": 1
+  },
+  "y": {
+    "device": "GPIO Controller 1",
+    "type": "EV_KEY",
+    "code": 307,
+    "value": 1
+  }
+}

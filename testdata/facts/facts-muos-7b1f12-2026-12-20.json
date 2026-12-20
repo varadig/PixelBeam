@@ -1,0 +1,3861 @@
+{
+  "time": "2026-12-20T18:00:09+10:00",
+  "hostname": "muos-7b1f12",
+  "goarch": "arm64",
+  "kernel": {
+    "sysname": "Linux",
+    "release": "4.9.170",
+    "version": "#12 SMP PREEMPT Thu Dec 25 11:28:46 CST 2025",
+    "machine": "aarch64"
+  },
+  "osRelease": {
+    "ANSI_COLOR": "1;33",
+    "BUILD_ID": "db2a3bd0",
+    "HOME_URL": "https://muos.dev/",
+    "ID": "muos",
+    "NAME": "MustardOS",
+    "PRETTY_NAME": "MustardOS 2606.0 (ANDROMEDA)",
+    "SUPPORT_URL": "https://community.muos.dev/",
+    "VERSION": "2606.0 (ANDROMEDA)",
+    "VERSION_ID": "2606.0"
+  },
+  "deviceTreeModel": "sun50iw9",
+  "cpuinfo": {
+    "CPU architecture": "8"
+  },
+  "memTotalKB": 996316,
+  "paths": {
+    "/mnt/mmc": true,
+    "/mnt/mmc/MUOS": true,
+    "/mnt/sdcard": true,
+    "/mnt/union": false,
+    "/opt/muos": true,
+    "/opt/retropie": false,
+    "/storage": false,
+    "/userdata": false
+  },
+  "framebuffers": [
+    {
+      "device": "/dev/fb0",
+      "id": "",
+      "width": 640,
+      "height": 480,
+      "virtualWidth": 640,
+      "virtualHeight": 960,
+      "xOffset": 0,
+      "yOffset": 480,
+      "bpp": 32,
+      "stride": 2560,
+      "memLen": 7372800,
+      "rotate": 0,
+      "red": {
+        "offset": 16,
+        "length": 8
+      },
+      "green": {
+        "offset": 8,
+        "length": 8
+      },
+      "blue": {
+        "offset": 0,
+        "length": 8
+      },
+      "alpha": {
+        "offset": 24,
+        "length": 8
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "path": "/dev/input/event0",
+      "name": "axp2202-pek",
+      "phys": "m1kbd/input2",
+      "bus": 0,
+      "vendor": 0,
+      "product": 0,
+      "keys": [
+        116
+      ],
+      "abs": null
+    },
+    {
+      "path": "/dev/input/event3",
+      "name": "muOS-Keys",
+      "phys": "",
+      "bus": 6,
+      "vendor": 30061,
+      "product": 1799,
+      "keys": [
+        114,
+        115,
+        304,
+        305,
+        307,
+        308,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316
+      ],
+      "abs": [
+        {
+          "code": 0,
+          "min": -32767,
+          "max": 32767,
+          "flat": 0
+        },
+        {
+          "code": 1,
+          "min": -32767,
+          "max": 32767,
+          "flat": 0
+        },
+        {
+          "code": 16,
+          "min": -1,
+          "max": 1,
+          "flat": 0
+        },
+        {
+          "code": 17,
+          "min": -1,
+          "max": 1,
+          "flat": 0
+        }
+      ]
+    }
+  ],
+  "processes": [
+    "RTWHALXT",
+    "RTW_CMD_THREAD",
+    "RTW_RECV_THREAD",
+    "RTW_XMIT_THREAD",
+    "SquashFS read w",
+    "battery.sh",
+    "bioset",
+    "bluetoothctl",
+    "bluetoothd",
+    "bt_monitor.sh",
+    "cec thread",
+    "cfg80211",
+    "cfinteractive",
+    "chronyd",
+    "cpuhp/0",
+    "cpuhp/1",
+    "cpuhp/2",
+    "cpuhp/3",
+    "crypto",
+    "dbus-daemon",
+    "devfreq_wq",
+    "dhcpcd",
+    "dm_bufio_cache",
+    "dropbear",
+    "dropbearmulti",
+    "ext4-rsv-conver",
+    "frontend.sh",
+    "haveged",
+    "hci0",
+    "hdcp22_workqueu",
+    "hdmi proc",
+    "headphone.sh",
+    "hotkey.sh",
+    "idle.sh",
+    "init",
+    "ipv6_addrconf",
+    "irq/294-sunxi-m",
+    "irq/295-sunxi-m",
+    "irq/296-sunxi-m",
+    "irq/320-axp2202",
+    "jbd2/mmcblk0p5-",
+    "kbase_event",
+    "kbase_job_fault",
+    "kblockd",
+    "kcompactd0",
+    "kdevtmpfs",
+    "keepalive.sh",
+    "kpktgend_0",
+    "kpktgend_1",
+    "kpktgend_2",
+    "kpktgend_3",
+    "krfcommd",
+    "ksdioirqd/mmc2",
+    "ksoftirqd/0",
+    "ksoftirqd/1",
+    "ksoftirqd/2",
+    "ksoftirqd/3",
+    "kswapd0",
+    "kthreadd",
+    "kworker/0:0",
+    "kworker/0:0H",
+    "kworker/0:1",
+    "kworker/0:1H",
+    "kworker/0:2",
+    "kworker/0:3",
+    "kworker/1:0",
+    "kworker/1:0H",
+    "kworker/1:1",
+    "kworker/1:1H",
+    "kworker/1:3",
+    "kworker/2:0",
+    "kworker/2:0H",
+    "kworker/2:1",
+    "kworker/2:1H",
+    "kworker/3:0",
+    "kworker/3:0H",
+    "kworker/3:1",
+    "kworker/3:1H",
+    "kworker/u8:0",
+    "kworker/u8:2",
+    "kworker/u9:0",
+    "kworker/u9:1",
+    "kworker/u9:2",
+    "lowpower.sh",
+    "lru-add-drain",
+    "mali-simple-pow",
+    "memory_wq",
+    "migration/0",
+    "migration/1",
+    "migration/2",
+    "migration/3",
+    "mmcqd/0",
+    "mmcqd/1",
+    "mubattery",
+    "mudns",
+    "muhotkey",
+    "muinput",
+    "mulink",
+    "muweb",
+    "muxdetail",
+    "netns",
+    "oom_reaper",
+    "pipewire",
+    "rcu_bh",
+    "rcu_preempt",
+    "rcu_sched",
+    "rgs-probe",
+    "rtk_hciattach",
+    "sh",
+    "status.sh",
+    "sys_user",
+    "udevd",
+    "usb_pmu_scan",
+    "usbaudio.sh",
+    "vmstat",
+    "wireplumber",
+    "wpa_supplicant",
+    "writeback"
+  ],
+  "network": [
+    {
+      "name": "lo",
+      "up": true,
+      "addrs": [
+        "127.0.0.1/8"
+      ]
+    },
+    {
+      "name": "tunl0",
+      "up": false,
+      "addrs": null
+    },
+    {
+      "name": "gre0",
+      "up": false,
+      "addrs": null
+    },
+    {
+      "name": "gretap0",
+      "up": false,
+      "addrs": null
+    },
+    {
+      "name": "ip_vti0",
+      "up": false,
+      "addrs": null
+    },
+    {
+      "name": "ip6_vti0",
+      "up": false,
+      "addrs": null
+    },
+    {
+      "name": "sit0",
+      "up": false,
+      "addrs": null
+    },
+    {
+      "name": "ip6tnl0",
+      "up": false,
+      "addrs": null
+    },
+    {
+      "name": "wlan0",
+      "up": true,
+      "addrs": [
+        "192.168.68.121/24"
+      ]
+    },
+    {
+      "name": "wlan1",
+      "up": false,
+      "addrs": null
+    }
+  ],
+  "mounts": [
+    {
+      "device": "devtmpfs",
+      "point": "/dev",
+      "fstype": "devtmpfs",
+      "options": "rw,relatime,size=462756k,nr_inodes=115689,mode=755",
+      "totalBytes": 473862144,
+      "freeBytes": 473862144
+    },
+    {
+      "device": "/dev/mmcblk0p5",
+      "point": "/",
+      "fstype": "ext4",
+      "options": "rw,noatime,data=ordered",
+      "totalBytes": 8378609664,
+      "freeBytes": 3603955712
+    },
+    {
+      "device": "tmpfs",
+      "point": "/dev/shm",
+      "fstype": "tmpfs",
+      "options": "rw,relatime",
+      "totalBytes": 510111744,
+      "freeBytes": 510107648
+    },
+    {
+      "device": "tmpfs",
+      "point": "/tmp",
+      "fstype": "tmpfs",
+      "options": "rw,relatime",
+      "totalBytes": 510111744,
+      "freeBytes": 503652352
+    },
+    {
+      "device": "tmpfs",
+      "point": "/run",
+      "fstype": "tmpfs",
+      "options": "rw,nosuid,nodev,relatime,mode=755",
+      "totalBytes": 510111744,
+      "freeBytes": 506400768
+    },
+    {
+      "device": "/dev/mmcblk1p1",
+      "point": "/mnt/sdcard",
+      "fstype": "exfat",
+      "options": "rw,noatime,fmask=0022,dmask=0022,iocharset=utf8,namecase=0,errors=remount-ro",
+      "totalBytes": 127831900160,
+      "freeBytes": 114325716992
+    },
+    {
+      "device": "/dev/mmcblk0p6",
+      "point": "/mnt/mmc",
+      "fstype": "exfat",
+      "options": "rw,noatime,fmask=0022,dmask=0022,iocharset=utf8,namecase=0,errors=remount-ro",
+      "totalBytes": 23158521856,
+      "freeBytes": 21480570880
+    },
+    {
+      "device": "/dev/mmcblk0p6",
+      "point": "/run/muos/storage/application",
+      "fstype": "exfat",
+      "options": "rw,noatime,fmask=0022,dmask=0022,iocharset=utf8,namecase=0,errors=remount-ro",
+      "totalBytes": 23158521856,
+      "freeBytes": 21480570880
+    },
+    {
+      "device": "/dev/mmcblk0p2",
+      "point": "/mnt/boot",
+      "fstype": "vfat",
+      "options": "rw,noatime,fmask=0022,dmask=0022,codepage=437,iocharset=iso8859-1,shortname=mixed,utf8,errors=remount-ro",
+      "totalBytes": 33462272,
+      "freeBytes": 31281152
+    },
+    {
+      "device": "/dev/mmcblk0p6",
+      "point": "/run/muos/storage/save",
+      "fstype": "exfat",
+      "options": "rw,noatime,fmask=0022,dmask=0022,iocharset=utf8,namecase=0,errors=remount-ro",
+      "totalBytes": 23158521856,
+      "freeBytes": 21480570880
+    },
+    {
+      "device": "/dev/mmcblk0p6",
+      "point": "/run/muos/storage/bios",
+      "fstype": "exfat",
+      "options": "rw,noatime,fmask=0022,dmask=0022,iocharset=utf8,namecase=0,errors=remount-ro",
+      "totalBytes": 23158521856,
+      "freeBytes": 21480570880
+    },
+    {
+      "device": "/dev/mmcblk0p6",
+      "point": "/run/muos/storage/music",
+      "fstype": "exfat",
+      "options": "rw,noatime,fmask=0022,dmask=0022,iocharset=utf8,namecase=0,errors=remount-ro",
+      "totalBytes": 23158521856,
+      "freeBytes": 21480570880
+    },
+    {
+      "device": "/dev/mmcblk0p6",
+      "point": "/run/muos/storage/pickles",
+      "fstype": "exfat",
+      "options": "rw,noatime,fmask=0022,dmask=0022,iocharset=utf8,namecase=0,errors=remount-ro",
+      "totalBytes": 23158521856,
+      "freeBytes": 21480570880
+    },
+    {
+      "device": "/dev/mmcblk0p6",
+      "point": "/run/muos/storage/info/manifest",
+      "fstype": "exfat",
+      "options": "rw,noatime,fmask=0022,dmask=0022,iocharset=utf8,namecase=0,errors=remount-ro",
+      "totalBytes": 23158521856,
+      "freeBytes": 21480570880
+    },
+    {
+      "device": "/dev/mmcblk0p6",
+      "point": "/run/muos/storage/init",
+      "fstype": "exfat",
+      "options": "rw,noatime,fmask=0022,dmask=0022,iocharset=utf8,namecase=0,errors=remount-ro",
+      "totalBytes": 23158521856,
+      "freeBytes": 21480570880
+    },
+    {
+      "device": "/dev/mmcblk0p6",
+      "point": "/run/muos/storage/info/track",
+      "fstype": "exfat",
+      "options": "rw,noatime,fmask=0022,dmask=0022,iocharset=utf8,namecase=0,errors=remount-ro",
+      "totalBytes": 23158521856,
+      "freeBytes": 21480570880
+    },
+    {
+      "device": "/dev/mmcblk0p6",
+      "point": "/run/muos/storage/theme",
+      "fstype": "exfat",
+      "options": "rw,noatime,fmask=0022,dmask=0022,iocharset=utf8,namecase=0,errors=remount-ro",
+      "totalBytes": 23158521856,
+      "freeBytes": 21480570880
+    },
+    {
+      "device": "/dev/mmcblk0p6",
+      "point": "/run/muos/storage/wasabi",
+      "fstype": "exfat",
+      "options": "rw,noatime,fmask=0022,dmask=0022,iocharset=utf8,namecase=0,errors=remount-ro",
+      "totalBytes": 23158521856,
+      "freeBytes": 21480570880
+    },
+    {
+      "device": "/dev/mmcblk0p6",
+      "point": "/run/muos/storage/info/name",
+      "fstype": "exfat",
+      "options": "rw,noatime,fmask=0022,dmask=0022,iocharset=utf8,namecase=0,errors=remount-ro",
+      "totalBytes": 23158521856,
+      "freeBytes": 21480570880
+    },
+    {
+      "device": "/dev/mmcblk0p6",
+      "point": "/run/muos/storage/info/launch",
+      "fstype": "exfat",
+      "options": "rw,noatime,fmask=0022,dmask=0022,iocharset=utf8,namecase=0,errors=remount-ro",
+      "totalBytes": 23158521856,
+      "freeBytes": 21480570880
+    },
+    {
+      "device": "/dev/mmcblk0p6",
+      "point": "/run/muos/storage/info/catalogue",
+      "fstype": "exfat",
+      "options": "rw,noatime,fmask=0022,dmask=0022,iocharset=utf8,namecase=0,errors=remount-ro",
+      "totalBytes": 23158521856,
+      "freeBytes": 21480570880
+    },
+    {
+      "device": "/dev/mmcblk0p6",
+      "point": "/run/muos/storage/info/history",
+      "fstype": "exfat",
+      "options": "rw,noatime,fmask=0022,dmask=0022,iocharset=utf8,namecase=0,errors=remount-ro",
+      "totalBytes": 23158521856,
+      "freeBytes": 21480570880
+    },
+    {
+      "device": "/dev/mmcblk0p6",
+      "point": "/run/muos/storage/info/override",
+      "fstype": "exfat",
+      "options": "rw,noatime,fmask=0022,dmask=0022,iocharset=utf8,namecase=0,errors=remount-ro",
+      "totalBytes": 23158521856,
+      "freeBytes": 21480570880
+    },
+    {
+      "device": "/dev/mmcblk0p6",
+      "point": "/run/muos/storage/network",
+      "fstype": "exfat",
+      "options": "rw,noatime,fmask=0022,dmask=0022,iocharset=utf8,namecase=0,errors=remount-ro",
+      "totalBytes": 23158521856,
+      "freeBytes": 21480570880
+    },
+    {
+      "device": "/dev/mmcblk0p6",
+      "point": "/run/muos/storage/info/collection",
+      "fstype": "exfat",
+      "options": "rw,noatime,fmask=0022,dmask=0022,iocharset=utf8,namecase=0,errors=remount-ro",
+      "totalBytes": 23158521856,
+      "freeBytes": 21480570880
+    },
+    {
+      "device": "/dev/mmcblk0p6",
+      "point": "/run/muos/storage/profile",
+      "fstype": "exfat",
+      "options": "rw,noatime,fmask=0022,dmask=0022,iocharset=utf8,namecase=0,errors=remount-ro",
+      "totalBytes": 23158521856,
+      "freeBytes": 21480570880
+    },
+    {
+      "device": "/dev/mmcblk0p6",
+      "point": "/run/muos/storage/screenshot",
+      "fstype": "exfat",
+      "options": "rw,noatime,fmask=0022,dmask=0022,iocharset=utf8,namecase=0,errors=remount-ro",
+      "totalBytes": 23158521856,
+      "freeBytes": 21480570880
+    },
+    {
+      "device": "/dev/mmcblk0p6",
+      "point": "/run/muos/storage/syncthing",
+      "fstype": "exfat",
+      "options": "rw,noatime,fmask=0022,dmask=0022,iocharset=utf8,namecase=0,errors=remount-ro",
+      "totalBytes": 23158521856,
+      "freeBytes": 21480570880
+    },
+    {
+      "device": "/dev/mmcblk0p6",
+      "point": "/run/muos/storage/package/config",
+      "fstype": "exfat",
+      "options": "rw,noatime,fmask=0022,dmask=0022,iocharset=utf8,namecase=0,errors=remount-ro",
+      "totalBytes": 23158521856,
+      "freeBytes": 21480570880
+    },
+    {
+      "device": "/dev/mmcblk0p6",
+      "point": "/run/muos/storage/package/catalogue",
+      "fstype": "exfat",
+      "options": "rw,noatime,fmask=0022,dmask=0022,iocharset=utf8,namecase=0,errors=remount-ro",
+      "totalBytes": 23158521856,
+      "freeBytes": 21480570880
+    },
+    {
+      "device": "/dev/mmcblk0p6",
+      "point": "/opt/muos/share/emulator/pico8/.lexaloffle/pico-8",
+      "fstype": "exfat",
+      "options": "rw,noatime,fmask=0022,dmask=0022,iocharset=utf8,namecase=0,errors=remount-ro",
+      "totalBytes": 23158521856,
+      "freeBytes": 21480570880
+    },
+    {
+      "device": "/dev/mmcblk0p6",
+      "point": "/opt/muos/share/emulator/openbor/userdata/screenshots/openbor",
+      "fstype": "exfat",
+      "options": "rw,noatime,fmask=0022,dmask=0022,iocharset=utf8,namecase=0,errors=remount-ro",
+      "totalBytes": 23158521856,
+      "freeBytes": 21480570880
+    },
+    {
+      "device": "/dev/mmcblk0p6",
+      "point": "/opt/muos/share/emulator/openbor/userdata/saves/openbor",
+      "fstype": "exfat",
+      "options": "rw,noatime,fmask=0022,dmask=0022,iocharset=utf8,namecase=0,errors=remount-ro",
+      "totalBytes": 23158521856,
+      "freeBytes": 21480570880
+    },
+    {
+      "device": "/dev/mmcblk0p6",
+      "point": "/opt/muos/share/emulator/ppsspp/.config/ppsspp/PSP/PPSSPP_STATE",
+      "fstype": "exfat",
+      "options": "rw,noatime,fmask=0022,dmask=0022,iocharset=utf8,namecase=0,errors=remount-ro",
+      "totalBytes": 23158521856,
+      "freeBytes": 21480570880
+    },
+    {
+      "device": "/dev/mmcblk0p6",
+      "point": "/opt/muos/share/emulator/ppsspp/.config/ppsspp/PSP/SAVEDATA",
+      "fstype": "exfat",
+      "options": "rw,noatime,fmask=0022,dmask=0022,iocharset=utf8,namecase=0,errors=remount-ro",
+      "totalBytes": 23158521856,
+      "freeBytes": 21480570880
+    },
+    {
+      "device": "/dev/mmcblk0p6",
+      "point": "/opt/muos/share/emulator/ppsspp/.config/ppsspp/PSP/GAME",
+      "fstype": "exfat",
+      "options": "rw,noatime,fmask=0022,dmask=0022,iocharset=utf8,namecase=0,errors=remount-ro",
+      "totalBytes": 23158521856,
+      "freeBytes": 21480570880
+    },
+    {
+      "device": "/dev/mmcblk0p6",
+      "point": "/opt/muos/share/emulator/drastic-legacy/backup",
+      "fstype": "exfat",
+      "options": "rw,noatime,fmask=0022,dmask=0022,iocharset=utf8,namecase=0,errors=remount-ro",
+      "totalBytes": 23158521856,
+      "freeBytes": 21480570880
+    },
+    {
+      "device": "/dev/mmcblk0p6",
+      "point": "/opt/muos/share/emulator/drastic-legacy/savestates",
+      "fstype": "exfat",
+      "options": "rw,noatime,fmask=0022,dmask=0022,iocharset=utf8,namecase=0,errors=remount-ro",
+      "totalBytes": 23158521856,
+      "freeBytes": 21480570880
+    },
+    {
+      "device": "mulink",
+      "point": "/dev/usb-ffs/mulink",
+      "fstype": "functionfs",
+      "options": "rw,relatime",
+      "totalBytes": 0,
+      "freeBytes": 0
+    }
+  ],
+  "samples": [
+    {
+      "path": "/opt/muos",
+      "isDir": true,
+      "mode": "drwxr-xr-x",
+      "size": 4096,
+      "entries": [
+        "bin",
+        "browse",
+        "config",
+        "device",
+        "frontend",
+        "kiosk",
+        "ldconfig.log",
+        "log",
+        "script",
+        "share",
+        "update"
+      ]
+    },
+    {
+      "path": "/opt/muos/config/backup/application",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/backup/bios",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/backup/catalogue",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/backup/collection",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/backup/content",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/backup/history",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/backup/init",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/backup/launch",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/backup/manifest",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/backup/merge",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/backup/music",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/backup/name",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/backup/override",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/backup/package",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/backup/pickles",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/backup/profile",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/backup/retro",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/backup/retroarch",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/backup/save",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/backup/screenshot",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/backup/settings",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/backup/start",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/backup/target",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/backup/theme",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/backup/track",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/backup/wasabi",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/battery_usage/last_boot_capacity",
+      "isDir": false,
+      "mode": "-rw-r--r--",
+      "size": 2,
+      "content": "88"
+    },
+    {
+      "path": "/opt/muos/config/battery_usage/last_charged_timestamp",
+      "isDir": false,
+      "mode": "-rw-r--r--",
+      "size": 10,
+      "content": "1797714288"
+    },
+    {
+      "path": "/opt/muos/config/battery_usage/last_measurement_boot",
+      "isDir": false,
+      "mode": "-rw-r--r--",
+      "size": 36,
+      "content": "a9933fff-92c8-473f-a693-448f981122b0"
+    },
+    {
+      "path": "/opt/muos/config/battery_usage/last_measurement_timestamp",
+      "isDir": false,
+      "mode": "-rw-r--r--",
+      "size": 10,
+      "content": "1797753557"
+    },
+    {
+      "path": "/opt/muos/config/battery_usage/last_measurement_uptime",
+      "isDir": false,
+      "mode": "-rw-r--r--",
+      "size": 4,
+      "content": "1047"
+    },
+    {
+      "path": "/opt/muos/config/battery_usage/last_off_capacity_delta",
+      "isDir": false,
+      "mode": "-rw-r--r--",
+      "size": 2,
+      "content": "10"
+    },
+    {
+      "path": "/opt/muos/config/battery_usage/last_off_duration",
+      "isDir": false,
+      "mode": "-rw-r--r--",
+      "size": 5,
+      "content": "37978"
+    },
+    {
+      "path": "/opt/muos/config/battery_usage/last_power_state",
+      "isDir": false,
+      "mode": "-rw-r--r--",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/battery_usage/last_shutdown_capacity",
+      "isDir": false,
+      "mode": "-rw-r--r--",
+      "size": 2,
+      "content": "98"
+    },
+    {
+      "path": "/opt/muos/config/battery_usage/time_on_battery",
+      "isDir": false,
+      "mode": "-rw-r--r--",
+      "size": 4,
+      "content": "1290"
+    },
+    {
+      "path": "/opt/muos/config/battery_usage/unplug_capacity",
+      "isDir": false,
+      "mode": "-rw-r--r--",
+      "size": 3,
+      "content": "100"
+    },
+    {
+      "path": "/opt/muos/config/battery_usage/was_charging",
+      "isDir": false,
+      "mode": "-rw-r--r--",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/boot/clock_setup",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/boot/device_mode",
+      "isDir": false,
+      "mode": "-rw-r--r--",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/boot/device_setup",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/boot/factory_reset",
+      "isDir": false,
+      "mode": "-rw-r--r--",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/boot/firmware_done",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/boot/first_init",
+      "isDir": false,
+      "mode": "-rw-r--r--",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/boot/last_play",
+      "isDir": false,
+      "mode": "-rw-r--r--",
+      "size": 0
+    },
+    {
+      "path": "/opt/muos/config/clock/custom",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 7,
+      "content": "%H%P %Z"
+    },
+    {
+      "path": "/opt/muos/config/clock/notation",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/clock/pool",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 12,
+      "content": "pool.ntp.org"
+    },
+    {
+      "path": "/opt/muos/config/count/power_loss",
+      "isDir": false,
+      "mode": "-rw-r--r--",
+      "size": 1,
+      "content": "2"
+    },
+    {
+      "path": "/opt/muos/config/danger/cache_pressure",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 2,
+      "content": "64"
+    },
+    {
+      "path": "/opt/muos/config/danger/cardmode",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 8,
+      "content": "deadline"
+    },
+    {
+      "path": "/opt/muos/config/danger/child_first",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/danger/cpu_max",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/danger/dirty_back_ratio",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "4"
+    },
+    {
+      "path": "/opt/muos/config/danger/dirty_ratio",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 2,
+      "content": "16"
+    },
+    {
+      "path": "/opt/muos/config/danger/gpu_max",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/danger/idle_flush",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/danger/iostats",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/danger/kernellog",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/danger/nomerges",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/danger/nr_requests",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 3,
+      "content": "128"
+    },
+    {
+      "path": "/opt/muos/config/danger/online_cores",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 2,
+      "content": "0\n"
+    },
+    {
+      "path": "/opt/muos/config/danger/page_cluster",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "3"
+    },
+    {
+      "path": "/opt/muos/config/danger/read_ahead",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 4,
+      "content": "4096"
+    },
+    {
+      "path": "/opt/muos/config/danger/state",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 3,
+      "content": "mem"
+    },
+    {
+      "path": "/opt/muos/config/danger/time_slice",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 2,
+      "content": "10"
+    },
+    {
+      "path": "/opt/muos/config/danger/tune_scale",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/danger/vmswap",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "8"
+    },
+    {
+      "path": "/opt/muos/config/extra/core/data",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 79,
+      "content": "https://github.com/MustardOS/extra/releases/latest/download/core-manifest.json\n"
+    },
+    {
+      "path": "/opt/muos/config/extra/filter/data",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 84,
+      "content": "https://raw.githubusercontent.com/MustardOS/extra/refs/heads/main/data/filters.json\n"
+    },
+    {
+      "path": "/opt/muos/config/extra/language/data",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 74,
+      "content": "https://github.com/MustardOS/language/releases/latest/download/lang.muxzip"
+    },
+    {
+      "path": "/opt/muos/config/extra/overlay/data",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 84,
+      "content": "https://raw.githubusercontent.com/MustardOS/extra/refs/heads/main/data/overlays.json"
+    },
+    {
+      "path": "/opt/muos/config/extra/shader/data",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 84,
+      "content": "https://raw.githubusercontent.com/MustardOS/extra/refs/heads/main/data/shaders.json\n"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/accelerate",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 2,
+      "content": "96"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/activity",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/audio_ready",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/audio_suspend",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/audio_swap",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/boxartpaddiv",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "3"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/brightness",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/bt_raw",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/bt_scan_timeout",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 2,
+      "content": "20"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/disp_suspend",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/double_buffer",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/dpad_swap",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/extracores",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/font",
+      "isDir": false,
+      "mode": "-rw-r--r--",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/incbright",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 2,
+      "content": "16"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/incvolume",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "8"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/led",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/lidswitch",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/maxgpu",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/overdrive",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/part_external",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/part_secondary",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/passcode",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/power_pop",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 2,
+      "content": "0\n"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/random_theme",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/remember_section",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/repeat_delay",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 3,
+      "content": "208"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/retrocache",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/retrofree",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/retrowait",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/rumble",
+      "isDir": false,
+      "mode": "-rw-r--r--",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/splash_scale",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 2,
+      "content": "0\n"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/stage_overlay",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/sticknav",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 2,
+      "content": "0\n"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/swapfile",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/thermal",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/trust_modify",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/trust_power",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/trust_remove",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/usb_function",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/user_init",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/verbose",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/volume",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/settings/advanced/zramfile",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/settings/colour/schedule_mode",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/settings/colour/sunrise_temp",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 2,
+      "content": "30"
+    },
+    {
+      "path": "/opt/muos/config/settings/colour/sunrise_time",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 2,
+      "content": "30"
+    },
+    {
+      "path": "/opt/muos/config/settings/colour/sunset_temp",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 3,
+      "content": "160"
+    },
+    {
+      "path": "/opt/muos/config/settings/colour/sunset_time",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 2,
+      "content": "78"
+    },
+    {
+      "path": "/opt/muos/config/settings/font/directory",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 0
+    },
+    {
+      "path": "/opt/muos/config/settings/font/face",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/settings/font/footer_size",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/settings/font/header_size",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/settings/font/italic",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/settings/font/list_size",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/settings/font/name",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 9,
+      "content": "Noto Sans"
+    },
+    {
+      "path": "/opt/muos/config/settings/font/panel_size",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/settings/font/scale",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 3,
+      "content": "100"
+    },
+    {
+      "path": "/opt/muos/config/settings/font/width",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/settings/general/activity",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/settings/general/audiosink",
+      "isDir": false,
+      "mode": "-rw-r--r--",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/settings/general/bgm",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/settings/general/bgmvol",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 2,
+      "content": "35"
+    },
+    {
+      "path": "/opt/muos/config/settings/general/brightness",
+      "isDir": false,
+      "mode": "-rw-r--r--",
+      "size": 2,
+      "content": "90"
+    },
+    {
+      "path": "/opt/muos/config/settings/general/chime",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/settings/general/language",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 7,
+      "content": "English"
+    },
+    {
+      "path": "/opt/muos/config/settings/general/orientation",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/settings/general/rgb",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 2,
+      "content": "0\n"
+    },
+    {
+      "path": "/opt/muos/config/settings/general/sound",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/settings/general/soundfont",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 0
+    },
+    {
+      "path": "/opt/muos/config/settings/general/soundvol",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 3,
+      "content": "100"
+    },
+    {
+      "path": "/opt/muos/config/settings/general/startup",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 8,
+      "content": "launcher"
+    },
+    {
+      "path": "/opt/muos/config/settings/general/theme_resolution",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/settings/general/theme_scaling",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/config/settings/general/volume",
+      "isDir": false,
+      "mode": "-rw-r--r--",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/settings/hdmi/audio",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/config/settings/hdmi/depth",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/device/config/audio/channel",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 4,
+      "content": "Mono"
+    },
+    {
+      "path": "/opt/muos/device/config/audio/control",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 14,
+      "content": "digital volume"
+    },
+    {
+      "path": "/opt/muos/device/config/audio/max",
+      "isDir": false,
+      "mode": "-rw-r--r--",
+      "size": 3,
+      "content": "100"
+    },
+    {
+      "path": "/opt/muos/device/config/audio/min",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/device/config/audio/ob_external",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 24,
+      "content": "alsa:pcm:2:hw:2:playback"
+    },
+    {
+      "path": "/opt/muos/device/config/audio/ob_internal",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 24,
+      "content": "alsa:pcm:0:hw:0:playback"
+    },
+    {
+      "path": "/opt/muos/device/config/audio/pf_external",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 89,
+      "content": "alsa_output._sys_devices_platform_soc_soc_03000000_ahub1_mach_sound_card2.stereo-fallback"
+    },
+    {
+      "path": "/opt/muos/device/config/audio/pf_internal",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 89,
+      "content": "alsa_output._sys_devices_platform_soc_soc_03000000_codec_mach_sound_card0.stereo-fallback"
+    },
+    {
+      "path": "/opt/muos/device/config/audio/ready",
+      "isDir": false,
+      "mode": "-rw-r--r--",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/device/config/audio/volume",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 3,
+      "content": "100"
+    },
+    {
+      "path": "/opt/muos/device/config/battery/boot_mode",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 49,
+      "content": "/sys/class/power_supply/axp2202-battery/boot_mode"
+    },
+    {
+      "path": "/opt/muos/device/config/battery/capacity",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 48,
+      "content": "/sys/class/power_supply/axp2202-battery/capacity"
+    },
+    {
+      "path": "/opt/muos/device/config/battery/charger",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 42,
+      "content": "/sys/class/power_supply/axp2202-usb/online"
+    },
+    {
+      "path": "/opt/muos/device/config/battery/curve",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 50,
+      "content": "4000\n3960\n3910\n3850\n3780\n3700\n3620\n3540\n3440\n3300\n"
+    },
+    {
+      "path": "/opt/muos/device/config/battery/health",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 46,
+      "content": "/sys/class/power_supply/axp2202-battery/health"
+    },
+    {
+      "path": "/opt/muos/device/config/battery/size",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 4,
+      "content": "3300"
+    },
+    {
+      "path": "/opt/muos/device/config/battery/volt_max",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 4,
+      "content": "4000"
+    },
+    {
+      "path": "/opt/muos/device/config/battery/volt_min",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 4,
+      "content": "3400"
+    },
+    {
+      "path": "/opt/muos/device/config/battery/voltage",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 51,
+      "content": "/sys/class/power_supply/axp2202-battery/voltage_now"
+    },
+    {
+      "path": "/opt/muos/device/config/board/debugfs",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/device/config/board/event",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "4"
+    },
+    {
+      "path": "/opt/muos/device/config/board/hall",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 0
+    },
+    {
+      "path": "/opt/muos/device/config/board/hdmi",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/device/config/board/home",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 5,
+      "content": "/root"
+    },
+    {
+      "path": "/opt/muos/device/config/board/lid",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/device/config/board/name",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 11,
+      "content": "rg35xx-plus"
+    },
+    {
+      "path": "/opt/muos/device/config/board/portmaster",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/device/config/board/rtc_clock",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 9,
+      "content": "/dev/rtc0"
+    },
+    {
+      "path": "/opt/muos/device/config/board/rtc_wake",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 19,
+      "content": "/sys/class/rtc/rtc0"
+    },
+    {
+      "path": "/opt/muos/device/config/board/rumble",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 44,
+      "content": "/sys/class/power_supply/axp2202-battery/moto"
+    },
+    {
+      "path": "/opt/muos/device/config/board/sdl_map",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 263,
+      "content": "060000006d750000070700006f730000,muOS-Keys,a:b2,b:b3,x:b4,y:b5,leftshoulder:b6,rightshoulder:b7,lefttrigger:b8,righttrigger:b9,guide:b12,start:b11,back:b10,dpup:h0.1,dpleft:h0.8,dpright:h0.2,dpdown:h0.4,volumedown:b0,volumeup:b1,leftx:a0,lefty:a1,platform:Linux,\n"
+    },
+    {
+      "path": "/opt/muos/device/config/board/stick",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/device/config/board/strength",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 4,
+      "content": "100\n"
+    },
+    {
+      "path": "/opt/muos/device/config/board/swap",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 51,
+      "content": "/sys/class/power_supply/axp2202-battery/nds_pwrkey\n"
+    },
+    {
+      "path": "/opt/muos/device/config/board/touch",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/device/config/board/udc",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 22,
+      "content": "5100000.udc-controller"
+    },
+    {
+      "path": "/opt/muos/device/config/cpu/available",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 64,
+      "content": "/sys/devices/system/cpu/cpu0/cpufreq/scaling_available_governors"
+    },
+    {
+      "path": "/opt/muos/device/config/cpu/cores",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "4"
+    },
+    {
+      "path": "/opt/muos/device/config/cpu/default",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 9,
+      "content": "schedutil"
+    },
+    {
+      "path": "/opt/muos/device/config/cpu/governor",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 53,
+      "content": "/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor"
+    },
+    {
+      "path": "/opt/muos/device/config/cpu/io_is_busy",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 51,
+      "content": "/sys/devices/system/cpu/cpufreq/ondemand/io_is_busy"
+    },
+    {
+      "path": "/opt/muos/device/config/cpu/io_is_busy_default",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/device/config/cpu/max_freq",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 53,
+      "content": "/sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq"
+    },
+    {
+      "path": "/opt/muos/device/config/cpu/max_freq_default",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 8,
+      "content": "1800000\n"
+    },
+    {
+      "path": "/opt/muos/device/config/cpu/min_freq",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 53,
+      "content": "/sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq"
+    },
+    {
+      "path": "/opt/muos/device/config/cpu/min_freq_default",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 7,
+      "content": "288000\n"
+    },
+    {
+      "path": "/opt/muos/device/config/cpu/sampling_down_factor",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 61,
+      "content": "/sys/devices/system/cpu/cpufreq/ondemand/sampling_down_factor"
+    },
+    {
+      "path": "/opt/muos/device/config/cpu/sampling_down_factor_default",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "5"
+    },
+    {
+      "path": "/opt/muos/device/config/cpu/sampling_rate",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 54,
+      "content": "/sys/devices/system/cpu/cpufreq/ondemand/sampling_rate"
+    },
+    {
+      "path": "/opt/muos/device/config/cpu/sampling_rate_default",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 6,
+      "content": "200000"
+    },
+    {
+      "path": "/opt/muos/device/config/cpu/up_threshold",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 53,
+      "content": "/sys/devices/system/cpu/cpufreq/ondemand/up_threshold"
+    },
+    {
+      "path": "/opt/muos/device/config/cpu/up_threshold_default",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 2,
+      "content": "55"
+    },
+    {
+      "path": "/opt/muos/device/config/gpu/max_freq_default",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 10,
+      "content": "816000000\n"
+    },
+    {
+      "path": "/opt/muos/device/config/led/low",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 50,
+      "content": "/sys/class/power_supply/axp2202-battery/lowpwr_led"
+    },
+    {
+      "path": "/opt/muos/device/config/led/normal",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 48,
+      "content": "/sys/class/power_supply/axp2202-battery/work_led"
+    },
+    {
+      "path": "/opt/muos/device/config/led/rgb",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/device/config/mux/height",
+      "isDir": false,
+      "mode": "-rw-r--r--",
+      "size": 3,
+      "content": "480"
+    },
+    {
+      "path": "/opt/muos/device/config/mux/width",
+      "isDir": false,
+      "mode": "-rw-r--r--",
+      "size": 3,
+      "content": "640"
+    },
+    {
+      "path": "/opt/muos/device/config/screen/bright",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 3,
+      "content": "255"
+    },
+    {
+      "path": "/opt/muos/device/config/screen/colour",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 43,
+      "content": "/sys/class/disp/disp/attr/color_temperature"
+    },
+    {
+      "path": "/opt/muos/device/config/screen/device",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 8,
+      "content": "/dev/fb0"
+    },
+    {
+      "path": "/opt/muos/device/config/screen/external/height",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 3,
+      "content": "720"
+    },
+    {
+      "path": "/opt/muos/device/config/screen/external/width",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 4,
+      "content": "1280"
+    },
+    {
+      "path": "/opt/muos/device/config/screen/hdmi",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 36,
+      "content": "/sys/class/extcon/hdmi/cable.0/state"
+    },
+    {
+      "path": "/opt/muos/device/config/screen/height",
+      "isDir": false,
+      "mode": "-rw-r--r--",
+      "size": 3,
+      "content": "480"
+    },
+    {
+      "path": "/opt/muos/device/config/screen/internal/height",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 3,
+      "content": "480"
+    },
+    {
+      "path": "/opt/muos/device/config/screen/internal/width",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 3,
+      "content": "640"
+    },
+    {
+      "path": "/opt/muos/device/config/screen/refresh",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 7,
+      "content": "60.011\n"
+    },
+    {
+      "path": "/opt/muos/device/config/screen/rotate",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/device/config/screen/wait",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 3,
+      "content": "128"
+    },
+    {
+      "path": "/opt/muos/device/config/screen/width",
+      "isDir": false,
+      "mode": "-rw-r--r--",
+      "size": 3,
+      "content": "640"
+    },
+    {
+      "path": "/opt/muos/device/config/screen/zoom",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 3,
+      "content": "1.0"
+    },
+    {
+      "path": "/opt/muos/device/config/sdl/blitter_disabled",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/device/config/sdl/name",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 9,
+      "content": "muOS-Keys"
+    },
+    {
+      "path": "/opt/muos/device/config/sdl/rotation",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/device/config/sdl/scaler",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/device/config/storage/boot/active",
+      "isDir": false,
+      "mode": "-rw-r--r--",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/device/config/storage/boot/dev",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 7,
+      "content": "mmcblk0"
+    },
+    {
+      "path": "/opt/muos/device/config/storage/boot/label",
+      "isDir": false,
+      "mode": "-rw-r--r--",
+      "size": 4,
+      "content": "BOOT"
+    },
+    {
+      "path": "/opt/muos/device/config/storage/boot/mount",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 9,
+      "content": "/mnt/boot"
+    },
+    {
+      "path": "/opt/muos/device/config/storage/boot/num",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "2"
+    },
+    {
+      "path": "/opt/muos/device/config/storage/boot/sep",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "p"
+    },
+    {
+      "path": "/opt/muos/device/config/storage/boot/type",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 4,
+      "content": "vfat"
+    },
+    {
+      "path": "/opt/muos/device/config/storage/rom/active",
+      "isDir": false,
+      "mode": "-rw-r--r--",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/device/config/storage/rom/dev",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 7,
+      "content": "mmcblk0"
+    },
+    {
+      "path": "/opt/muos/device/config/storage/rom/label",
+      "isDir": false,
+      "mode": "-rw-r--r--",
+      "size": 9,
+      "content": "MustardOS"
+    },
+    {
+      "path": "/opt/muos/device/config/storage/rom/mount",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 8,
+      "content": "/mnt/mmc"
+    },
+    {
+      "path": "/opt/muos/device/config/storage/rom/num",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "6"
+    },
+    {
+      "path": "/opt/muos/device/config/storage/rom/sep",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "p"
+    },
+    {
+      "path": "/opt/muos/device/config/storage/rom/type",
+      "isDir": false,
+      "mode": "-rw-r--r--",
+      "size": 5,
+      "content": "exfat"
+    },
+    {
+      "path": "/opt/muos/device/config/storage/root/active",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/device/config/storage/root/dev",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 7,
+      "content": "mmcblk0"
+    },
+    {
+      "path": "/opt/muos/device/config/storage/root/label",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 0
+    },
+    {
+      "path": "/opt/muos/device/config/storage/root/mount",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "/"
+    },
+    {
+      "path": "/opt/muos/device/config/storage/root/num",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "5"
+    },
+    {
+      "path": "/opt/muos/device/config/storage/root/sep",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "p"
+    },
+    {
+      "path": "/opt/muos/device/config/storage/root/type",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 4,
+      "content": "ext4"
+    },
+    {
+      "path": "/opt/muos/device/config/storage/sdcard/active",
+      "isDir": false,
+      "mode": "-rw-r--r--",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/device/config/storage/sdcard/dev",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 7,
+      "content": "mmcblk1"
+    },
+    {
+      "path": "/opt/muos/device/config/storage/sdcard/label",
+      "isDir": false,
+      "mode": "-rw-r--r--",
+      "size": 0
+    },
+    {
+      "path": "/opt/muos/device/config/storage/sdcard/mount",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 11,
+      "content": "/mnt/sdcard"
+    },
+    {
+      "path": "/opt/muos/device/config/storage/sdcard/num",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/device/config/storage/sdcard/sep",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "p"
+    },
+    {
+      "path": "/opt/muos/device/config/storage/sdcard/type",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 5,
+      "content": "exfat"
+    },
+    {
+      "path": "/opt/muos/device/config/storage/usb/active",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "0"
+    },
+    {
+      "path": "/opt/muos/device/config/storage/usb/dev",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 3,
+      "content": "sda"
+    },
+    {
+      "path": "/opt/muos/device/config/storage/usb/label",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 0
+    },
+    {
+      "path": "/opt/muos/device/config/storage/usb/mount",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 8,
+      "content": "/mnt/usb"
+    },
+    {
+      "path": "/opt/muos/device/config/storage/usb/num",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1,
+      "content": "1"
+    },
+    {
+      "path": "/opt/muos/device/config/storage/usb/sep",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 0
+    },
+    {
+      "path": "/opt/muos/device/config/storage/usb/type",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 5,
+      "content": "exfat"
+    },
+    {
+      "path": "/opt/muos/device/control/Default-InputAutoCfg.ini",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 53083,
+      "content": "; InputAutoCfg.ini for Mupen64Plus SDL Input plugin\n\n[Keyboard]\nplugged = True\nmouse = False\nDPad R = key(100)\nDPad L = key(97)\nDPad D = key(115)\nDPad U = key(119)\nStart = key(13)\nZ Trig = key(122)\nB Button = key(306)\nA Button = key(304)\nC Button R = key(108)\nC Button L = key(106)\nC Button D = key(107)\nC Button U = key(105)\nR Trig = key(99)\nL Trig = key(120)\nMempak switch = key(44)\nRumblepak switch = key(46)\nX Axis = key(276,275)\nY Axis = key(273,274)\n\n;Dragonbox Pyra\n[pyraInput Gamepad]\nplugged = True\nmouse = False\nAnalogDeadzone = 4096,4096\nAnalogPeak = 32768,32768\nDPad R = axis(4+)\nDPad L = axis(4-)\nDPad D = axis(5+)\nDPad U = axis(5-)\nStart = button(11)\nZ Trig = button(6)\nB Button = button(1)\nA Button = button(3)\nC Button R = axis(2+)\nC Button L = axis(2-)\nC Button D = axis(3+)\nC Button U = axis(3-)\nR Trig = button(9)\nL Trig = button(8)\nMempak switch =\nRumblepak switch =\nX Axis = axis(0-,0+)\nY Axis = axis(1-,1+)\n\n; https://shop.8bitdo.com/products/8bitdo-mod-kit-for-original-n64-controller\n[8BitDo N64 Modkit]\nplugged = True\nmouse = False\nAnalogDeadzone = 4096,4096\nAnalogPeak = 32768,32768\nDPad R = hat(0 right)\nDPad L = hat(0 left)\nDPad D = hat(0 down)\nDPad U = hat(0 up)\nStart = button(11)\nZ Trig = button(8)\nB Button = button(1)\nA Button = button(0)\nC Button R = axis(2+)\nC Button L = axis(2-)\nC Button D = axis(3+)\nC Button U = axis(3-)\nR Trig = button(7)\nL Trig = button(6)\nMempak switch =\nRumblepak switch = button(9)\nX Axis = axis(0-,0+)\nY Axis = axis(1-,1+)\n\n[Austgame PS to USB convert cable]\nplugged = True\nmouse = False\nAnalogDeadzone = 4096,4096\nAnalogPeak = 32768,32768\nDPad R = hat(0 Right)\nDPad L = hat(0 Left)\nDPad D = hat(0 Down)\nDPad U = hat(0 Up)\nStart = button(8)\nZ Trig = button(4)\nB Button = button(3)\nA Button = button(2)\nC Button R = button(1)\nC Button L = button(0)\nC Button D = button(5)\nC Button U = axis(3-)\nR Trig = button(7)\nL Trig = button(6)\nMempak switch = \nRumblepak switch = \nX Axis = axis(0-,0+)\nY Axis = axis(1-,1+)\n\n[BDA Pro Ex]\nplugged = True\nmouse = False\nAnalogDeadzone = 4096,4096\nAnalogPeak = 32768,32768\nDPad R = axis(4+)\nDPad L = axis(4-)\nDPad D = axis(5+)\nDPad U = axis(5-)\nStart = button(9)\nZ Trig = button(7)\nB Button = button(2)\nA Button = button(1)\nC Button R = axis(2+)\nC Button L = axis(2-)\nC Button D = axis(3+)\nC Button U = axis(3-)\nR Trig = button(5)\nL Trig = button(4)\nMempak switch = key(44)\nRumblepak switch = key(46)\nX Axis = axis(0-,0+)\nY Axis = axis(1-,1+)\n\n; Boom Smart Joy Converter\n[HID 6666:0667]\nplugged = True\nmouse = False\nAnalogDeadzone = 4096,4096\nAnalogPeak = 32768,32768\nDPad R = button(13)\nDPad L = button(15)\nDPad D = button(14)\nDPad U = button(12)\nStart = button(11)\nZ Trig = button(10)\nB Button = button(4)\nA Button = button(5)\nC Button R = button(1)\nC Button L = button(3)\nC Button D = button(2)\nC Button U = button(0)\nR Trig = button(7)\nL Trig = button(6)\nMempak switch = key(109)\nRumblepak switch = key(114)\nX Axis = axis(0-,0+)\nY Axis = axis(1-,1+)\n\n; EasySMX ESM-9100 Wired Game Controller\n[Controller (GAME FOR WINDOWS \u003e)]\nplugged = True\nmouse = False\nAnalogDeadzone = 4096,4096\nAnalogPeak = 32768,32768\nDPad R = hat(0 Right)\nDPad L = hat(0 Left)\nDPad D = hat(0 Down)\nDPad U = hat(0 Up)\nStart = button(7)\nZ Trig = axis(2+)\nB Button = button(1)\nA Button = button(0)\nC Button R = axis(4+)\nC Button L = axis(4-)\nC Button D = axis(3+)\nC Button U = axis(3-)\nR Trig = button(5)\nL Trig = button(4)\nMempak switch = \nRumblepak switch = \nX Axis = axis(0-,0+)\nY Axis = axis(1-,1+)\n\n[Cyborg V.3 Rumble Pad]\nplugged = True\nmouse = False\nAnalogDeadzone = 4096,4096\nAnalogPeak = 32768,32768\nDPad R = axis(4+)\nDPad L = axis(4-)\nDPad D = axis(5+)\nDPad U = axis(5-)\nStart = button(12)\nZ Trig = button(7)\nB Button = button(0)\nA Button = button(1)\nC Button R = button(8) axis(2+)\nC Button L = button(3) axis(2-)\nC Button D = button(2) axis(3+)\nC Button U = button(9) axis(3-)\nR Trig = button(5)\nL Trig = button(4)\nMempak switch =\nRumblepak switch =\nX Axis = axis(0-,0+)\nY Axis = axis(1-,1+)\n\n[DragonRise Inc. Generic USB Joystick]\nplugged = True\nmouse = False\nAnalogDeadzone = 4096,4096\nAnalogPeak = 32768,32768\nDPad R = key(275) axis(0+)\nDPad L = key(276) axis(0-)\nDPad D = key(274) axis(1+)\nDPad U = key(273) axis(1-)\nStart = button(9)\nZ Trig = button(4)\nB Button = button(3)\nA Button = button(2)\nC Button R = button(7) axis(3+)\nC Button L = button(6) axis(3-)\nC Button D = button(1) axis(4+)\nC Button U = button(0) axis(4-)\nR Trig = button(5)\nL Trig = button(4)\nMempak switch =\nRumblepak switch =\nX Axis = axis(0-,0+)\nY Axis = axis(1-,1+) \n\n; FuSa is a homebrew program which allows a PSP to be used as a gamepad\n[FuSa FuSa GamePad]\nplugged = True\nmouse = False\nAnalogDeadzone = 4096,4096\nAnalogPeak = 32768,32768\nDPad R =\nDPad L =\nDPad D =\nDPad U =\nStart = button(7)\nZ Trig = button(4)\nB Button = button(2)\nA Button = button(0)\nC Button R = hat(0 Right)\nC Button L = hat(0 Left)\nC Button D = hat(0 Down)\nC Button U = hat(0 Up)\nR Trig = button(5)\nL Trig = button(3)\nMempak switch =\nRumblepak switch =\nX Axis = axis(0-,0+)\nY Axis = axis(1-,1+)\n\n; \"Super Joy Box 13\" USB adaptor for a Gamecube controller\n[GameCube to USB box 1]\nplugged = True\nmouse = False\nAnalogDeadzone = 4096,4096\nAnalogPeak = 32768,32768\nDPad R = hat(0 Right)\nDPad L = hat(0 Left)\nDPad D = hat(0 Down)\nDPad U = hat(0 Up)\nStart = button(7)\nZ Trig = button(6)\nB Button = button(1)\nA Button = button(0)\nC Button R = axis(2+)\nC Button L = axis(2-)\nC Button D = axis(3-)\nC Button U = axis(3+)\nR Trig = axis(5+)\nL Trig = axis(4+)\nMempak switch =\nRumblepak switch =\nX Axis = axis(0-,0+)\nY Axis = axis(1-,1+)\n\n[Gasia Co.,Ltd PS(R) Gamepad]\nplugged = True\nmouse = False\nAnalogDeadzone = 4096,4096\nAnalogPeak = 32768,32768\nDPad R = key(275) axis(0+) hat(0 Right)\nDPad L = key(276) axis(0-) hat(0 Left)\nDPad D = key(274) axis(1+) hat(0 Down)\nDPad U = key(273) axis(1-) hat(0 Up)\nStart = button(9)\nZ Trig = button(6)\nB Button = button(3)\nA Button = button(2)\nC Button R = axis(2+)\nC Button L = axis(2-)\nC Button D = axis(3+)\nC Button U = axis(3-)\nR Trig = button(5)\nL Trig = button(4)\nMempak switch = button(1)\nRumblepak switch = button(0)\nX Axis = axis(0-,0+)\nY Axis = axis(1-,1+)\n\n; raphnet technologies USB converter (http://www.raphnet-tech.com/)\n[GC/N64_USB]\n[GC/N64 to USB, v2.9]\nplugged = True\nmouse = False\nAnalogDeadzone = 4096,4096\nAnalogPeak = 32768,32768\nDPad R = button(13)\nDPad L = button(12)\nDPad D = button(11)\nDPad U = button(10)\nStart = button(3)\nZ Trig = button(2)\nB Button = button(1)\nA Button = button(0)\nC Button R = button(7)\nC Button L = button(6)\nC Button D = button(5)\nC Button U = button(4)\nR Trig = button(9)\nL Trig = button(8)\nMempak switch = \nRumblepak switch = \nX Axis = axis(0-,0+)\nY Axis = axis(1-,1+)\n\n; raphnet technologies USB converter, v3 series (http://www.raphnet-tech.com/)\n[raphnet technologies GC/N64 to USB]\n[raphnet technologies N64 to USB]\n[raphnet technologies Dual N64 to USB]\nplugged = True\nmouse = False\nAnalogDeadzone = 4096,4096\nAnalogPeak = 32768,32768\nDPad R = button(13)\nDPad L = button(12)\nDPad D = button(11)\nDPad U = button(10)\nStart = button(3)\nZ Trig = button(2)\nB Button = button(1)\nA Button = button(0)\nC Button R = button(9)\nC Button L = button(8)\nC Button D = button(7)\nC Button U = button(6)\nR Trig = button(5)\nL Trig = button(4)\nMempak switch = \nRumblepak switch = \nX Axis = axis(0-,0+)\nY Axis = axis(1-,1+)\n\n; Retrolink N64 USB clone \n[Generic   USB  Joystick]\nplugged = True\nmouse = False\nAnalogDeadzone = 4096,4096\nAnalogPeak = 32768,32768\nDPad R = axis(5+)\nDPad L = axis(5-)\nDPad D = axis(6+)\nDPad U = axis(6-)\nStart = button(9)\nZ Trig = button(7)\nB Button = button(8)\nA Button = button(6)\nC Button R = button(1)\nC Button L = button(3)\nC Button D = button(2)\nC Button U = button(0)\nR Trig = button(5)\nL Trig = button(4)\nMempak switch = key(109)\nRumblepak switch = key(114)\nY Axis = axis(1-,1+)\nX Axis = axis(0-,0+)\n\n; gioteck VX2PS3-21 RF Wireless Controller \n[Goodbetterbest Ltd PC USB Controller]\nplugged = True\nmouse = False\nAnalogDeadzone = 4096,4096\nAnalogPeak = 32768,32768\nMempak switch = button(7)\nRumblepak switch =\nC Button D = button(1) axis(3+)\nC Button L = axis(2-)\nZ Trig = button(6)\nStart = button(9)\nY Axis = axis(1-,1+)\nDPad U = hat(0 Up)\nC Button U = button(0) a"
+    },
+    {
+      "path": "/opt/muos/device/control/asound.state",
+      "isDir": false,
+      "mode": "-rw-r--r--",
+      "size": 6531,
+      "content": "state.audiocodec {\n\tcontrol.1 {\n\t\tiface MIXER\n\t\tname 'tx hub mode'\n\t\tvalue On\n\t\tcomment {\n\t\t\taccess 'read write'\n\t\t\ttype ENUMERATED\n\t\t\tcount 1\n\t\t\titem.0 Off\n\t\t\titem.1 On\n\t\t}\n\t}\n\tcontrol.2 {\n\t\tiface MIXER\n\t\tname 'digital volume'\n\t\tvalue 63\n\t\tcomment {\n\t\t\taccess 'read write'\n\t\t\ttype INTEGER\n\t\t\tcount 1\n\t\t\trange '0 - 63'\n\t\t\tdbmin -9999999\n\t\t\tdbmax 4121460\n\t\t\tdbvalue.0 4121460\n\t\t}\n\t}\n\tcontrol.3 {\n\t\tiface MIXER\n\t\tname 'lineout volume'\n\t\tvalue 31\n\t\tcomment {\n\t\t\taccess 'read write'\n\t\t\ttype INTEGER\n\t\t\tcount 1\n\t\t\trange '0 - 31'\n\t\t\tdbmin -9999999\n\t\t\tdbmax 150\n\t\t\tdbvalue.0 150\n\t\t}\n\t}\n\tcontrol.4 {\n\t\tiface MIXER\n\t\tname 'LINEOUT Switch'\n\t\tvalue true\n\t\tcomment {\n\t\t\taccess 'read write'\n\t\t\ttype BOOLEAN\n\t\t\tcount 1\n\t\t}\n\t}\n\tcontrol.5 {\n\t\tiface MIXER\n\t\tname 'SPK Switch'\n\t\tvalue true\n\t\tcomment {\n\t\t\taccess 'read write'\n\t\t\ttype BOOLEAN\n\t\t\tcount 1\n\t\t}\n\t}\n\tcontrol.6 {\n\t\tiface MIXER\n\t\tname 'OutputL Mixer DACL Switch'\n\t\tvalue true\n\t\tcomment {\n\t\t\taccess 'read write'\n\t\t\ttype BOOLEAN\n\t\t\tcount 1\n\t\t}\n\t}\n\tcontrol.7 {\n\t\tiface MIXER\n\t\tname 'OutputL Mixer DACR Switch'\n\t\tvalue false\n\t\tcomment {\n\t\t\taccess 'read write'\n\t\t\ttype BOOLEAN\n\t\t\tcount 1\n\t\t}\n\t}\n\tcontrol.8 {\n\t\tiface MIXER\n\t\tname 'OutputR Mixer DACL Switch'\n\t\tvalue false\n\t\tcomment {\n\t\t\taccess 'read write'\n\t\t\ttype BOOLEAN\n\t\t\tcount 1\n\t\t}\n\t}\n\tcontrol.9 {\n\t\tiface MIXER\n\t\tname 'OutputR Mixer DACR Switch'\n\t\tvalue true\n\t\tcomment {\n\t\t\taccess 'read write'\n\t\t\ttype BOOLEAN\n\t\t\tcount 1\n\t\t}\n\t}\n}\nstate.ahubdam {\n\tcontrol.1 {\n\t\tiface MIXER\n\t\tname 'APBIF0 Src Select'\n\t\tvalue NONE\n\t\tcomment {\n\t\t\taccess 'read write'\n\t\t\ttype ENUMERATED\n\t\t\tcount 1\n\t\t\titem.0 NONE\n\t\t\titem.1 APBIF_TXDIF0\n\t\t\titem.2 APBIF_TXDIF1\n\t\t\titem.3 APBIF_TXDIF2\n\t\t\titem.4 I2S0_TXDIF\n\t\t\titem.5 I2S1_TXDIF\n\t\t\titem.6 I2S2_TXDIF\n\t\t\titem.7 I2S3_TXDIF\n\t\t\titem.8 DAM0_TXDIF\n\t\t\titem.9 DAM1_TXDIF\n\t\t}\n\t}\n\tcontrol.2 {\n\t\tiface MIXER\n\t\tname 'APBIF1 Src Select'\n\t\tvalue I2S1_TXDIF\n\t\tcomment {\n\t\t\taccess 'read write'\n\t\t\ttype ENUMERATED\n\t\t\tcount 1\n\t\t\titem.0 NONE\n\t\t\titem.1 APBIF_TXDIF0\n\t\t\titem.2 APBIF_TXDIF1\n\t\t\titem.3 APBIF_TXDIF2\n\t\t\titem.4 I2S0_TXDIF\n\t\t\titem.5 I2S1_TXDIF\n\t\t\titem.6 I2S2_TXDIF\n\t\t\titem.7 I2S3_TXDIF\n\t\t\titem.8 DAM0_TXDIF\n\t\t\titem.9 DAM1_TXDIF\n\t\t}\n\t}\n\tcontrol.3 {\n\t\tiface MIXER\n\t\tname 'APBIF2 Src Select'\n\t\tvalue NONE\n\t\tcomment {\n\t\t\taccess 'read write'\n\t\t\ttype ENUMERATED\n\t\t\tcount 1\n\t\t\titem.0 NONE\n\t\t\titem.1 APBIF_TXDIF0\n\t\t\titem.2 APBIF_TXDIF1\n\t\t\titem.3 APBIF_TXDIF2\n\t\t\titem.4 I2S0_TXDIF\n\t\t\titem.5 I2S1_TXDIF\n\t\t\titem.6 I2S2_TXDIF\n\t\t\titem.7 I2S3_TXDIF\n\t\t\titem.8 DAM0_TXDIF\n\t\t\titem.9 DAM1_TXDIF\n\t\t}\n\t}\n\tcontrol.4 {\n\t\tiface MIXER\n\t\tname 'I2S0 Src Select'\n\t\tvalue NONE\n\t\tcomment {\n\t\t\taccess 'read write'\n\t\t\ttype ENUMERATED\n\t\t\tcount 1\n\t\t\titem.0 NONE\n\t\t\titem.1 APBIF_TXDIF0\n\t\t\titem.2 APBIF_TXDIF1\n\t\t\titem.3 APBIF_TXDIF2\n\t\t\titem.4 I2S0_TXDIF\n\t\t\titem.5 I2S1_TXDIF\n\t\t\titem.6 I2S2_TXDIF\n\t\t\titem.7 I2S3_TXDIF\n\t\t\titem.8 DAM0_TXDIF\n\t\t\titem.9 DAM1_TXDIF\n\t\t}\n\t}\n\tcontrol.5 {\n\t\tiface MIXER\n\t\tname 'I2S1 Src Select'\n\t\tvalue APBIF_TXDIF1\n\t\tcomment {\n\t\t\taccess 'read write'\n\t\t\ttype ENUMERATED\n\t\t\tcount 1\n\t\t\titem.0 NONE\n\t\t\titem.1 APBIF_TXDIF0\n\t\t\titem.2 APBIF_TXDIF1\n\t\t\titem.3 APBIF_TXDIF2\n\t\t\titem.4 I2S0_TXDIF\n\t\t\titem.5 I2S1_TXDIF\n\t\t\titem.6 I2S2_TXDIF\n\t\t\titem.7 I2S3_TXDIF\n\t\t\titem.8 DAM0_TXDIF\n\t\t\titem.9 DAM1_TXDIF\n\t\t}\n\t}\n\tcontrol.6 {\n\t\tiface MIXER\n\t\tname 'I2S2 Src Select'\n\t\tvalue NONE\n\t\tcomment {\n\t\t\taccess 'read write'\n\t\t\ttype ENUMERATED\n\t\t\tcount 1\n\t\t\titem.0 NONE\n\t\t\titem.1 APBIF_TXDIF0\n\t\t\titem.2 APBIF_TXDIF1\n\t\t\titem.3 APBIF_TXDIF2\n\t\t\titem.4 I2S0_TXDIF\n\t\t\titem.5 I2S1_TXDIF\n\t\t\titem.6 I2S2_TXDIF\n\t\t\titem.7 I2S3_TXDIF\n\t\t\titem.8 DAM0_TXDIF\n\t\t\titem.9 DAM1_TXDIF\n\t\t}\n\t}\n\tcontrol.7 {\n\t\tiface MIXER\n\t\tname 'I2S3 Src Select'\n\t\tvalue NONE\n\t\tcomment {\n\t\t\taccess 'read write'\n\t\t\ttype ENUMERATED\n\t\t\tcount 1\n\t\t\titem.0 NONE\n\t\t\titem.1 APBIF_TXDIF0\n\t\t\titem.2 APBIF_TXDIF1\n\t\t\titem.3 APBIF_TXDIF2\n\t\t\titem.4 I2S0_TXDIF\n\t\t\titem.5 I2S1_TXDIF\n\t\t\titem.6 I2S2_TXDIF\n\t\t\titem.7 I2S3_TXDIF\n\t\t\titem.8 DAM0_TXDIF\n\t\t\titem.9 DAM1_TXDIF\n\t\t}\n\t}\n\tcontrol.8 {\n\t\tiface MIXER\n\t\tname 'DAM0C0 Src Select'\n\t\tvalue NONE\n\t\tcomment {\n\t\t\taccess 'read write'\n\t\t\ttype ENUMERATED\n\t\t\tcount 1\n\t\t\titem.0 NONE\n\t\t\titem.1 APBIF_TXDIF0\n\t\t\titem.2 APBIF_TXDIF1\n\t\t\titem.3 APBIF_TXDIF2\n\t\t\titem.4 I2S0_TXDIF\n\t\t\titem.5 I2S1_TXDIF\n\t\t\titem.6 I2S2_TXDIF\n\t\t\titem.7 I2S3_TXDIF\n\t\t\titem.8 DAM0_TXDIF\n\t\t\titem.9 DAM1_TXDIF\n\t\t}\n\t}\n\tcontrol.9 {\n\t\tiface MIXER\n\t\tname 'DAM0C1 Src Select'\n\t\tvalue NONE\n\t\tcomment {\n\t\t\taccess 'read write'\n\t\t\ttype ENUMERATED\n\t\t\tcount 1\n\t\t\titem.0 NONE\n\t\t\titem.1 APBIF_TXDIF0\n\t\t\titem.2 APBIF_TXDIF1\n\t\t\titem.3 APBIF_TXDIF2\n\t\t\titem.4 I2S0_TXDIF\n\t\t\titem.5 I2S1_TXDIF\n\t\t\titem.6 I2S2_TXDIF\n\t\t\titem.7 I2S3_TXDIF\n\t\t\titem.8 DAM0_TXDIF\n\t\t\titem.9 DAM1_TXDIF\n\t\t}\n\t}\n\tcontrol.10 {\n\t\tiface MIXER\n\t\tname 'DAM0C2 Src Select'\n\t\tvalue NONE\n\t\tcomment {\n\t\t\taccess 'read write'\n\t\t\ttype ENUMERATED\n\t\t\tcount 1\n\t\t\titem.0 NONE\n\t\t\titem.1 APBIF_TXDIF0\n\t\t\titem.2 APBIF_TXDIF1\n\t\t\titem.3 APBIF_TXDIF2\n\t\t\titem.4 I2S0_TXDIF\n\t\t\titem.5 I2S1_TXDIF\n\t\t\titem.6 I2S2_TXDIF\n\t\t\titem.7 I2S3_TXDIF\n\t\t\titem.8 DAM0_TXDIF\n\t\t\titem.9 DAM1_TXDIF\n\t\t}\n\t}\n\tcontrol.11 {\n\t\tiface MIXER\n\t\tname 'DAM1C0 Src Select'\n\t\tvalue NONE\n\t\tcomment {\n\t\t\taccess 'read write'\n\t\t\ttype ENUMERATED\n\t\t\tcount 1\n\t\t\titem.0 NONE\n\t\t\titem.1 APBIF_TXDIF0\n\t\t\titem.2 APBIF_TXDIF1\n\t\t\titem.3 APBIF_TXDIF2\n\t\t\titem.4 I2S0_TXDIF\n\t\t\titem.5 I2S1_TXDIF\n\t\t\titem.6 I2S2_TXDIF\n\t\t\titem.7 I2S3_TXDIF\n\t\t\titem.8 DAM0_TXDIF\n\t\t\titem.9 DAM1_TXDIF\n\t\t}\n\t}\n\tcontrol.12 {\n\t\tiface MIXER\n\t\tname 'DAM1C1 Src Select'\n\t\tvalue NONE\n\t\tcomment {\n\t\t\taccess 'read write'\n\t\t\ttype ENUMERATED\n\t\t\tcount 1\n\t\t\titem.0 NONE\n\t\t\titem.1 APBIF_TXDIF0\n\t\t\titem.2 APBIF_TXDIF1\n\t\t\titem.3 APBIF_TXDIF2\n\t\t\titem.4 I2S0_TXDIF\n\t\t\titem.5 I2S1_TXDIF\n\t\t\titem.6 I2S2_TXDIF\n\t\t\titem.7 I2S3_TXDIF\n\t\t\titem.8 DAM0_TXDIF\n\t\t\titem.9 DAM1_TXDIF\n\t\t}\n\t}\n\tcontrol.13 {\n\t\tiface MIXER\n\t\tname 'DAM1C2 Src Select'\n\t\tvalue NONE\n\t\tcomment {\n\t\t\taccess 'read write'\n\t\t\ttype ENUMERATED\n\t\t\tcount 1\n\t\t\titem.0 NONE\n\t\t\titem.1 APBIF_TXDIF0\n\t\t\titem.2 APBIF_TXDIF1\n\t\t\titem.3 APBIF_TXDIF2\n\t\t\titem.4 I2S0_TXDIF\n\t\t\titem.5 I2S1_TXDIF\n\t\t\titem.6 I2S2_TXDIF\n\t\t\titem.7 I2S3_TXDIF\n\t\t\titem.8 DAM0_TXDIF\n\t\t\titem.9 DAM1_TXDIF\n\t\t}\n\t}\n}\nstate.ahubhdmi {\n\tcontrol.1 {\n\t\tiface MIXER\n\t\tname 'loopback debug'\n\t\tvalue false\n\t\tcomment {\n\t\t\taccess 'read write'\n\t\t\ttype BOOLEAN\n\t\t\tcount 1\n\t\t}\n\t}\n\tcontrol.2 {\n\t\tiface MIXER\n\t\tname 'audio data format'\n\t\tvalue NULL\n\t\tcomment {\n\t\t\taccess 'read write'\n\t\t\ttype ENUMERATED\n\t\t\tcount 1\n\t\t\titem.0 NULL\n\t\t\titem.1 PCM\n\t\t\titem.2 AC3\n\t\t\titem.3 MPEG1\n\t\t\titem.4 MP3\n\t\t\titem.5 MPEG2\n\t\t\titem.6 AAC\n\t\t\titem.7 DTS\n\t\t\titem.8 ATRAC\n\t\t\titem.9 ONE_BIT_AUDIO\n\t\t\titem.10 DOLBY_DIGITAL_PLUS\n\t\t\titem.11 DTS_HD\n\t\t\titem.12 MAT\n\t\t\titem.13 DST\n\t\t\titem.14 WMAPRO\n\t\t}\n\t}\n}\n"
+    },
+    {
+      "path": "/opt/muos/device/control/drastic-trngaje/drastic.cfg",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 5649,
+      "content": "frameskip_type = 0\nframeskip_value = 4\nsafe_frameskip = 1\nshow_frame_counter = 0\nscreen_orientation = 0\nscreen_scaling = 1\nscreen_swap = 1\nsavestate_number = 0\nfast_forward = 0\nenable_sound = 1\nclock_speed = 0\nthreaded_3d = 0\nmirror_touch = 0\ncompress_savestates = 0\nsavestate_snapshot = 1\nunzip_roms = 1\nbackup_in_savestates = 0\nignore_gamecard_limit = 0\nframe_interval = 0\ntrim_roms = 0\nfix_main_2d_screen = 0\ndisable_edge_marking = 0\nhires_3d = 0\nuse_rtc_custom_time = 0\nrtc_custom_time = 0\nrtc_system_time = 0\nslot2_device_type = 3\nrumble_frames = 3\nfirmware.username = muOS\nfirmware.language = 1\nfirmware.favorite_color = 0\nfirmware.birthday_month = 1\nfirmware.birthday_day = 1\nenable_cheats = 1\nbackup_use_sav_format = 0\nrotate_dpad = 0\nrotate_buttons = 0\ncontrols_a[CONTROL_INDEX_UP] = 338\ncontrols_a[CONTROL_INDEX_DOWN] = 337\ncontrols_a[CONTROL_INDEX_LEFT] = 336\ncontrols_a[CONTROL_INDEX_RIGHT] = 335\ncontrols_a[CONTROL_INDEX_A] = 32\ncontrols_a[CONTROL_INDEX_B] = 480\ncontrols_a[CONTROL_INDEX_X] = 481\ncontrols_a[CONTROL_INDEX_Y] = 482\ncontrols_a[CONTROL_INDEX_L] = 101\ncontrols_a[CONTROL_INDEX_R] = 116\ncontrols_a[CONTROL_INDEX_START] = 13\ncontrols_a[CONTROL_INDEX_SELECT] = 484\ncontrols_a[CONTROL_INDEX_HINGE] = 65535\ncontrols_a[CONTROL_INDEX_TOUCH_CURSOR_UP] = 65535\ncontrols_a[CONTROL_INDEX_TOUCH_CURSOR_DOWN] = 65535\ncontrols_a[CONTROL_INDEX_TOUCH_CURSOR_LEFT] = 65535\ncontrols_a[CONTROL_INDEX_TOUCH_CURSOR_RIGHT] = 65535\ncontrols_a[CONTROL_INDEX_TOUCH_CURSOR_PRESS] = 65535\ncontrols_a[CONTROL_INDEX_MENU] = 330\ncontrols_a[CONTROL_INDEX_SAVE_STATE] = 48\ncontrols_a[CONTROL_INDEX_LOAD_STATE] = 49\ncontrols_a[CONTROL_INDEX_FAST_FORWARD] = 50\ncontrols_a[CONTROL_INDEX_SWAP_SCREENS] = 8\ncontrols_a[CONTROL_INDEX_SWAP_ORIENTATION_A] = 65535\ncontrols_a[CONTROL_INDEX_SWAP_ORIENTATION_B] = 65535\ncontrols_a[CONTROL_INDEX_LOAD_GAME] = 65535\ncontrols_a[CONTROL_INDEX_QUIT] = 51\ncontrols_a[CONTROL_INDEX_FAKE_MICROPHONE] = 65535\ncontrols_a[CONTROL_INDEX_UI_UP] = 338\ncontrols_a[CONTROL_INDEX_UI_DOWN] = 337\ncontrols_a[CONTROL_INDEX_UI_LEFT] = 336\ncontrols_a[CONTROL_INDEX_UI_RIGHT] = 335\ncontrols_a[CONTROL_INDEX_UI_SELECT] = 32\ncontrols_a[CONTROL_INDEX_UI_BACK] = 8\ncontrols_a[CONTROL_INDEX_UI_EXIT] = 480\ncontrols_a[CONTROL_INDEX_UI_PAGE_UP] = 101\ncontrols_a[CONTROL_INDEX_UI_PAGE_DOWN] = 116\ncontrols_a[CONTROL_INDEX_UI_SWITCH] = 481\ncontrols_a[CONTROL_INDEX_HOT] = 65535\ncontrols_a[CONTROL_INDEX_VERTICAL_UP] = 65535\ncontrols_a[CONTROL_INDEX_VERTICAL_DOWN] = 65535\ncontrols_a[CONTROL_INDEX_VERTICAL_LEFT] = 65535\ncontrols_a[CONTROL_INDEX_VERTICAL_RIGHT] = 65535\ncontrols_a[CONTROL_INDEX_CHANGE_LAYOUT_DEC] = 65535\ncontrols_a[CONTROL_INDEX_CHANGE_LAYOUT_INC] = 65535\ncontrols_a[CONTROL_INDEX_TOGGLE_DPAD_MOUSE] = 65535\ncontrols_a[CONTROL_INDEX_HOT_TOGGLE_DPAD_MOUSE] = 65535\ncontrols_a[CONTROL_INDEX_HOT_TOGGLE_BLUR_PIXEL] = 65535\ncontrols_a[CONTROL_INDEX_HOT_CHANGE_THEME] = 65535\ncontrols_a[CONTROL_INDEX_HOT_ENTER_MENU] = 65535\ncontrols_a[CONTROL_INDEX_HOT_CUSTOM_SETTING] = 65535\ncontrols_a[CONTROL_INDEX_HOT_TOGGLE_FAST_FORWARD] = 65535\ncontrols_a[CONTROL_INDEX_HOT_SAVE_STATE] = 65535\ncontrols_a[CONTROL_INDEX_HOT_LOAD_STATE] = 65535\ncontrols_a[CONTROL_INDEX_HOT_QUIT] = 65535\ncontrols_b[CONTROL_INDEX_UP] = 1089\ncontrols_b[CONTROL_INDEX_DOWN] = 1092\ncontrols_b[CONTROL_INDEX_LEFT] = 1096\ncontrols_b[CONTROL_INDEX_RIGHT] = 1090\ncontrols_b[CONTROL_INDEX_A] = 1026\ncontrols_b[CONTROL_INDEX_B] = 1027\ncontrols_b[CONTROL_INDEX_X] = 1028\ncontrols_b[CONTROL_INDEX_Y] = 1029\ncontrols_b[CONTROL_INDEX_L] = 1030\ncontrols_b[CONTROL_INDEX_R] = 1031\ncontrols_b[CONTROL_INDEX_START] = 1035\ncontrols_b[CONTROL_INDEX_SELECT] = 1034\ncontrols_b[CONTROL_INDEX_HINGE] = 65535\ncontrols_b[CONTROL_INDEX_TOUCH_CURSOR_UP] = 65535\ncontrols_b[CONTROL_INDEX_TOUCH_CURSOR_DOWN] = 65535\ncontrols_b[CONTROL_INDEX_TOUCH_CURSOR_LEFT] = 65535\ncontrols_b[CONTROL_INDEX_TOUCH_CURSOR_RIGHT] = 65535\ncontrols_a[CONTROL_INDEX_TOUCH_CURSOR_PRESS] = 65535\ncontrols_b[CONTROL_INDEX_MENU] = 65535\ncontrols_b[CONTROL_INDEX_SAVE_STATE] = 65535\ncontrols_b[CONTROL_INDEX_LOAD_STATE] = 65535\ncontrols_b[CONTROL_INDEX_FAST_FORWARD] = 65535\ncontrols_b[CONTROL_INDEX_SWAP_SCREENS] = 1033\ncontrols_b[CONTROL_INDEX_SWAP_ORIENTATION_A] = 65535\ncontrols_b[CONTROL_INDEX_SWAP_ORIENTATION_B] = 65535\ncontrols_b[CONTROL_INDEX_LOAD_GAME] = 65535\ncontrols_b[CONTROL_INDEX_QUIT] = 65535\ncontrols_b[CONTROL_INDEX_FAKE_MICROPHONE] = 65535\ncontrols_b[CONTROL_INDEX_UI_UP] = 1089\ncontrols_b[CONTROL_INDEX_UI_DOWN] = 1092\ncontrols_b[CONTROL_INDEX_UI_LEFT] = 1096\ncontrols_b[CONTROL_INDEX_UI_RIGHT] = 1090\ncontrols_b[CONTROL_INDEX_UI_SELECT] = 1026\ncontrols_b[CONTROL_INDEX_UI_BACK] = 1028\ncontrols_b[CONTROL_INDEX_UI_EXIT] = 1027\ncontrols_b[CONTROL_INDEX_UI_PAGE_UP] = 1030\ncontrols_b[CONTROL_INDEX_UI_PAGE_DOWN] = 1031\ncontrols_b[CONTROL_INDEX_UI_SWITCH] = 1029\ncontrols_b[CONTROL_INDEX_HOT] = 1036\ncontrols_b[CONTROL_INDEX_VERTICAL_UP] = 65535\ncontrols_b[CONTROL_INDEX_VERTICAL_DOWN] = 65535\ncontrols_b[CONTROL_INDEX_VERTICAL_LEFT] = 65535\ncontrols_b[CONTROL_INDEX_VERTICAL_RIGHT] = 65535\ncontrols_b[CONTROL_INDEX_CHANGE_LAYOUT_DEC] = 1096\ncontrols_b[CONTROL_INDEX_CHANGE_LAYOUT_INC] = 1090\ncontrols_b[CONTROL_INDEX_TOGGLE_DPAD_MOUSE] = 65535\ncontrols_b[CONTROL_INDEX_HOT_TOGGLE_DPAD_MOUSE] = 1030\ncontrols_b[CONTROL_INDEX_HOT_TOGGLE_BLUR_PIXEL] = 1027\ncontrols_b[CONTROL_INDEX_HOT_CHANGE_THEME] = 1029\ncontrols_b[CONTROL_INDEX_HOT_ENTER_MENU] = 1028\ncontrols_b[CONTROL_INDEX_HOT_CUSTOM_SETTING] = 65535\ncontrols_b[CONTROL_INDEX_HOT_TOGGLE_FAST_FORWARD] = 1031\ncontrols_b[CONTROL_INDEX_HOT_SAVE_STATE] = 1033\ncontrols_b[CONTROL_INDEX_HOT_LOAD_STATE] = 1032\ncontrols_b[CONTROL_INDEX_HOT_QUIT] = 1035\n"
+    },
+    {
+      "path": "/opt/muos/device/control/drastic-trngaje/settings.json",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 289,
+      "content": "{\n  \"pen\":5,\n  \"theme\":0,\n  \"mode\":10,\n  \"alpha\":2,\n  \"position\":2,\n  \"border\":3,\n  \"overlay\":1,\n  \"lang\":\"english\",\n  \"menu_c0\":\"0xffffff\",\n  \"menu_c1\":\"0x404040\",\n  \"menu_c2\":\"0x004000\",\n  \"states\":\"/run/muos/storage/save/drastic\",\n  \"menu_bg\":0,\n  \"menu_cursor\":1,\n  \"pixel_filter\":1\n}\n"
+    },
+    {
+      "path": "/opt/muos/device/control/drastic.cfg",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 3933,
+      "content": "frameskip_type = 0\nframeskip_value = 1\nsafe_frameskip = 0\nshow_frame_counter = 0\nscreen_orientation = 2\nscreen_swap = 0\nsavestate_number = 0\nfast_forward = 0\nenable_sound = 1\nclock_speed = 0\nthreaded_3d = 0\nmirror_touch = 0\ncompress_savestates = 1\nsavestate_snapshot = 1\nunzip_roms = 0\npreload_roms = 0\nbackup_in_savestates = 1\nignore_gamecard_limit = 0\nframe_interval = 0\ntrim_roms = 0\nfix_main_2d_screen = 0\ndisable_edge_marking = 1\ninterframe_blend = 0\nhires_3d = 0\nuse_rtc_custom_time = 0\nrtc_custom_time = 0\nrtc_system_time = 1\nslot2_device_type = 0\nrumble_frames = 3\nfirmware.username = muOS\nfirmware.language = 1\nfirmware.favorite_color = 11\nfirmware.birthday_month = 11\nfirmware.birthday_day = 25\nenable_cheats = 1\ncontrols_a[CONTROL_INDEX_UP] = 116\ncontrols_a[CONTROL_INDEX_DOWN] = 103\ncontrols_a[CONTROL_INDEX_LEFT] = 102\ncontrols_a[CONTROL_INDEX_RIGHT] = 104\ncontrols_a[CONTROL_INDEX_A] = 49\ncontrols_a[CONTROL_INDEX_B] = 50\ncontrols_a[CONTROL_INDEX_X] = 51\ncontrols_a[CONTROL_INDEX_Y] = 52\ncontrols_a[CONTROL_INDEX_L] = 114\ncontrols_a[CONTROL_INDEX_R] = 121\ncontrols_a[CONTROL_INDEX_START] = 53\ncontrols_a[CONTROL_INDEX_SELECT] = 54\ncontrols_a[CONTROL_INDEX_HINGE] = 65535\ncontrols_a[CONTROL_INDEX_TOUCH_CURSOR_UP] = 105\ncontrols_a[CONTROL_INDEX_TOUCH_CURSOR_DOWN] = 107\ncontrols_a[CONTROL_INDEX_TOUCH_CURSOR_LEFT] = 106\ncontrols_a[CONTROL_INDEX_TOUCH_CURSOR_RIGHT] = 108\ncontrols_a[CONTROL_INDEX_TOUCH_CURSOR_PRESS] = 110\ncontrols_a[CONTROL_INDEX_MENU] = 65535\ncontrols_a[CONTROL_INDEX_SAVE_STATE] = 318\ncontrols_a[CONTROL_INDEX_LOAD_STATE] = 320\ncontrols_a[CONTROL_INDEX_FAST_FORWARD] = 65535\ncontrols_a[CONTROL_INDEX_SWAP_SCREENS] = 115\ncontrols_a[CONTROL_INDEX_SWAP_ORIENTATION_A] = 97\ncontrols_a[CONTROL_INDEX_SWAP_ORIENTATION_B] = 100\ncontrols_a[CONTROL_INDEX_LOAD_GAME] = 65535\ncontrols_a[CONTROL_INDEX_QUIT] = 65535\ncontrols_a[CONTROL_INDEX_FAKE_MICROPHONE] = 65535\ncontrols_a[CONTROL_INDEX_UI_UP] = 65535\ncontrols_a[CONTROL_INDEX_UI_DOWN] = 65535\ncontrols_a[CONTROL_INDEX_UI_LEFT] = 65535\ncontrols_a[CONTROL_INDEX_UI_RIGHT] = 65535\ncontrols_a[CONTROL_INDEX_UI_SELECT] = 65535\ncontrols_a[CONTROL_INDEX_UI_BACK] = 65535\ncontrols_a[CONTROL_INDEX_UI_EXIT] = 65535\ncontrols_a[CONTROL_INDEX_UI_PAGE_UP] = 65535\ncontrols_a[CONTROL_INDEX_UI_PAGE_DOWN] = 65535\ncontrols_a[CONTROL_INDEX_UI_SWITCH] = 65535\ncontrols_b[CONTROL_INDEX_UP] = 65535\ncontrols_b[CONTROL_INDEX_DOWN] = 65535\ncontrols_b[CONTROL_INDEX_LEFT] = 65535\ncontrols_b[CONTROL_INDEX_RIGHT] = 65535\ncontrols_b[CONTROL_INDEX_A] = 1026\ncontrols_b[CONTROL_INDEX_B] = 1027\ncontrols_b[CONTROL_INDEX_X] = 1028\ncontrols_b[CONTROL_INDEX_Y] = 1029\ncontrols_b[CONTROL_INDEX_L] = 114\ncontrols_b[CONTROL_INDEX_R] = 121\ncontrols_b[CONTROL_INDEX_START] = 53\ncontrols_b[CONTROL_INDEX_SELECT] = 1034\ncontrols_b[CONTROL_INDEX_HINGE] = 65535\ncontrols_b[CONTROL_INDEX_TOUCH_CURSOR_UP] = 1219\ncontrols_b[CONTROL_INDEX_TOUCH_CURSOR_DOWN] = 1155\ncontrols_b[CONTROL_INDEX_TOUCH_CURSOR_LEFT] = 1218\ncontrols_b[CONTROL_INDEX_TOUCH_CURSOR_RIGHT] = 1154\ncontrols_b[CONTROL_INDEX_TOUCH_CURSOR_PRESS] = 1039\ncontrols_b[CONTROL_INDEX_MENU] = 1036\ncontrols_b[CONTROL_INDEX_SAVE_STATE] = 65535\ncontrols_b[CONTROL_INDEX_LOAD_STATE] = 65535\ncontrols_b[CONTROL_INDEX_FAST_FORWARD] = 65535\ncontrols_b[CONTROL_INDEX_SWAP_SCREENS] = 65535\ncontrols_b[CONTROL_INDEX_SWAP_ORIENTATION_A] = 65535\ncontrols_b[CONTROL_INDEX_SWAP_ORIENTATION_B] = 65535\ncontrols_b[CONTROL_INDEX_LOAD_GAME] = 65535\ncontrols_b[CONTROL_INDEX_QUIT] = 358\ncontrols_b[CONTROL_INDEX_FAKE_MICROPHONE] = 65535\ncontrols_b[CONTROL_INDEX_UI_UP] = 1089\ncontrols_b[CONTROL_INDEX_UI_DOWN] = 1092\ncontrols_b[CONTROL_INDEX_UI_LEFT] = 1096\ncontrols_b[CONTROL_INDEX_UI_RIGHT] = 1090\ncontrols_b[CONTROL_INDEX_UI_SELECT] = 1026\ncontrols_b[CONTROL_INDEX_UI_BACK] = 1027\ncontrols_b[CONTROL_INDEX_UI_EXIT] = 1036\ncontrols_b[CONTROL_INDEX_UI_PAGE_UP] = 1024\ncontrols_b[CONTROL_INDEX_UI_PAGE_DOWN] = 1025\ncontrols_b[CONTROL_INDEX_UI_SWITCH] = 65535\n"
+    },
+    {
+      "path": "/opt/muos/device/control/drastic.json",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 620,
+      "content": "{\n  \"pen\":3,\n  \"theme\":0,\n  \"mode\":10,\n  \"xv\":30000,\n  \"yv\":35000,\n  \"alpha\":3,\n  \"position\":0,\n  \"border\":1,\n  \"maxcore\":4,\n  \"maxcpu\":1550,\n  \"touchpad\":0,\n  \"overlay\":1,\n  \"mincore\":1,\n  \"mincpu\":500,\n  \"alt\":3,\n  \"swap_l1l2\":0,\n  \"swap_r1r2\":0,\n  \"lang\":\"english\",\n  \"keys_rotate\":0,\n  \"menu_c0\":\"0xffffff\",\n  \"menu_c1\":\"0x000000\",\n  \"menu_c2\":\"0x289a35\",\n  \"auto_state\":1,\n  \"auto_slot\":10,\n  \"half_vol\":0,\n  \"splash\":3,\n  \"hotkey\":0,\n  \"states\":\"\\/run\\/muos\\/storage\\/save\\/drastic\",\n  \"menu_bg\":0,\n  \"menu_cursor\":1,\n  \"fast_forward\":6,\n  \"joy_mode\":0,\n  \"joy_dzone\":65,\n  \"display_rotate\":0,\n  \"pixel_filter\":1\n}"
+    },
+    {
+      "path": "/opt/muos/device/control/gamecontrollerdb/modern.txt",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 272,
+      "content": "# Custom\n060000006d750000070700006f730000,muOS-Keys,a:b3,b:b2,x:b5,y:b4,leftshoulder:b6,rightshoulder:b7,lefttrigger:b8,righttrigger:b9,guide:b12,start:b11,back:b10,dpup:h0.1,dpleft:h0.8,dpright:h0.2,dpdown:h0.4,volumedown:b0,volumeup:b1,leftx:a0,lefty:a1,platform:Linux,\n"
+    },
+    {
+      "path": "/opt/muos/device/control/gamecontrollerdb/retro.txt",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 272,
+      "content": "# Custom\n060000006d750000070700006f730000,muOS-Keys,a:b2,b:b3,x:b4,y:b5,leftshoulder:b6,rightshoulder:b7,lefttrigger:b8,righttrigger:b9,guide:b12,start:b11,back:b10,dpup:h0.1,dpleft:h0.8,dpright:h0.2,dpdown:h0.4,volumedown:b0,volumeup:b1,leftx:a0,lefty:a1,platform:Linux,\n"
+    },
+    {
+      "path": "/opt/muos/device/control/global.glslp",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 92,
+      "content": "#reference \"/opt/muos/share/emulator/retroarch/shaders/shimmerless/sharp-shimmerless.glslp\"\n"
+    },
+    {
+      "path": "/opt/muos/device/control/muOS-Keys.cfg",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 533,
+      "content": "input_driver = \"udev\"\ninput_joypad_driver = \"udev\"\ninput_device = \"muOS-Keys\"\ninput_vendor_id = \"30061\"\ninput_product_id = \"1799\"\ninput_b_btn = \"1\"\ninput_y_btn = \"3\"\ninput_select_btn = \"8\"\ninput_start_btn = \"9\"\ninput_up_btn = \"h0up\"\ninput_down_btn = \"h0down\"\ninput_left_btn = \"h0left\"\ninput_right_btn = \"h0right\"\ninput_a_btn = \"0\"\ninput_x_btn = \"2\"\ninput_l_btn = \"4\"\ninput_r_btn = \"5\"\ninput_l2_btn = \"6\"\ninput_r2_btn = \"7\"\ninput_l_x_plus_axis = \"+0\"\ninput_l_x_minus_axis = \"-0\"\ninput_l_y_plus_axis = \"+1\"\ninput_l_y_minus_axis = \"-1\"\n"
+    },
+    {
+      "path": "/opt/muos/device/control/mupen64plus_device.cfg",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 27790,
+      "content": "# Mupen64Plus Configuration File\n# This file is automatically read and written by the Mupen64Plus Core library\n\n[64DD]\n\n# Filename of the 64DD IPL ROM\nIPL-ROM = \"\"\n# Filename of the disk to load into Disk Drive\nDisk = \"\"\n\n\n[Audio-SDL]\n\n# Mupen64Plus SDL Audio Plugin config parameter version number\nVersion = 1.000000\n# Frequency which is used if rom doesn't want to change it\nDEFAULT_FREQUENCY = 44100\n# Swaps left and right channels\nSWAP_CHANNELS = False\n# Size of primary buffer in output samples. This is where audio is loaded after it's extracted from n64's memory.\nPRIMARY_BUFFER_SIZE = 8192\n# Fullness level target for Primary audio buffer, in equivalent output samples. This value must be larger than the SECONDARY_BUFFER_SIZE. Decreasing this value will reduce audio latency but requires a faster PC to avoid choppiness. Increasing this will increase audio latency but reduce the chance of drop-outs.\nPRIMARY_BUFFER_TARGET = 4096\n# Size of secondary buffer in output samples. This is SDL's hardware buffer. The SDL documentation states that this should be a power of two between 512 and 8192.\nSECONDARY_BUFFER_SIZE = 2048\n# Audio resampling algorithm. src-sinc-best-quality, src-sinc-medium-quality, src-sinc-fastest, src-zero-order-hold, src-linear, speex-fixed-{10-0}, trivial\nRESAMPLE = \"trivial\"\n# Volume control type: 1 = SDL (only affects Mupen64Plus output)  2 = OSS mixer (adjusts master PC volume)\nVOLUME_CONTROL_TYPE = 1\n# Percentage change each time the volume is increased or decreased\nVOLUME_ADJUST = 5\n# Default volume when a game is started.  Only used if VOLUME_CONTROL_TYPE is 1\nVOLUME_DEFAULT = 65\n# Synchronize Video/Audio\nAUDIO_SYNC = True\n\n\n[Core]\n\n# Mupen64Plus Core config parameter set version number.  Please don't change this version number.\nVersion = 1.010000\n# Draw on-screen display if True, otherwise don't draw OSD\nOnScreenDisplay = True\n# Use Pure Interpreter if 0, Cached Interpreter if 1, or Dynamic Recompiler if 2 or more\nR4300Emulator = 2\n# Disable compiled jump commands in dynamic recompiler (should be set to False)\nNoCompiledJump = False\n# Disable 4MB expansion RAM pack. May be necessary for some games\nDisableExtraMem = False\n# Force number of cycles per emulated instruction\nCountPerOp = 0\n# Reduce number of cycles per update by power of two when set greater than 0 (overclock)\nCountPerOpDenomPot = 0\n# Increment the save state slot after each save operation\nAutoStateSlotIncrement = False\n# Save state slot (0-9) to use when saving/loading the emulator state\nCurrentStateSlot = 0\n# Activate the R4300 debugger when ROM execution begins, if core was built with Debugger support\nEnableDebugger = False\n# Path to directory where screenshots are saved. If this is blank, the default value of ${UserDataPath}/screenshot will be used\nScreenshotPath = \"/run/muos/storage/screenshot\"\n# Path to directory where emulator save states (snapshots) are saved. If this is blank, the default value of ${UserDataPath}/save will be used\nSaveStatePath = \"/run/muos/storage/save/state/Mupen64Plus\"\n# Path to directory where SRAM/EEPROM data (in-game saves) are stored. If this is blank, the default value of ${UserDataPath}/save will be used\nSaveSRAMPath = \"/run/muos/storage/save/file/Mupen64Plus\"\n# Path to a directory to search when looking for shared data files\nSharedDataPath = \"/opt/muos/share/emulator/mupen64plus/configs\"\n# Randomize PI/SI Interrupt Timing\nRandomizeInterrupt = True\n# Duration of SI DMA (-1: use per game settings)\nSiDmaDuration = -1\n# Gameboy Camera Video Capture backend\nGbCameraVideoCaptureBackend1 = \"\"\n# Disk Save Format (0: Full Disk Copy (*.ndr/*.d6r), 1: RAM Area Only (*.ram))\nSaveDiskFormat = 1\n# Save (SRAM/State) Filename Format (0: ROM Header Name, 1: Automatic (including partial MD5 hash))\nSaveFilenameFormat = 1\n\n\n[CoreEvents]\n\n# Mupen64Plus CoreEvents config parameter set version number.  Please don't change this version number.\nVersion = 1\n# SDL keysym for save slot 0\nKbd Mapping Slot 0 = 48\n# SDL keysym for save slot 1\nKbd Mapping Slot 1 = 49\n# SDL keysym for save slot 2\nKbd Mapping Slot 2 = 50\n# SDL keysym for save slot 3\nKbd Mapping Slot 3 = 51\n# SDL keysym for save slot 4\nKbd Mapping Slot 4 = 52\n# SDL keysym for save slot 5\nKbd Mapping Slot 5 = 53\n# SDL keysym for save slot 6\nKbd Mapping Slot 6 = 54\n# SDL keysym for save slot 7\nKbd Mapping Slot 7 = 55\n# SDL keysym for save slot 8\nKbd Mapping Slot 8 = 56\n# SDL keysym for save slot 9\nKbd Mapping Slot 9 = 57\n# SDL keysym for stopping the emulator\nKbd Mapping Stop = 27\n# SDL keysym for switching between fullscreen/windowed modes\nKbd Mapping Fullscreen = 0\n# SDL keysym for saving the emulator state\nKbd Mapping Save State = 286\n# SDL keysym for loading the emulator state\nKbd Mapping Load State = 288\n# SDL keysym for advancing the save state slot\nKbd Mapping Increment Slot = 0\n# SDL keysym for resetting the emulator\nKbd Mapping Reset = 290\n# SDL keysym for slowing down the emulator\nKbd Mapping Speed Down = 291\n# SDL keysym for speeding up the emulator\nKbd Mapping Speed Up = 292\n# SDL keysym for taking a screenshot\nKbd Mapping Screenshot = 293\n# SDL keysym for pausing the emulator\nKbd Mapping Pause = 112\n# SDL keysym for muting/unmuting the sound\nKbd Mapping Mute = 109\n# SDL keysym for increasing the volume\nKbd Mapping Increase Volume = 93\n# SDL keysym for decreasing the volume\nKbd Mapping Decrease Volume = 91\n# SDL keysym for temporarily going really fast\nKbd Mapping Fast Forward = 102\n# SDL keysym for toggling the framerate limiter\nKbd Mapping Speed Limiter Toggle = 121\n# SDL keysym for advancing by one frame when paused\nKbd Mapping Frame Advance = 47\n# SDL keysym for pressing the game shark button\nKbd Mapping Gameshark = 103\n# Joystick event string for stopping the emulator\nJoy Mapping Stop = \"J0B11/B10\"\n# Joystick event string for switching between fullscreen/windowed modes\nJoy Mapping Fullscreen = \"\"\n# Joystick event string for saving the emulator state\nJoy Mapping Save State = \"J0B11/B13\"\n# Joystick event string for loading the emulator state\nJoy Mapping Load State = \"J0B11/B12\"\n# Joystick event string for advancing the save state slot\nJoy Mapping Increment Slot = \"J0B11/H0V2\"\n# Joystick event string for resetting the emulator\nJoy Mapping Reset = \"J0B11/B3\"\n# Joystick event string for slowing down the emulator\nJoy Mapping Speed Down = \"\"\n# Joystick event string for speeding up the emulator\nJoy Mapping Speed Up = \"\"\n# Joystick event string for taking a screenshot\nJoy Mapping Screenshot = \"J0B11/B7\"\n# Joystick event string for pausing the emulator\nJoy Mapping Pause = \"\"\n# Joystick event string for muting/unmuting the sound\nJoy Mapping Mute = \"\"\n# Joystick event string for increasing the volume\nJoy Mapping Increase Volume = \"\"\n# Joystick event string for decreasing the volume\nJoy Mapping Decrease Volume = \"\"\n# Joystick event string for fast-forward\nJoy Mapping Fast Forward = \"J0B11/B8\"\n# Joystick event string for advancing by one frame when paused\nJoy Mapping Frame Advance = \"\"\n# Joystick event string for pressing the game shark button\nJoy Mapping Gameshark = \"\"\n\n\n[Input-SDL-Control1]\n\nversion = 2.000000\nmode = 2\ndevice = -1\nname = \"\"\nplugged = False\nplugin = 2\nmouse = False\nMouseSensitivity = \"2.00,2.00\"\nAnalogDeadzone = \"4096,4096\"\nAnalogPeak = \"32768,32768\"\nDPad R = \"\"\nDPad L = \"\"\nDPad D = \"\"\nDPad U = \"\"\nStart = \"\"\nZ Trig = \"\"\nB Button = \"\"\nA Button = \"\"\nC Button R = \"\"\nC Button L = \"\"\nC Button D = \"\"\nC Button U = \"\"\nR Trig = \"\"\nL Trig = \"\"\nMempak switch = \"\"\nRumblepak switch = \"\"\nX Axis = \"\"\nY Axis = \"\"\n\n\n[Input-SDL-Control2]\n\nversion = 2.000000\nmode = 2\ndevice = -1\nname = \"\"\nplugged = False\nplugin = 2\nmouse = False\nMouseSensitivity = \"2.00,2.00\"\nAnalogDeadzone = \"4096,4096\"\nAnalogPeak = \"32768,32768\"\nDPad R = \"\"\nDPad L = \"\"\nDPad D = \"\"\nDPad U = \"\"\nStart = \"\"\nZ Trig = \"\"\nB Button = \"\"\nA Button = \"\"\nC Button R = \"\"\nC Button L = \"\"\nC Button D = \"\"\nC Button U = \"\"\nR Trig = \"\"\nL Trig = \"\"\nMempak switch = \"\"\nRumblepak switch = \"\"\nX Axis = \"\"\nY Axis = \"\"\n\n\n[Input-SDL-Control3]\n\nversion = 2.000000\nmode = 2\ndevice = -1\nname = \"\"\nplugged = False\nplugin = 2\nmouse = False\nMouseSensitivity = \"2.00,2.00\"\nAnalogDeadzone = \"4096,4096\"\nAnalogPeak = \"32768,32768\"\nDPad R = \"\"\nDPad L = \"\"\nDPad "
+    },
+    {
+      "path": "/opt/muos/device/control/openbor/config4432.ini",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1161,
+      "content": "gamma=0\nbrightness=0\nsoundvol=15\nusemusic=1\nmusicvol=100\neffectvol=120\nusejoy=1\nmode=1\nwindowpos=0\nshowtitles=0\nvideoNTSC=0\nswfilter=0\nlogo=10\nuselog=1\ndebuginfo=0\nfullscreen=1\nstretch=0\nusegl=5564024\nsavesDir=/userdata/saves/openbor\nscreenShotsDir=/userdata/screenshots/openbor\nkeys.0.0=622\nkeys.0.1=624\nkeys.0.2=625\nkeys.0.3=623\nkeys.0.4=605\nkeys.0.5=607\nkeys.0.6=608\nkeys.0.7=609\nkeys.0.8=604\nkeys.0.9=606\nkeys.0.10=611\nkeys.0.11=610\nkeys.0.12=612\nkeys.0.13=620\nkeys.0.14=621\nkeys.0.15=618\nkeys.0.16=619\nkeys.1.0=633\nkeys.1.1=635\nkeys.1.2=636\nkeys.1.3=634\nkeys.1.4=637\nkeys.1.5=638\nkeys.1.6=639\nkeys.1.7=640\nkeys.1.8=641\nkeys.1.9=642\nkeys.1.10=643\nkeys.1.11=644\nkeys.1.12=0\nkeys.1.13=0\nkeys.1.14=0\nkeys.1.15=0\nkeys.1.16=0\nkeys.2.0=665\nkeys.2.1=667\nkeys.2.2=668\nkeys.2.3=666\nkeys.2.4=669\nkeys.2.5=670\nkeys.2.6=671\nkeys.2.7=672\nkeys.2.8=673\nkeys.2.9=674\nkeys.2.10=675\nkeys.2.11=676\nkeys.2.12=0\nkeys.2.13=0\nkeys.2.14=0\nkeys.2.15=0\nkeys.2.16=0\nkeys.3.0=697\nkeys.3.1=699\nkeys.3.2=700\nkeys.3.3=698\nkeys.3.4=701\nkeys.3.5=702\nkeys.3.6=703\nkeys.3.7=704\nkeys.3.8=705\nkeys.3.9=706\nkeys.3.10=707\nkeys.3.11=708\nkeys.3.12=0\nkeys.3.13=0\nkeys.3.14=0\nkeys.3.15=0\nkeys.3.16=0\n"
+    },
+    {
+      "path": "/opt/muos/device/control/openbor/config6412.ini",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1238,
+      "content": "gamma=0\nbrightness=0\nsoundvol=15\nusemusic=1\nmusicvol=100\neffectvol=120\nusejoy=1\nmode=1\nwindowpos=0\nshowtitles=0\nvideoNTSC=0\nswfilter=0\nlogo=8\nuselog=1\ndebuginfo=0\nfullscreen=1\nstretch=0\nusegl=1\nhwscale=1.000000\nhwfilter=1\nsavesDir=/userdata/saves/openbor\nscreenShotsDir=/userdata/screenshots/openbor\nkeys.0.0=622\nkeys.0.1=624\nkeys.0.2=625\nkeys.0.3=623\nkeys.0.4=605\nkeys.0.5=607\nkeys.0.6=608\nkeys.0.7=609\nkeys.0.8=604\nkeys.0.9=606\nkeys.0.10=611\nkeys.0.11=610\nkeys.0.12=612\nkeys.0.13=620\nkeys.0.14=621\nkeys.0.15=618\nkeys.0.16=619\nkeys.1.0=665\nkeys.1.1=667\nkeys.1.2=668\nkeys.1.3=666\nkeys.1.4=669\nkeys.1.5=670\nkeys.1.6=671\nkeys.1.7=672\nkeys.1.8=673\nkeys.1.9=674\nkeys.1.10=675\nkeys.1.11=676\nkeys.1.12=0\nkeys.1.13=0\nkeys.1.14=0\nkeys.1.15=0\nkeys.1.16=0\nkeys.2.0=729\nkeys.2.1=731\nkeys.2.2=732\nkeys.2.3=730\nkeys.2.4=733\nkeys.2.5=734\nkeys.2.6=735\nkeys.2.7=736\nkeys.2.8=737\nkeys.2.9=738\nkeys.2.10=739\nkeys.2.11=740\nkeys.2.12=0\nkeys.2.13=0\nkeys.2.14=0\nkeys.2.15=0\nkeys.2.16=0\nkeys.3.0=793\nkeys.3.1=795\nkeys.3.2=796\nkeys.3.3=794\nkeys.3.4=797\nkeys.3.5=798\nkeys.3.6=799\nkeys.3.7=800\nkeys.3.8=801\nkeys.3.9=802\nkeys.3.10=803\nkeys.3.11=804\nkeys.3.12=0\nkeys.3.13=0\nkeys.3.14=0\nkeys.3.15=0\nkeys.3.16=0\njoyrumble.0=0\njoyrumble.1=0\njoyrumble.2=0\njoyrumble.3=0\n"
+    },
+    {
+      "path": "/opt/muos/device/control/openbor/config7142.ini",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1166,
+      "content": "gamma=0\nbrightness=0\nsoundvol=15\nusemusic=1\nmusicvol=100\neffectvol=120\nusejoy=1\nmode=1\nwindowpos=0\nshowtitles=0\nvideoNTSC=0\nswfilter=0\nlogo=9\nuselog=1\ndebuginfo=0\nfullscreen=1\nstretch=0\nusegl=1\nhwscale=1.000000\nhwfilter=1\nsavesDir=/userdata/saves/openbor\nscreenShotsDir=/userdata/screenshots/openbor\nkeys.0.0=616\nkeys.0.1=617\nkeys.0.2=618\nkeys.0.3=619\nkeys.0.4=605\nkeys.0.5=607\nkeys.0.6=608\nkeys.0.7=609\nkeys.0.8=604\nkeys.0.9=606\nkeys.0.10=611\nkeys.0.11=614\nkeys.0.12=612\nkeys.0.13=624\nkeys.0.14=625\nkeys.0.15=622\nkeys.0.16=623\nkeys.1.0=0\nkeys.1.1=0\nkeys.1.2=0\nkeys.1.3=0\nkeys.1.4=0\nkeys.1.5=0\nkeys.1.6=0\nkeys.1.7=0\nkeys.1.8=0\nkeys.1.9=0\nkeys.1.10=0\nkeys.1.11=0\nkeys.1.12=0\nkeys.1.13=0\nkeys.1.14=0\nkeys.1.15=0\nkeys.1.16=0\nkeys.2.0=0\nkeys.2.1=0\nkeys.2.2=0\nkeys.2.3=0\nkeys.2.4=0\nkeys.2.5=0\nkeys.2.6=0\nkeys.2.7=0\nkeys.2.8=0\nkeys.2.9=0\nkeys.2.10=0\nkeys.2.11=0\nkeys.2.12=0\nkeys.2.13=0\nkeys.2.14=0\nkeys.2.15=0\nkeys.2.16=0\nkeys.3.0=0\nkeys.3.1=0\nkeys.3.2=0\nkeys.3.3=0\nkeys.3.4=0\nkeys.3.5=0\nkeys.3.6=0\nkeys.3.7=0\nkeys.3.8=0\nkeys.3.9=0\nkeys.3.10=0\nkeys.3.11=0\nkeys.3.12=0\nkeys.3.13=0\nkeys.3.14=0\nkeys.3.15=0\nkeys.3.16=0\njoyrumble.0=0\njoyrumble.1=0\njoyrumble.2=0\njoyrumble.3=0\n"
+    },
+    {
+      "path": "/opt/muos/device/control/openbor/config7530.ini",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1119,
+      "content": "compatibleversion=210760\ngamma=0\nbrightness=0\nsoundvol=100\nusemusic=1\nmusicvol=100\neffectvol=100\nusejoy=1\nmode=1\nwindowpos=0\nshowtitles=0\nvideoNTSC=0\nswfilter=0\nlogo=6\nuselog=1\ndebuginfo=0\nfullscreen=1\nstretch=0\nvsync=1\nfpslimit=1\nusegl=1\nhwscale=1.000000\nhwfilter=1\nsavesDir=/userdata/saves/openbor\nscreenShotsDir=/userdata/screenshots/openbor\nkeys.0.0=622\nkeys.0.1=624\nkeys.0.2=625\nkeys.0.3=623\nkeys.0.4=605\nkeys.0.5=607\nkeys.0.6=608\nkeys.0.7=609\nkeys.0.8=604\nkeys.0.9=606\nkeys.0.10=611\nkeys.0.11=610\nkeys.0.12=612\nkeys.1.0=6937\nkeys.1.1=6937\nkeys.1.2=6937\nkeys.1.3=6937\nkeys.1.4=6937\nkeys.1.5=6937\nkeys.1.6=6937\nkeys.1.7=6937\nkeys.1.8=6937\nkeys.1.9=6937\nkeys.1.10=6937\nkeys.1.11=6937\nkeys.1.12=0\nkeys.2.0=6937\nkeys.2.1=6937\nkeys.2.2=6937\nkeys.2.3=6937\nkeys.2.4=6937\nkeys.2.5=6937\nkeys.2.6=6937\nkeys.2.7=6937\nkeys.2.8=6937\nkeys.2.9=6937\nkeys.2.10=6937\nkeys.2.11=6937\nkeys.2.12=0\nkeys.3.0=6937\nkeys.3.1=6937\nkeys.3.2=6937\nkeys.3.3=6937\nkeys.3.4=6937\nkeys.3.5=6937\nkeys.3.6=6937\nkeys.3.7=6937\nkeys.3.8=6937\nkeys.3.9=6937\nkeys.3.10=6937\nkeys.3.11=6937\nkeys.3.12=0\njoyrumble.0=0\njoyrumble.1=0\njoyrumble.2=0\njoyrumble.3=0\n"
+    },
+    {
+      "path": "/opt/muos/device/control/ppsspp/controls.ini",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 312,
+      "content": "[ControlMapping]\nUp = 10-19\nDown = 10-20\nLeft = 10-21\nRight = 10-22\nCircle = 10-190\nCross = 10-189\nSquare = 10-191\nTriangle = 10-188\nStart = 10-197\nSelect = 10-196\nL = 10-193\nR = 10-192\nAn.Up = 10-4003\nAn.Down = 10-4002\nAn.Left = 10-4001\nAn.Right = 10-4000\nFast-forward = 10-4010\nPause = 10-4\nAxisSwap = 10-4008\n"
+    },
+    {
+      "path": "/opt/muos/device/control/ppsspp/ppsspp.ini",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 14923,
+      "content": "[General]\nFirstRun = True\nRunCount = 0\nEnable Logging = False\nAutoRun = True\nBrowse = False\nIgnoreBadMemAccess = True\nCurrentDirectory = /mnt/mmc/ROMS\nShowDebuggerOnLoad = False\nCheckForNewVersion = False\nLanguage = en_US\nForceLagSync2 = False\nDiscordPresence = False\nUISound = False\nAutoLoadSaveState = 0\nEnableCheats = True\nCwCheatRefreshRate = 77\nCwCheatScrollPosition = 0.000000\nGameListScrollPosition = 0.000000\nScreenshotsAsPNG = True\nUseFFV1 = False\nDumpFrames = False\nDumpVideoOutput = False\nDumpAudio = False\nSaveLoadResetsAVdumping = False\nStateSlot = 0\nEnableStateUndo = True\nStateLoadUndoGame = NA\nStateUndoLastSaveGame = NA\nStateUndoLastSaveSlot = -5\nRewindSnapshotInterval = 0\nShowOnScreenMessage = True\nShowRegionOnGameIcon = False\nShowIDOnGameIcon = False\nGameGridScale = 1.000000\nGridView1 = False\nGridView2 = False\nGridView3 = False\nRightAnalogUp = 0\nRightAnalogDown = 0\nRightAnalogLeft = 0\nRightAnalogRight = 0\nRightAnalogPress = 0\nRightAnalogCustom = False\nRightAnalogDisableDiagonal = False\nSwipeUp = 0\nSwipeDown = 0\nSwipeLeft = 0\nSwipeRight = 0\nSwipeSensitivity = 1.000000\nSwipeSmoothing = 0.300000\nDoubleTapGesture = 0\nGestureControlEnabled = False\nReportingHost = default\nAutoSaveSymbolMap = False\nCacheFullIsoInRam = False\nRemoteISOPort = 0\nLastRemoteISOServer =\nLastRemoteISOPort = 0\nRemoteISOManualConfig = False\nRemoteShareOnStartup = False\nRemoteISOSubdir = /\nRemoteDebuggerOnStartup = False\nRemoteTab = False\nRemoteISOSharedDir =\nRemoteISOShareType = 0\nInternalScreenRotation = 1\nBackgroundAnimation = 0\nTransparentBackground = True\nUITint = 0.000000\nUISaturation = 1.000000\nWindowX = -1\nWindowY = -1\nWindowWidth = 640\nWindowHeight = 480\nPauseWhenMinimized = False\nDumpDecryptedEboots = False\nShowMenuBar = True\nMemStickInserted = True\nEnablePlugins = True\nIgnoreCompatSettings =\nRunBehindPauseMenu = False\nDiscordRichPresence = False\nLoadPlugins = True\nShowGPOLEDs = False\nDefaultTab = 0\nScreenshotMode = 0\nTouchGliding = False\nAskForExitConfirmationAfterSeconds = 60\nNotificationPos = 4\nUIScaleFactor = -3\nFileLogging = False\nDisableHLEFlags = 0\nForceEnableHLEFlags = 0\nCompressSymbols = True\nRemoteDebuggerLocal = False\nDumpFileTypes = 0\nVulkanDisableImplicitLayers = False\n[CPU]\nCPUCore = 3\nSeparateSASThread = True\nIOTimingMethod = 0\nFastMemoryAccess = True\nFunctionReplacements = True\nHideSlowWarnings = False\nHideStateWarnings = False\nPreloadFunctions = False\nJitDisableFlags = 0x00000000\nCPUSpeed = 0\n[Graphics]\nEnableCardboardVR = False\nCardboardScreenSize = 50\nCardboardXShift = 0\nCardboardYShift = 0\niShowStatusFlags = 0\nVulkanDevice =\nCameraDevice =\nAndroidFramerateMode = 1\nUseGeometryShader = False\nSkipBufferEffects = False\nDisableRangeCulling = False\nSoftwareRenderer = False\nSoftwareRendererJit = True\nHardwareTransform = True\nSoftwareSkinning = True\nTextureFiltering = 1\nSmart2DTexFiltering = False\nInternalResolution = 1\nAndroidHwScale = 1\nHighQualityDepth = 1\nFrameSkip = 0\nFrameSkipType = 0\nAutoFrameSkip = False\nStereoRendering = False\nStereoToMonoShader = RedBlue\nFrameRate = 0\nFrameRate2 = -1\nAnalogFrameRate = 240\nUnthrottlingMode = CONTINUOUS\nAnisotropyLevel = 0\nMultiSampleLevel = 0\nTextureBackoffCache = False\nFullScreen = True\nFullScreenMulti = False\nBufferFiltering = 1\nDisplayOffsetX = 0.500000\nDisplayOffsetY = 0.500000\nDisplayScale = 1.000000\nDisplayIntegerScale = False\nDisplayAspectRatio = 1.000000\nDisplayStretch = False\nDisplayCropTo16x9 = True\nImmersiveMode = True\nSustainedPerformanceMode = False\nIgnoreScreenInsets = True\nReplaceTextures = True\nSaveNewTextures = False\nIgnoreTextureFilenames = False\nTexScalingLevel = 1\nTexScalingType = 0\nTexDeposterize = False\nTexHardwareScaling = False\nVSync = False\nBloomHack = 0\nSplineBezierQuality = 2\nHardwareTessellation = False\nTextureShader = Off\nShaderChainRequires60FPS = False\nSkipGPUReadbackMode = 0\nLogFrameDrops = False\nInflightFrames = 3\nRenderDuplicateFrames = False\nMultiThreading = True\nGpuLogProfiler = False\nUberShaderVertex = True\nUberShaderFragment = True\nCameraMirrorHorizontal = False\nDisplayRefreshRate = 60\nDepthRasterMode = 0\nReplacementTextureLoadSpeed = 0\nShaderCache = True\nGowForce30FPS = True\nVulkanPresentMode = 0\nDisabledGraphicsBackend = 3 (Vulkan)\nGraphicsBackend = 0 (OPENGL)\n[Sound]\nEnable = True\nAudioBackend = 0\nExtraAudioBuffering = False\nGlobalVolume = 10\nReverbVolume = 10\nAltSpeedVolume = -1\nAchievementSoundVolume = 6\nAudioDevice =\nAutoAudioDevice = True\nAudioMixWithOthers = True\nAudioRespectSilentMode = False\nGameVolume = 100\nReverbRelativeVolume = 100\nAltSpeedRelativeVolume = 100\nAchievementVolume = 75\nUIVolume = 75\nAudioBufferSize = 256\nFillAudioGaps = True\nAudioSyncMode = 1\nGamePreviewVolume = 75\nUseOldAtrac = False\n[Control]\nHapticFeedback = False\nShowTouchCross = True\nShowTouchCircle = True\nShowTouchSquare = True\nShowTouchTriangle = True\nCustom0Mapping = 0x0000000000000000\nCustom0Image = 0\nCustom0Shape = 0\nCustom0Toggle = False\nCustom0Repeat = False\nCustom1Mapping = 0x0000000000000000\nCustom1Image = 1\nCustom1Shape = 0\nCustom1Toggle = False\nCustom1Repeat = False\nCustom2Mapping = 0x0000000000000000\nCustom2Image = 2\nCustom2Shape = 0\nCustom2Toggle = False\nCustom2Repeat = False\nCustom3Mapping = 0x0000000000000000\nCustom3Image = 3\nCustom3Shape = 0\nCustom3Toggle = False\nCustom3Repeat = False\nCustom4Mapping = 0x0000000000000000\nCustom4Image = 4\nCustom4Shape = 0\nCustom4Toggle = False\nCustom4Repeat = False\nCustom5Mapping = 0x0000000000000000\nCustom5Image = 0\nCustom5Shape = 1\nCustom5Toggle = False\nCustom5Repeat = False\nCustom6Mapping = 0x0000000000000000\nCustom6Image = 1\nCustom6Shape = 1\nCustom6Toggle = False\nCustom6Repeat = False\nCustom7Mapping = 0x0000000000000000\nCustom7Image = 2\nCustom7Shape = 1\nCustom7Toggle = False\nCustom7Repeat = False\nCustom8Mapping = 0x0000000000000000\nCustom8Image = 3\nCustom8Shape = 1\nCustom8Toggle = False\nCustom8Repeat = False\nCustom9Mapping = 0x0000000000000000\nCustom9Image = 4\nCustom9Shape = 1\nCustom9Toggle = False\nCustom9Repeat = False\nCustom10Mapping = 0x0000000000000000\nCustom10Image = 0\nCustom10Shape = 2\nCustom10Toggle = False\nCustom10Repeat = False\nCustom11Mapping = 0x0000000000000000\nCustom11Image = 1\nCustom11Shape = 2\nCustom11Toggle = False\nCustom11Repeat = False\nCustom12Mapping = 0x0000000000000000\nCustom12Image = 2\nCustom12Shape = 2\nCustom12Toggle = False\nCustom12Repeat = False\nCustom13Mapping = 0x0000000000000000\nCustom13Image = 3\nCustom13Shape = 2\nCustom13Toggle = False\nCustom13Repeat = False\nCustom14Mapping = 0x0000000000000000\nCustom14Image = 4\nCustom14Shape = 2\nCustom14Toggle = False\nCustom14Repeat = False\nCustom15Mapping = 0x0000000000000000\nCustom15Image = 0\nCustom15Shape = 9\nCustom15Toggle = False\nCustom15Repeat = False\nCustom16Mapping = 0x0000000000000000\nCustom16Image = 1\nCustom16Shape = 9\nCustom16Toggle = False\nCustom16Repeat = False\nCustom17Mapping = 0x0000000000000000\nCustom17Image = 2\nCustom17Shape = 9\nCustom17Toggle = False\nCustom17Repeat = False\nCustom18Mapping = 0x0000000000000000\nCustom18Image = 3\nCustom18Shape = 9\nCustom18Toggle = False\nCustom18Repeat = False\nCustom19Mapping = 0x0000000000000000\nCustom19Image = 4\nCustom19Shape = 9\nCustom19Toggle = False\nCustom19Repeat = False\nfcombo0X = 0.671875\nfcombo0Y = 0.498956\ncomboKeyScale0 = 1.150000\nShowComboKey0 = False\nfcombo1X = 0.815625\nfcombo1Y = 0.498956\ncomboKeyScale1 = 1.150000\nShowComboKey1 = False\nfcombo2X = 0.959375\nfcombo2Y = 0.498956\ncomboKeyScale2 = 1.150000\nShowComboKey2 = False\nfcombo3X = 0.671875\nfcombo3Y = 0.331942\ncomboKeyScale3 = 1.150000\nShowComboKey3 = False\nfcombo4X = 0.815625\nfcombo4Y = 0.331942\ncomboKeyScale4 = 1.150000\nShowComboKey4 = False\nfcombo5X = 0.326562\nfcombo5Y = 0.498956\ncomboKeyScale5 = 1.150000\nShowComboKey5 = False\nfcombo6X = 0.182812\nfcombo6Y = 0.498956\ncomboKeyScale6 = 1.150000\nShowComboKey6 = False\nfcombo7X = 0.039062\nfcombo7Y = 0.498956\ncomboKeyScale7 = 1.150000\nShowComboKey7 = False\nfcombo8X = 0.326562\nfcombo8Y = 0.331942\ncomboKeyScale8 = 1.150000\nShowComboKey8 = False\nfcombo9X = 0.182812\nfcombo9Y = 0.331942\ncomboKeyScale9 = 1.150000\nShowComboKey9 = False\nfcombo10X = 0.671875\nfcombo10Y = 0.582463\ncomboKeyScale10 = 1.150000\nShowComboKey10 = False\nfcombo11X = 0.815625\nfcombo11Y = 0.582463\ncomboKeyScale11 = 1.150000\nShowComboKey11 = Fa"
+    },
+    {
+      "path": "/opt/muos/device/control/retroarch.device.cfg",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 5441,
+      "content": "# retroarch.device.cfg - device-specific input mappings\ninput_driver = \"udev\"\ninput_joypad_driver = \"udev\"\ninput_enable_hotkey = \"nul\"\ninput_enable_hotkey_btn = \"10\"\ninput_exit_emulator_btn = \"9\"\ninput_fps_toggle_btn = \"3\"\ninput_load_state_btn = \"6\"\ninput_menu_toggle_btn = \"2\"\ninput_player1_a = \"nul\"\ninput_player1_a_axis = \"nul\"\ninput_player1_a_btn = \"0\"\ninput_player1_a_mbtn = \"nul\"\ninput_player1_analog_dpad_mode = \"0\"\ninput_player1_b = \"nul\"\ninput_player1_b_axis = \"nul\"\ninput_player1_b_btn = \"1\"\ninput_player1_b_mbtn = \"nul\"\ninput_player1_device_reservation_type = \"2\"\ninput_player1_joypad_index = \"0\"\ninput_player1_reserved_device = \"muOS-Keys\"\ninput_player1_down = \"nul\"\ninput_player1_down_axis = \"nul\"\ninput_player1_down_btn = \"h0down\"\ninput_player1_down_mbtn = \"nul\"\ninput_player1_gun_aux_a = \"nul\"\ninput_player1_gun_aux_a_axis = \"nul\"\ninput_player1_gun_aux_a_btn = \"nul\"\ninput_player1_gun_aux_a_mbtn = \"nul\"\ninput_player1_gun_aux_b = \"nul\"\ninput_player1_gun_aux_b_axis = \"nul\"\ninput_player1_gun_aux_b_btn = \"nul\"\ninput_player1_gun_aux_b_mbtn = \"nul\"\ninput_player1_gun_aux_c = \"nul\"\ninput_player1_gun_aux_c_axis = \"nul\"\ninput_player1_gun_aux_c_btn = \"nul\"\ninput_player1_gun_aux_c_mbtn = \"nul\"\ninput_player1_gun_dpad_down = \"nul\"\ninput_player1_gun_dpad_down_axis = \"nul\"\ninput_player1_gun_dpad_down_btn = \"nul\"\ninput_player1_gun_dpad_down_mbtn = \"nul\"\ninput_player1_gun_dpad_left = \"nul\"\ninput_player1_gun_dpad_left_axis = \"nul\"\ninput_player1_gun_dpad_left_btn = \"nul\"\ninput_player1_gun_dpad_left_mbtn = \"nul\"\ninput_player1_gun_dpad_right = \"nul\"\ninput_player1_gun_dpad_right_axis = \"nul\"\ninput_player1_gun_dpad_right_btn = \"nul\"\ninput_player1_gun_dpad_right_mbtn = \"nul\"\ninput_player1_gun_dpad_up = \"nul\"\ninput_player1_gun_dpad_up_axis = \"nul\"\ninput_player1_gun_dpad_up_btn = \"nul\"\ninput_player1_gun_dpad_up_mbtn = \"nul\"\ninput_player1_gun_offscreen_shot = \"nul\"\ninput_player1_gun_offscreen_shot_axis = \"nul\"\ninput_player1_gun_offscreen_shot_btn = \"nul\"\ninput_player1_gun_offscreen_shot_mbtn = \"nul\"\ninput_player1_gun_select = \"nul\"\ninput_player1_gun_select_axis = \"nul\"\ninput_player1_gun_select_btn = \"nul\"\ninput_player1_gun_select_mbtn = \"nul\"\ninput_player1_gun_start = \"nul\"\ninput_player1_gun_start_axis = \"nul\"\ninput_player1_gun_start_btn = \"nul\"\ninput_player1_gun_start_mbtn = \"nul\"\ninput_player1_gun_trigger = \"nul\"\ninput_player1_gun_trigger_axis = \"nul\"\ninput_player1_gun_trigger_btn = \"nul\"\ninput_player1_gun_trigger_mbtn = \"nul\"\ninput_player1_l = \"nul\"\ninput_player1_l2 = \"nul\"\ninput_player1_l2_axis = \"nul\"\ninput_player1_l2_btn = \"6\"\ninput_player1_l2_mbtn = \"nul\"\ninput_player1_l3 = \"nul\"\ninput_player1_l3_axis = \"nul\"\ninput_player1_l3_btn = \"nul\"\ninput_player1_l3_mbtn = \"nul\"\ninput_player1_l_axis = \"nul\"\ninput_player1_l_btn = \"4\"\ninput_player1_l_mbtn = \"nul\"\ninput_player1_l_x_minus = \"nul\"\ninput_player1_l_x_minus_axis = \"-0\"\ninput_player1_l_x_minus_btn = \"nul\"\ninput_player1_l_x_minus_mbtn = \"nul\"\ninput_player1_l_x_plus = \"nul\"\ninput_player1_l_x_plus_axis = \"+0\"\ninput_player1_l_x_plus_btn = \"nul\"\ninput_player1_l_x_plus_mbtn = \"nul\"\ninput_player1_l_y_minus = \"nul\"\ninput_player1_l_y_minus_axis = \"-1\"\ninput_player1_l_y_minus_btn = \"nul\"\ninput_player1_l_y_minus_mbtn = \"nul\"\ninput_player1_l_y_plus = \"nul\"\ninput_player1_l_y_plus_axis = \"+1\"\ninput_player1_l_y_plus_btn = \"nul\"\ninput_player1_l_y_plus_mbtn = \"nul\"\ninput_player1_left = \"nul\"\ninput_player1_left_axis = \"nul\"\ninput_player1_left_btn = \"h0left\"\ninput_player1_left_mbtn = \"nul\"\ninput_player1_mouse_index = \"0\"\ninput_player1_r = \"nul\"\ninput_player1_r2 = \"nul\"\ninput_player1_r2_axis = \"nul\"\ninput_player1_r2_btn = \"7\"\ninput_player1_r2_mbtn = \"nul\"\ninput_player1_r3 = \"nul\"\ninput_player1_r3_axis = \"nul\"\ninput_player1_r3_btn = \"nul\"\ninput_player1_r3_mbtn = \"nul\"\ninput_player1_r_axis = \"nul\"\ninput_player1_r_btn = \"5\"\ninput_player1_r_mbtn = \"nul\"\ninput_player1_r_x_minus = \"nul\"\ninput_player1_r_x_minus_axis = \"-2\"\ninput_player1_r_x_minus_btn = \"nul\"\ninput_player1_r_x_minus_mbtn = \"nul\"\ninput_player1_r_x_plus = \"nul\"\ninput_player1_r_x_plus_axis = \"+2\"\ninput_player1_r_x_plus_btn = \"nul\"\ninput_player1_r_x_plus_mbtn = \"nul\"\ninput_player1_r_y_minus = \"nul\"\ninput_player1_r_y_minus_axis = \"-3\"\ninput_player1_r_y_minus_btn = \"nul\"\ninput_player1_r_y_minus_mbtn = \"nul\"\ninput_player1_r_y_plus = \"nul\"\ninput_player1_r_y_plus_axis = \"+3\"\ninput_player1_r_y_plus_btn = \"nul\"\ninput_player1_r_y_plus_mbtn = \"nul\"\ninput_player1_right = \"nul\"\ninput_player1_right_axis = \"nul\"\ninput_player1_right_btn = \"h0right\"\ninput_player1_right_mbtn = \"nul\"\ninput_player1_select = \"nul\"\ninput_player1_select_axis = \"nul\"\ninput_player1_select_btn = \"8\"\ninput_player1_select_mbtn = \"nul\"\ninput_player1_start = \"nul\"\ninput_player1_start_axis = \"nul\"\ninput_player1_start_btn = \"9\"\ninput_player1_start_mbtn = \"nul\"\ninput_player1_turbo = \"nul\"\ninput_player1_turbo_axis = \"nul\"\ninput_player1_turbo_btn = \"nul\"\ninput_player1_turbo_mbtn = \"nul\"\ninput_player1_up = \"nul\"\ninput_player1_up_axis = \"nul\"\ninput_player1_up_btn = \"h0up\"\ninput_player1_up_mbtn = \"nul\"\ninput_player1_x = \"nul\"\ninput_player1_x_axis = \"nul\"\ninput_player1_x_btn = \"2\"\ninput_player1_x_mbtn = \"nul\"\ninput_player1_y = \"nul\"\ninput_player1_y_axis = \"nul\"\ninput_player1_y_btn = \"3\"\ninput_player1_y_mbtn = \"nul\"\ninput_save_state_btn = \"7\"\ninput_state_slot_decrease_btn = \"h0left\"\ninput_state_slot_increase_btn = \"h0right\"\ninput_toggle_fast_forward_btn = \"5\"\ninput_toggle_slowmotion_btn = \"4\"\nmenu_swap_ok_cancel_buttons = \"false\"\n"
+    },
+    {
+      "path": "/opt/muos/device/control/retroarch.resolution.cfg",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1756,
+      "content": "# retroarch.resolution.cfg - device-specific video/resolution settings\nrgui_aspect_ratio = \"11\"\nvideo_adaptive_vsync = \"false\"\nvideo_aspect_ratio = \"1.333300\"\nvideo_aspect_ratio_auto = \"false\"\nvideo_autoswitch_pal_threshold = \"54.500000\"\nvideo_autoswitch_refresh_rate = \"0\"\nvideo_bfi_dark_frames = \"1\"\nvideo_black_frame_insertion = \"0\"\nvideo_context_driver = \"\"\nvideo_ctx_scaling = \"false\"\nvideo_disable_composition = \"true\"\nvideo_driver = \"gl\"\nvideo_force_aspect = \"true\"\nvideo_force_srgb_disable = \"true\"\nvideo_frame_delay = \"0\"\nvideo_frame_delay_auto = \"false\"\nvideo_fullscreen = \"true\"\nvideo_hard_sync = \"false\"\nvideo_hard_sync_frames = \"0\"\nvideo_hdr_expand_gamut = \"true\"\nvideo_hdr_paper_white_nits = \"200.000000\"\nvideo_max_frame_latency = \"1\"\nvideo_max_swapchain_images = \"3\"\nvideo_monitor_index = \"0\"\nvideo_notch_write_over_enable = \"false\"\nvideo_refresh_rate = \"60.000000\"\nvideo_rotation = \"0\"\nvideo_scale = \"1\"\nvideo_scale_integer = \"false\"\nvideo_scale_integer_axis = \"0\"\nvideo_scale_integer_scaling = \"0\"\nvideo_shared_context = \"false\"\nvideo_smooth = \"false\"\nvideo_swap_interval = \"1\"\nvideo_threaded = \"false\"\nvideo_viewport_bias_x = \"0.500000\"\nvideo_viewport_bias_y = \"0.500000\"\nvideo_vsync = \"true\"\nvideo_waitable_swapchains = \"true\"\nvideo_window_custom_size_enable = \"false\"\nvideo_window_opacity = \"100\"\nvideo_window_save_positions = \"false\"\nvideo_window_show_decorations = \"false\"\nvideo_windowed_fullscreen = \"false\"\nvideo_windowed_position_height = \"0\"\nvideo_windowed_position_width = \"0\"\nvideo_windowed_position_x = \"0\"\nvideo_windowed_position_y = \"0\"\nvideo_fullscreen_x = \"640\"\nvideo_fullscreen_y = \"480\"\nvideo_window_auto_width_max = \"640\"\nvideo_window_auto_height_max = \"480\"\ncustom_viewport_width = \"640\"\ncustom_viewport_height = \"480\"\n"
+    },
+    {
+      "path": "/opt/muos/device/control/wireplumber.conf",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1690,
+      "content": "wireplumber.profiles = {\n  main = {\n    support.reserve-device      = disabled\n    monitor.alsa.reserve-device = disabled\n  }\n}\n\nmonitor.alsa.properties = {\n  alsa.reserve         = false\n  alsa.midi            = true\n  alsa.midi.monitoring = true\n}\n\nmonitor.alsa.rules = [\n  {\n    matches = [ { device.name = \"~alsa_card.*\" } ]\n    actions = {\n      update-props = {\n        api.alsa.use-acp     = true\n        api.acp.auto-profile = false\n        api.acp.auto-port    = false\n      }\n    }\n  }\n  {\n    matches = [ { media.class = \"Audio/Sink\" } ]\n    actions = {\n      update-props = {\n        node.pause-on-idle              = false\n        node.always-process             = true\n        session.suspend-timeout-seconds = 0\n        priority.driver                 = 2000\n        priority.session                = 2000\n        api.alsa.period-size            = 256\n        api.alsa.periods                = 3\n        api.alsa.headroom               = 128\n        api.alsa.disable-batch          = true\n      }\n    }\n  }\n  {\n    matches = [ { node.name = \"~alsa_output.*dp0.*\" } ]\n    actions = {\n      update-props = {\n        node.pause-on-idle              = true\n        session.suspend-timeout-seconds = 5\n        priority.driver                 = 500\n        priority.session                = 500\n      }\n    }\n  }\n  {\n    matches = [ { node.name = \"~alsa_output.*es8388.*\" } ]\n    actions = {\n      update-props = {\n        priority.driver  = 3000\n        priority.session = 3000\n      }\n    }\n  }\n  {\n    matches = [ { node.name = \"~alsa_output.*hdmi.*\" } ]\n    actions = {\n      update-props = {\n        priority.driver  = 2000\n        priority.session = 2000\n      }\n    }\n  }\n]\n"
+    },
+    {
+      "path": "/opt/muos/device/control/wireplumber.lua",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 561,
+      "content": "rules = {\n  {\n    matches = {\n      {\n        { \"media.class\", \"matches\", \"Audio/Sink\" },\n      },\n    },\n    apply_properties = {\n      [\"node.pause-on-idle\"] = false,\n      [\"node.always-process\"] = true,\n      [\"session.suspend-timeout-seconds\"] = 0,\n      [\"priority.driver\"] = 2000,\n      [\"priority.session\"] = 2000,\n      [\"api.alsa.period-size\"] = 256,\n      [\"api.alsa.periods\"] = 3,\n      [\"api.alsa.headroom\"] = 128,\n      [\"api.alsa.disable-batch\"] = true,\n    },\n  },\n}\n\nfor _, rule in ipairs(rules) do\n  table.insert(alsa_monitor.rules, rule)\nend\n"
+    },
+    {
+      "path": "/opt/muos/device/control/yabasanshiro/es_temporaryinput.cfg",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1262,
+      "content": "\u003c?xml version=\"1.0\"?\u003e\n\u003cinputList\u003e\n\t\u003cinputConfig type=\"joystick\" deviceName=\"muOS-Keys\" deviceGUID=\"060000006d750000070700006f730000\"\u003e\n\t\t\u003cinput name=\"a\" type=\"button\" id=\"2\" value=\"1\" /\u003e\n\t\t\u003cinput name=\"b\" type=\"button\" id=\"3\" value=\"1\" /\u003e\n\t\t\u003cinput name=\"down\" type=\"hat\" id=\"0\" value=\"4\" /\u003e\n\t\t\u003cinput name=\"hotkeyenable\" type=\"button\" id=\"10\" value=\"1\" /\u003e\n\t\t\u003cinput name=\"left\" type=\"hat\" id=\"0\" value=\"8\" /\u003e\n\t\t\u003cinput name=\"leftanalogdown\" type=\"axis\" id=\"1\" value=\"1\" /\u003e\n\t\t\u003cinput name=\"leftanalogleft\" type=\"axis\" id=\"0\" value=\"-1\" /\u003e\n\t\t\u003cinput name=\"leftanalogright\" type=\"axis\" id=\"0\" value=\"1\" /\u003e\n\t\t\u003cinput name=\"leftanalogup\" type=\"axis\" id=\"1\" value=\"-1\" /\u003e\n\t\t\u003cinput name=\"leftshoulder\" type=\"button\" id=\"6\" value=\"1\" /\u003e\n\t\t\u003cinput name=\"lefttrigger\" type=\"button\" id=\"8\" value=\"1\" /\u003e\n\t\t\u003cinput name=\"right\" type=\"hat\" id=\"0\" value=\"2\" /\u003e\n\t\t\u003cinput name=\"rightshoulder\" type=\"button\" id=\"7\" value=\"1\" /\u003e\n\t\t\u003cinput name=\"righttrigger\" type=\"button\" id=\"9\" value=\"1\" /\u003e\n\t\t\u003cinput name=\"select\" type=\"button\" id=\"10\" value=\"1\" /\u003e\n\t\t\u003cinput name=\"start\" type=\"button\" id=\"11\" value=\"1\" /\u003e\n\t\t\u003cinput name=\"up\" type=\"hat\" id=\"0\" value=\"1\" /\u003e\n\t\t\u003cinput name=\"x\" type=\"button\" id=\"4\" value=\"1\" /\u003e\n\t\t\u003cinput name=\"y\" type=\"button\" id=\"5\" value=\"1\" /\u003e\n\t\u003c/inputConfig\u003e\n\u003c/inputList\u003e\n"
+    },
+    {
+      "path": "/opt/muos/device/package/SHA256SUMS",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 778,
+      "content": "e55c37528765911d6e52bf90a171997c93dff8f5f516d0b4c95b9a7336ad08c4  boot_package.cfg\n9360840520d7c65e66bbca506f384f15995098909a08d2eb64ced83563a4dcca  boot_package.fex\n8a0a690a1dcc8ee5003dd9b15f84a395d7e07d771ab585ded582eca25d09adae  kernel.bin\nd5fd5b460b03134aa4c6f82549416dba09449491d575f105d7863387c5a030d3  monitor.fex\n9b23b8300e34f32a73a2a36e54d86ee24ad0784c60e697bc191e2ea1a341b547  p1.dtbo\n9c6b90d05f094a178cb0dfe4072d50e2c223a89cdba6cab38eb55c556e32564b  ramdisk.img\nf4334d55f7ee8b60414be1643da44f32e57777e1095122b3e23dcb0308262ff0  sunxi.dtb\ne272172dd7c8be6474f9bb1776e4c8256728b39e601997a6093356a8e05d24ea  sunxi.dts\nf4334d55f7ee8b60414be1643da44f32e57777e1095122b3e23dcb0308262ff0  sunxi.fex\nae09365e982ac3841d82fdff13d66ace4d9fcf8b51e077341b09040a48d0ef01  u-boot.fex\n"
+    },
+    {
+      "path": "/opt/muos/device/package/SHA256SUMS.sig",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 64,
+      "content": "��]VW��� ]\u0013��5���%�\\\u0026�E;���.�8q���Gh�\u0003ǽJ��\u003c?\u0016���=)�YG�\u0019�Tֈq�\u0005\b"
+    },
+    {
+      "path": "/opt/muos/device/package/boot_package.cfg",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 167,
+      "content": "[package]\nitem=u-boot,                 u-boot.fex\nitem=monitor,                monitor.fex\nitem=dtbo,                   p1.dtbo\nitem=dtb,                    sunxi.fex\n"
+    },
+    {
+      "path": "/opt/muos/device/package/boot_package.fex",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1310720
+    },
+    {
+      "path": "/opt/muos/device/package/kernel.bin",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 18067464
+    },
+    {
+      "path": "/opt/muos/device/package/monitor.fex",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 107520
+    },
+    {
+      "path": "/opt/muos/device/package/p1.dtbo",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 3072
+    },
+    {
+      "path": "/opt/muos/device/package/ramdisk.img",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 2575486
+    },
+    {
+      "path": "/opt/muos/device/package/sunxi.dtb",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 138778
+    },
+    {
+      "path": "/opt/muos/device/package/sunxi.dts",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 174328,
+      "content": "/dts-v1/;\n\n/memreserve/\t0x0000000048000000 0x0000000001000000;\n/ {\n\tinterrupt-parent = \u003c0x01\u003e;\n\t#address-cells = \u003c0x02\u003e;\n\t#size-cells = \u003c0x02\u003e;\n\tmodel = \"sun50iw9\";\n\tcompatible = \"allwinner,h616\\0arm,sun50iw9p1\";\n\n\tclocks {\n\t\tcompatible = \"allwinner,clk-init\";\n\t\tdevice_type = \"clocks\";\n\t\t#address-cells = \u003c0x02\u003e;\n\t\t#size-cells = \u003c0x02\u003e;\n\t\tranges;\n\t\treg = \u003c0x00 0x3001000 0x00 0x1000 0x00 0x7010000 0x00 0x400 0x00 0x7000000 0x00 0x04\u003e;\n\n\t\tlosc {\n\t\t\t#clock-cells = \u003c0x00\u003e;\n\t\t\tcompatible = \"allwinner,fixed-clock\";\n\t\t\tclock-frequency = \u003c0x8000\u003e;\n\t\t\tclock-output-names = \"losc\";\n\t\t\tlinux,phandle = \u003c0x1e\u003e;\n\t\t\tphandle = \u003c0x1e\u003e;\n\t\t};\n\n\t\tiosc {\n\t\t\t#clock-cells = \u003c0x00\u003e;\n\t\t\tcompatible = \"allwinner,fixed-clock\";\n\t\t\tclock-frequency = \u003c0xf42400\u003e;\n\t\t\tclock-output-names = \"iosc\";\n\t\t\tlinux,phandle = \u003c0x20\u003e;\n\t\t\tphandle = \u003c0x20\u003e;\n\t\t};\n\n\t\thosc {\n\t\t\t#clock-cells = \u003c0x00\u003e;\n\t\t\tcompatible = \"allwinner,fixed-clock\";\n\t\t\tclock-frequency = \u003c0x16e3600\u003e;\n\t\t\tclock-output-names = \"hosc\";\n\t\t\tlinux,phandle = \u003c0x09\u003e;\n\t\t\tphandle = \u003c0x09\u003e;\n\t\t};\n\n\t\tosc48m {\n\t\t\t#clock-cells = \u003c0x00\u003e;\n\t\t\tcompatible = \"allwinner,fixed-clock\";\n\t\t\tclock-frequency = \u003c0x2dc6c00\u003e;\n\t\t\tclock-output-names = \"osc48m\";\n\t\t\tlinux,phandle = \u003c0x0a\u003e;\n\t\t\tphandle = \u003c0x0a\u003e;\n\t\t};\n\n\t\thoscdiv32k {\n\t\t\t#clock-cells = \u003c0x00\u003e;\n\t\t\tcompatible = \"allwinner,fixed-clock\";\n\t\t\tclock-frequency = \u003c0x8000\u003e;\n\t\t\tclock-output-names = \"hoscdiv32k\";\n\t\t\tlinux,phandle = \u003c0xe8\u003e;\n\t\t\tphandle = \u003c0xe8\u003e;\n\t\t};\n\n\t\tpll_periph0div25m {\n\t\t\t#clock-cells = \u003c0x00\u003e;\n\t\t\tcompatible = \"allwinner,fixed-clock\";\n\t\t\tclock-frequency = \u003c0x17d7840\u003e;\n\t\t\tclock-output-names = \"pll_periph0div25m\";\n\t\t\tlinux,phandle = \u003c0xe9\u003e;\n\t\t\tphandle = \u003c0xe9\u003e;\n\t\t};\n\n\t\tpll_cpu {\n\t\t\t#clock-cells = \u003c0x00\u003e;\n\t\t\tcompatible = \"allwinner,pll-clock\";\n\t\t\tlock-mode = \"new\";\n\t\t\tclock-output-names = \"pll_cpu\";\n\t\t\tlinux,phandle = \u003c0xdd\u003e;\n\t\t\tphandle = \u003c0xdd\u003e;\n\t\t};\n\n\t\tpll_ddr0 {\n\t\t\t#clock-cells = \u003c0x00\u003e;\n\t\t\tcompatible = \"allwinner,pll-clock\";\n\t\t\tlock-mode = \"new\";\n\t\t\tclock-output-names = \"pll_ddr0\";\n\t\t\tlinux,phandle = \u003c0xe1\u003e;\n\t\t\tphandle = \u003c0xe1\u003e;\n\t\t};\n\n\t\tpll_ddr1 {\n\t\t\t#clock-cells = \u003c0x00\u003e;\n\t\t\tcompatible = \"allwinner,pll-clock\";\n\t\t\tlock-mode = \"new\";\n\t\t\tclock-output-names = \"pll_ddr1\";\n\t\t\tlinux,phandle = \u003c0xea\u003e;\n\t\t\tphandle = \u003c0xea\u003e;\n\t\t};\n\n\t\tpll_periph0 {\n\t\t\t#clock-cells = \u003c0x00\u003e;\n\t\t\tcompatible = \"allwinner,pll-clock\";\n\t\t\tassigned-clocks = \u003c0x02\u003e;\n\t\t\tassigned-clock-rates = \u003c0x23c34600\u003e;\n\t\t\tlock-mode = \"new\";\n\t\t\tclock-output-names = \"pll_periph0\";\n\t\t\tlinux,phandle = \u003c0x02\u003e;\n\t\t\tphandle = \u003c0x02\u003e;\n\t\t};\n\n\t\tpll_periph1 {\n\t\t\t#clock-cells = \u003c0x00\u003e;\n\t\t\tcompatible = \"allwinner,pll-clock\";\n\t\t\tassigned-clocks = \u003c0x03\u003e;\n\t\t\tassigned-clock-rates = \u003c0x23c34600\u003e;\n\t\t\tlock-mode = \"new\";\n\t\t\tclock-output-names = \"pll_periph1\";\n\t\t\tlinux,phandle = \u003c0x03\u003e;\n\t\t\tphandle = \u003c0x03\u003e;\n\t\t};\n\n\t\tpll_gpu {\n\t\t\t#clock-cells = \u003c0x00\u003e;\n\t\t\tcompatible = \"allwinner,pll-clock\";\n\t\t\tlock-mode = \"new\";\n\t\t\tclock-output-names = \"pll_gpu\";\n\t\t\tlinux,phandle = \u003c0xe3\u003e;\n\t\t\tphandle = \u003c0xe3\u003e;\n\t\t};\n\n\t\tpll_video0x4 {\n\t\t\t#clock-cells = \u003c0x00\u003e;\n\t\t\tcompatible = \"allwinner,pll-clock\";\n\t\t\tlock-mode = \"new\";\n\t\t\tclock-output-names = \"pll_video0x4\";\n\t\t\tlinux,phandle = \u003c0x08\u003e;\n\t\t\tphandle = \u003c0x08\u003e;\n\t\t};\n\n\t\tpll_video1 {\n\t\t\t#clock-cells = \u003c0x00\u003e;\n\t\t\tcompatible = \"allwinner,pll-clock\";\n\t\t\tlock-mode = \"new\";\n\t\t\tassigned-clocks = \u003c0x04\u003e;\n\t\t\tassigned-clock-rates = \u003c0x19bfcc00\u003e;\n\t\t\tclock-output-names = \"pll_video1\";\n\t\t\tlinux,phandle = \u003c0x04\u003e;\n\t\t\tphandle = \u003c0x04\u003e;\n\t\t};\n\n\t\tpll_video2 {\n\t\t\t#clock-cells = \u003c0x00\u003e;\n\t\t\tcompatible = \"allwinner,pll-clock\";\n\t\t\tlock-mode = \"new\";\n\t\t\tassigned-clocks = \u003c0x05\u003e;\n\t\t\tclock-output-names = \"pll_video2\";\n\t\t\tlinux,phandle = \u003c0x05\u003e;\n\t\t\tphandle = \u003c0x05\u003e;\n\t\t};\n\n\t\tpll_ve {\n\t\t\t#clock-cells = \u003c0x00\u003e;\n\t\t\tcompatible = \"allwinner,pll-clock\";\n\t\t\tdevice_type = \"clk_pll_ve\";\n\t\t\tlock-mode = \"new\";\n\t\t\tclock-output-names = \"pll_ve\";\n\t\t\tlinux,phandle = \u003c0x26\u003e;\n\t\t\tphandle = \u003c0x26\u003e;\n\t\t};\n\n\t\tpll_de {\n\t\t\t#clock-cells = \u003c0x00\u003e;\n\t\t\tcompatible = \"allwinner,pll-clock\";\n\t\t\tassigned-clocks = \u003c0x06\u003e;\n\t\t\tassigned-clock-rates = \u003c0x297c1e00\u003e;\n\t\t\tlock-mode = \"new\";\n\t\t\tclock-output-names = \"pll_de\";\n\t\t\tlinux,phandle = \u003c0x06\u003e;\n\t\t\tphandle = \u003c0x06\u003e;\n\t\t};\n\n\t\tpll_csi {\n\t\t\t#clock-cells = \u003c0x00\u003e;\n\t\t\tcompatible = \"allwinner,pll-clock\";\n\t\t\tlock-mode = \"new\";\n\t\t\tclock-output-names = \"pll_csi\";\n\t\t\tlinux,phandle = \u003c0xb0\u003e;\n\t\t\tphandle = \u003c0xb0\u003e;\n\t\t};\n\n\t\tpll_audiox4 {\n\t\t\t#clock-cells = \u003c0x00\u003e;\n\t\t\tcompatible = \"allwinner,pll-clock\";\n\t\t\tassigned-clocks = \u003c0x07\u003e;\n\t\t\tassigned-clock-rates = \u003c0x5dc0000\u003e;\n\t\t\tlock-mode = \"new\";\n\t\t\tclock-output-names = \"pll_audiox4\";\n\t\t\tlinux,phandle = \u003c0x07\u003e;\n\t\t\tphandle = \u003c0x07\u003e;\n\t\t};\n\n\t\tpll_periph0x2 {\n\t\t\t#clock-cells = \u003c0x00\u003e;\n\t\t\tcompatible = \"allwinner,fixed-factor-clock\";\n\t\t\tclocks = \u003c0x02\u003e;\n\t\t\tclock-mult = \u003c0x02\u003e;\n\t\t\tclock-div = \u003c0x01\u003e;\n\t\t\tclock-output-names = \"pll_periph0x2\";\n\t\t\tlinux,phandle = \u003c0x0c\u003e;\n\t\t\tphandle = \u003c0x0c\u003e;\n\t\t};\n\n\t\tpll_periph0x4 {\n\t\t\t#clock-cells = \u003c0x00\u003e;\n\t\t\tcompatible = \"allwinner,fixed-factor-clock\";\n\t\t\tclocks = \u003c0x02\u003e;\n\t\t\tclock-mult = \u003c0x04\u003e;\n\t\t\tclock-div = \u003c0x01\u003e;\n\t\t\tclock-output-names = \"pll_periph0x4\";\n\t\t\tlinux,phandle = \u003c0xeb\u003e;\n\t\t\tphandle = \u003c0xeb\u003e;\n\t\t};\n\n\t\tperiph32k {\n\t\t\t#clock-cells = \u003c0x00\u003e;\n\t\t\tcompatible = \"allwinner,fixed-factor-clock\";\n\t\t\tclocks = \u003c0x02\u003e;\n\t\t\tclock-mult = \u003c0x02\u003e;\n\t\t\tclock-div = \u003c0x8f0d\u003e;\n\t\t\tclock-output-names = \"periph32k\";\n\t\t\tlinux,phandle = \u003c0xec\u003e;\n\t\t\tphandle = \u003c0xec\u003e;\n\t\t};\n\n\t\tpll_periph1x2 {\n\t\t\t#clock-cells = \u003c0x00\u003e;\n\t\t\tcompatible = \"allwinner,fixed-factor-clock\";\n\t\t\tclocks = \u003c0x03\u003e;\n\t\t\tclock-mult = \u003c0x02\u003e;\n\t\t\tclock-div = \u003c0x01\u003e;\n\t\t\tclock-output-names = \"pll_periph1x2\";\n\t\t\tlinux,phandle = \u003c0x8f\u003e;\n\t\t\tphandle = \u003c0x8f\u003e;\n\t\t};\n\n\t\tpll_audio {\n\t\t\t#clock-cells = \u003c0x00\u003e;\n\t\t\tcompatible = \"allwinner,fixed-factor-clock\";\n\t\t\tclocks = \u003c0x07\u003e;\n\t\t\tclock-mult = \u003c0x01\u003e;\n\t\t\tclock-div = \u003c0x04\u003e;\n\t\t\tclock-output-names = \"pll_audio\";\n\t\t\tlinux,phandle = \u003c0x78\u003e;\n\t\t\tphandle = \u003c0x78\u003e;\n\t\t};\n\n\t\tpll_audiox2 {\n\t\t\t#clock-cells = \u003c0x00\u003e;\n\t\t\tcompatible = \"allwinner,fixed-factor-clock\";\n\t\t\tclocks = \u003c0x07\u003e;\n\t\t\tclock-mult = \u003c0x01\u003e;\n\t\t\tclock-div = \u003c0x02\u003e;\n\t\t\tclock-output-names = \"pll_audiox2\";\n\t\t\tlinux,phandle = \u003c0xed\u003e;\n\t\t\tphandle = \u003c0xed\u003e;\n\t\t};\n\n\t\tpll_video0 {\n\t\t\t#clock-cells = \u003c0x00\u003e;\n\t\t\tcompatible = \"allwinner,fixed-factor-clock\";\n\t\t\tclocks = \u003c0x08\u003e;\n\t\t\tclock-mult = \u003c0x01\u003e;\n\t\t\tclock-div = \u003c0x04\u003e;\n\t\t\tclock-output-names = \"pll_video0\";\n\t\t\tlinux,phandle = \u003c0xee\u003e;\n\t\t\tphandle = \u003c0xee\u003e;\n\t\t};\n\n\t\tpll_video1x4 {\n\t\t\t#clock-cells = \u003c0x00\u003e;\n\t\t\tcompatible = \"allwinner,fixed-factor-clock\";\n\t\t\tclocks = \u003c0x04\u003e;\n\t\t\tclock-mult = \u003c0x04\u003e;\n\t\t\tclock-div = \u003c0x01\u003e;\n\t\t\tclock-output-names = \"pll_video1x4\";\n\t\t\tlinux,phandle = \u003c0xef\u003e;\n\t\t\tphandle = \u003c0xef\u003e;\n\t\t};\n\n\t\tpll_video2x4 {\n\t\t\t#clock-cells = \u003c0x00\u003e;\n\t\t\tcompatible = \"allwinner,fixed-factor-clock\";\n\t\t\tclocks = \u003c0x05\u003e;\n\t\t\tclock-mult = \u003c0x04\u003e;\n\t\t\tclock-div = \u003c0x01\u003e;\n\t\t\tclock-output-names = \"pll_video2x4\";\n\t\t\tlinux,phandle = \u003c0xf0\u003e;\n\t\t\tphandle = \u003c0xf0\u003e;\n\t\t};\n\n\t\thoscd2 {\n\t\t\t#clock-cells = \u003c0x00\u003e;\n\t\t\tcompatible = \"allwinner,fixed-factor-clock\";\n\t\t\tclocks = \u003c0x09\u003e;\n\t\t\tclock-mult = \u003c0x01\u003e;\n\t\t\tclock-div = \u003c0x02\u003e;\n\t\t\tclock-output-names = \"hoscd2\";\n\t\t\tlinux,phandle = \u003c0xf1\u003e;\n\t\t\tphandle = \u003c0xf1\u003e;\n\t\t};\n\n\t\tosc48md4 {\n\t\t\t#clock-cells = \u003c0x00\u003e;\n\t\t\tcompatible = \"allwinner,fixed-factor-clock\";\n\t\t\tclocks = \u003c0x0a\u003e;\n\t\t\tclock-mult = \u003c0x01\u003e;\n\t\t\tclock-div = \u003c0x04\u003e;\n\t\t\tclock-output-names = \"osc48md4\";\n\t\t\tlinux,phandle = \u003c0x67\u003e;\n\t\t\tphandle = \u003c0x67\u003e;\n\t\t};\n\n\t\tpll_periph0d6 {\n\t\t\t#clock-cells = \u003c0x00\u003e;\n\t\t\tcompatible = \"allwinner,fixed-factor-clock\";\n\t\t\tclocks = \u003c0x02\u003e;\n\t\t\tclock-mult = \u003c0x01\u003e;\n\t\t\tclock-div = \u003c0x06\u003e;\n\t\t\tclock-output-names = \"pll_periph0d6\";\n\t\t\tlinux,phandle = \u003c0xf2\u003e;\n\t\t\tphandle = \u003c0xf2\u003e;\n\t\t};\n\n\t\tcpu {\n\t\t\t#clock-cells = \u003c0x00\u003e;\n\t\t\tcompatible = \"allwinner,cpu-clock\";\n\t\t\tclock-output-names = \"cpu\";\n\t\t\tlinux,phandle = \u003c0xf3\u003e;\n\t\t\tphandle = \u003c0xf3\u003e;\n\t\t};\n\n\t\taxi {\n\t\t\t#clock-cells = \u003c0x00\u003e;\n\t\t\tcompatible = \"allwinner,periph-clock\";\n\t\t\tclock-output-names = \"axi\";\n\t\t\tlinux,phandle = \u003c0xf4\u003e;\n\t\t\tphandle = \u003c0xf4\u003e;\n\t\t};\n\n\t\tcpuapb {\n\t\t\t#clock-cells = \u003c0x00\u003e;\n\t\t\tcompatible = \"allwinner,periph-clock\";\n\t\t\tclock-output-names = \"cpuapb\";\n\t\t\tlinux,phandle = \u003c0xf5\u003e;\n\t\t\tphandle = \u003c0xf5\u003e;\n\t\t};\n\n\t\tpsi {\n\t\t\t#clock-cells = \u003c0x00\u003e;\n\t\t\tcompatible = \"allwinner,periph-clock\";\n\t\t\tclock-output-names = \"psi\";\n\t\t\tlinux,phandle = \u003c0xf6\u003e;\n\t\t\tphandle = \u003c0xf6\u003e;\n\t\t};\n\n\t\tahb1"
+    },
+    {
+      "path": "/opt/muos/device/package/sunxi.fex",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 138778
+    },
+    {
+      "path": "/opt/muos/device/package/u-boot.fex",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1048576
+    },
+    {
+      "path": "/mnt/mmc/MUOS",
+      "isDir": true,
+      "mode": "drwxr-xr-x",
+      "size": 32768,
+      "entries": [
+        "PortMaster",
+        "application",
+        "bios",
+        "discord",
+        "info",
+        "init",
+        "log",
+        "music",
+        "network",
+        "package",
+        "pickles",
+        "profile",
+        "save",
+        "screenshot",
+        "syncthing",
+        "theme",
+        "wasabi"
+      ]
+    },
+    {
+      "path": "/mnt/mmc/MUOS/application",
+      "isDir": true,
+      "mode": "drwxr-xr-x",
+      "size": 32768,
+      "entries": [
+        "Pocketstream"
+      ]
+    },
+    {
+      "path": "/mnt/mmc/MUOS/bios",
+      "isDir": true,
+      "mode": "drwxr-xr-x",
+      "size": 65536,
+      "entries": [
+        "32X_G_BIOS.BIN",
+        "32X_M_BIOS.BIN",
+        "32X_S_BIOS.BIN",
+        "3do_arcade_saot.bin",
+        "5200.rom",
+        "5200a.rom",
+        "64DD_IPL.bin",
+        "7800 BIOS (E).rom",
+        "7800 BIOS (U).rom",
+        "ARAB1.ROM",
+        "ARABIC.rom",
+        "ATARIBAS.ROM",
+        "ATARIOSA.ROM",
+        "ATARIOSB.ROM",
+        "ATARIXL.ROM",
+        "BEERIDE.ROM",
+        "BIOS.BIN",
+        "BS-X.bin",
+        "CARTS.SHA",
+        "CD32 Extended-ROM r40.60 (1993)(Commodore)(CD32).rom",
+        "CDTV Extended-ROM v1.0 (1991)(Commodore)(CDTV)[!].rom",
+        "CYRILLIC.FNT",
+        "DISK.ROM",
+        "DOSBox.rmp",
+        "DOSBoxPureMidiCache.txt",
+        "Databases",
+        "DirkSimple",
+        "Dtlh3000.bin",
+        "Dtlh3002.bin",
+        "ECS.bin",
+        "EDTASM+ (1982) (26-3250) (U) [!].rom",
+        "EROM.BIN",
+        "FMPAC.ROM",
+        "FMPAC16.ROM",
+        "Final Lap 2000 (Japan).sav",
+        "GCVMX80.ROM",
+        "Genesis_OS_ROM.bin",
+        "Glide64mk2.ini",
+        "HANGUL.rom",
+        "ITALIC.FNT",
+        "ITALIC[2].FNT",
+        "IVOICE.bin",
+        "KANJI.ROM",
+        "Kickstart v1.2 r33.180 (1986)(Commodore)(A500-A1000-A2000)[!].rom",
+        "Kickstart v1.2 rev 33.166 (1986)(Commodore)(A1000).rom",
+        "Kickstart v1.3 r34.5 (1987)(Commodore)(A500-A1000-A2000-CDTV)[!].rom",
+        "Kickstart v1.3 r34.5 (1987)(Commodore)(A500-A1000-A2000-CDTV)[o].rom",
+        "Kickstart v2.04 r37.175 (1991)(Commodore)(A500+)[!].rom",
+        "Kickstart v2.05 r37.350 (1992)(Commodore)(A600HD)[!].rom",
+        "Kickstart v3.1 r40.60 (1993)(Commodore)(CD32).rom",
+        "Kickstart v3.1 r40.68 (1993)(Commodore)(A1200)[!].rom",
+        "Kickstart v3.1 r40.68 (1993)(Commodore)(A3000).rom",
+        "Kickstart v3.1 r40.68 (1993)(Commodore)(A4000).rom",
+        "MICROSOLDISK.ROM",
+        "MOONSOUND.rom",
+        "MSX.ROM",
+        "MSX2.ROM",
+        "MSX2AR.ROM",
+        "MSX2AREXT.ROM",
+        "MSX2BR.rom",
+        "MSX2BREXT.rom",
+        "MSX2EXT.ROM",
+        "MSX2FR.rom",
+        "MSX2FREXT.rom",
+        "MSX2G.rom",
+        "MSX2GEXT.rom",
+        "MSX2HAN.rom",
+        "MSX2J.rom",
+        "MSX2JEXT.rom",
+        "MSX2KR.rom",
+        "MSX2KREXT.rom",
+        "MSX2P.ROM",
+        "MSX2PEXT.ROM",
+        "MSX2PMUS.rom",
+        "MSX2R.rom",
+        "MSX2R2.ROM",
+        "MSX2REXT.rom",
+        "MSX2SE.rom",
+        "MSX2SP.rom",
+        "MSX2SPEXT.rom",
+        "MSXAR.ROM",
+        "MSXBR.rom",
+        "MSXDOS2.ROM",
+        "MSXDOS23.ROM",
+        "MSXFR.rom",
+        "MSXG.rom",
+        "MSXHAN.rom",
+        "MSXJ.ROM",
+        "MSXKANJI.rom",
+        "MSXKR.rom",
+        "MSXR.rom",
+        "MSXR2.rom",
+        "MSXSE.ROM",
+        "MSXSP.rom",
+        "MSXTR.ROM",
+        "MSXTREXT.ROM",
+        "MSXTRMUS.ROM",
+        "MSXTROPT.ROM",
+        "Machines",
+        "Mupen64plus",
+        "NATIONALDISK.rom",
+        "NOVAXIS.rom",
+        "NstDatabase.xml",
+        "PAINT.rom",
+        "PAINTER.ROM",
+        "PANASONICDISK.rom",
+        "PHILIPSDISK.ROM",
+        "PPSSPP",
+        "ProSystem.dat",
+        "ProSystem[2].dat",
+        "RGBJVC.ROM",
+        "ROM2.BIN",
+        "RS232.ROM",
+        "RiceVideoLinux.ini",
+        "SCPH30004R.MEC",
+        "SCPH30004R.bin",
+        "STBIOS.bin",
+        "SUNRISEIDE.rom",
+        "SWP.rom",
+        "Super Game Boy (World).sfc",
+        "WHDLoad.prefs",
+        "WHDLoad.prefs_backup",
+        "XBASIC2.rom",
+        "amiga-ext-130-cdtv.rom",
+        "amiga-ext-310-cd32.rom",
+        "amiga-os-120.rom",
+        "amiga-os-130.rom",
+        "amiga-os-204.rom",
+        "amiga-os-205.rom",
+        "amiga-os-310-a1200.rom",
+        "amiga-os-310-a3000.rom",
+        "amiga-os-310-cd32.rom",
+        "amiga-os-310.rom",
+        "areplay.bin",
+        "aros-amiga-m68k-ext.bin",
+        "aros-amiga-m68k-rom.bin",
+        "asia-s3.rom",
+        "awbios.zip",
+        "bas10.rom",
+        "bas12.rom",
+        "bas13.rom",
+        "bios.gg",
+        "bios.min",
+        "bios7.bin",
+        "bios9.bin",
+        "bios_CD_E.bin",
+        "bios_CD_J.bin",
+        "bios_CD_U.bin",
+        "bios_E.sms",
+        "bios_J.sms",
+        "bios_MD.bin",
+        "bios_U.sms",
+        "bluemsx.ini",
+        "bluemsx_history.ini",
+        "bsxbios.smc",
+        "c52.bin",
+        "capsimg.so",
+        "cards.zip",
+        "cart.brm",
+        "cgb_boot.bin",
+        "cgrom.dat",
+        "cx4.data.rom",
+        "cx4.rom",
+        "d32.rom",
+        "d32V31.rom",
+        "d64rom1V31.rom",
+        "d64rom2V31.rom",
+        "d64tano.rom",
+        "d64tano2.rom",
+        "dc",
+        "dc_bios.bin",
+        "dc_boot.bin",
+        "dc_flash.bin",
+        "dc_flash.bin.bak",
+        "dc_nvmem.bin",
+        "disk10.rom",
+        "disk11.rom",
+        "disk12a.rom",
+        "disksys.rom",
+        "dmg_boot.bin",
+        "dplus49b.rom",
+        "dplus50.rom",
+        "drastic_bios_arm7.bin",
+        "drastic_bios_arm9.bin",
+        "dsp1.data.rom",
+        "dsp1.program.rom",
+        "dsp1.rom",
+        "dsp1b.data.rom",
+        "dsp1b.program.rom",
+        "dsp1b.rom",
+        "dsp2.data.rom",
+        "dsp2.program.rom",
+        "dsp2.rom",
+        "dsp3.data.rom",
+        "dsp3.program.rom",
+        "dsp3.rom",
+        "dsp4.data.rom",
+        "dsp4.program.rom",
+        "dsp4.rom",
+        "ecwolf.pk3"
+      ]
+    },
+    {
+      "path": "/mnt/mmc/MUOS/save/file",
+      "isDir": true,
+      "mode": "drwxr-xr-x",
+      "size": 32768,
+      "entries": [
+        "ChimeraSNES",
+        "Flycast",
+        "Mupen64Plus-Next",
+        "OpenBOR-Ext",
+        "PCSX-ReARMed",
+        "PPSSPP-Ext",
+        "PUAE",
+        "ScummVM-Ext",
+        "YabaSanshiro-Ext",
+        "gpSP",
+        "mGBA"
+      ]
+    },
+    {
+      "path": "/mnt/mmc/MUOS/save/state",
+      "isDir": true,
+      "mode": "drwxr-xr-x",
+      "size": 32768,
+      "entries": [
+        "Mupen64Plus-Next",
+        "PPSSPP-Ext",
+        "YabaSanshiro-Ext",
+        "gpSP"
+      ]
+    },
+    {
+      "path": "/mnt/mmc/MUOS/info",
+      "isDir": true,
+      "mode": "drwxr-xr-x",
+      "size": 32768,
+      "entries": [
+        "catalogue",
+        "collection",
+        "history",
+        "launch",
+        "manifest",
+        "name",
+        "override",
+        "skip.ini",
+        "track"
+      ]
+    },
+    {
+      "path": "/mnt/mmc/MUOS/info/catalogue",
+      "isDir": true,
+      "mode": "drwxr-xr-x",
+      "size": 32768,
+      "entries": [
+        "2048",
+        "Amstrad",
+        "Apple Macintosh",
+        "Application",
+        "Arcade",
+        "Archive",
+        "Arduboy",
+        "Atari 2600",
+        "Atari 5200",
+        "Atari 7800",
+        "Atari 800",
+        "Atari Jaguar",
+        "Atari Lynx",
+        "Atari ST-STE-TT-Falcon",
+        "Bandai WonderSwan Color",
+        "BennuGD",
+        "Book Reader",
+        "CHIP-8",
+        "Cannonball",
+        "Cave Story",
+        "ChaiLove",
+        "ColecoVision",
+        "Collection",
+        "Commodore Amiga",
+        "Commodore C128",
+        "Commodore C64",
+        "Commodore CBM-II",
+        "Commodore PET",
+        "Commodore Plus-4",
+        "Commodore VIC-20",
+        "Crisp Game Lib Portable",
+        "Discrete Integrated Circuit Emulator",
+        "Doom",
+        "Dragon and Tandy",
+        "Elektronika BK",
+        "Enterprise 128",
+        "Epoch Super Cassette Vision",
+        "External - Ports",
+        "Fairchild Channel F",
+        "Folder",
+        "GCE Vectrex",
+        "Galaksija Retro Computer",
+        "Game Music",
+        "Game Tank",
+        "Handheld Electronic - Game and Watch",
+        "Java J2ME",
+        "Karaoke",
+        "LowRes NX",
+        "Lua Engine",
+        "Magnavox Odyssey - VideoPac",
+        "Mattel Intellivision",
+        "Media Player",
+        "Mega Duck - Cougar Boy",
+        "MicroW8",
+        "Microsoft MSX",
+        "NEC PC Engine",
+        "NEC PC Engine CD",
+        "NEC PC Engine SuperGrafx",
+        "NEC PC-8000 - PC-8800 Series",
+        "NEC PC-FX",
+        "NEC PC98",
+        "Nintendo 3DS",
+        "Nintendo DS",
+        "Nintendo Famicom Disk System",
+        "Nintendo Game Boy",
+        "Nintendo Game Boy Advance",
+        "Nintendo Game Boy Color",
+        "Nintendo N64",
+        "Nintendo NES - Famicom",
+        "Nintendo Pokemon Mini",
+        "Nintendo SNES - SFC",
+        "Nintendo Virtual Boy",
+        "Onscripter",
+        "OpenBOR",
+        "OpenLara",
+        "PC DOS",
+        "PICO-8",
+        "Palm OS",
+        "Philips CDi",
+        "PuzzleScript",
+        "Pyxel",
+        "Quake",
+        "Quake II",
+        "RPG Maker 2000 - 2003",
+        "Root",
+        "SNK Neo Geo",
+        "SNK Neo Geo CD",
+        "SNK Neo Geo Pocket - Color",
+        "SVI - ColecoVision - SG1000",
+        "ScummVM",
+        "Sega 32X",
+        "Sega Atomiswave Naomi",
+        "Sega Dreamcast",
+        "Sega Game Gear",
+        "Sega Master System",
+        "Sega Mega CD - Sega CD",
+        "Sega Mega Drive - Genesis",
+        "Sega Pico",
+        "Sega SG-1000",
+        "Sega Saturn",
+        "Sharp X1",
+        "Sharp X68000",
+        "Sinclair ZX 81",
+        "Sinclair ZX Spectrum",
+        "Sony PlayStation",
+        "Sony PlayStation Portable",
+        "Super Mario War",
+        "TIC-80",
+        "Task",
+        "Texas Instruments TI-83",
+        "The 3DO Company - 3DO",
+        "Theme",
+        "Thomson MO-TO",
+        "Uzebox",
+        "VeMUlator",
+        "Vircon32",
+        "WASM-4",
+        "Watara Supervision",
+        "Wolfenstein 3D",
+        "Zelda Classic"
+      ]
+    },
+    {
+      "path": "/mnt/mmc/MUOS/info/override",
+      "isDir": true,
+      "mode": "drwxr-xr-x",
+      "size": 32768
+    },
+    {
+      "path": "/mnt/mmc/MUOS/info/name",
+      "isDir": true,
+      "mode": "drwxr-xr-x",
+      "size": 32768,
+      "entries": [
+        "folder.json",
+        "global.json",
+        "tag.txt"
+      ]
+    },
+    {
+      "path": "/mnt/mmc/MUOS/application/Pocketstream",
+      "isDir": true,
+      "mode": "drwxr-xr-x",
+      "size": 32768,
+      "entries": [
+        "font.ttf",
+        "glyph",
+        "model.go",
+        "mux_lang",
+        "mux_launch.ini",
+        "mux_launch.sh",
+        "pocketstream-app-arm64",
+        "pocketstream_service.go",
+        "userData.json"
+      ]
+    },
+    {
+      "path": "/mnt/mmc/MUOS/application/Pocketstream/mux_launch.sh",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 565,
+      "content": "#!/bin/sh\n# HELP: Pocketstream\n# ICON: pocketstream\n# GRID: Pocketstream\n\n. /opt/muos/script/var/func.sh\n\necho app \u003e/tmp/act_go\n\nGOV_GO=\"/tmp/gov_go\"\n[ -e \"$GOV_GO\" ] \u0026\u0026 cat \"$GOV_GO\" \u003e\"$(GET_VAR \"device\" \"cpu/governor\")\"\n\nSETUP_SDL_ENVIRONMENT\n\nHOME=\"$(GET_VAR \"device\" \"board/home\")\"\nexport HOME\n\nSET_VAR \"system\" \"foreground_process\" \"pocketstream\"\n\nPOCKETSTREAM_DIR=\"$(GET_VAR \"device\" \"storage/rom/mount\")/MUOS/application/Pocketstream\"\ncd \"$POCKETSTREAM_DIR\" || exit\n\n./pocketstream-app-arm64\n\nunset SDL_ASSERT SDL_HQ_SCALER SDL_ROTATION SDL_BLITTER_DISABLED\n"
+    },
+    {
+      "path": "/opt/muos/share",
+      "isDir": true,
+      "mode": "drwxr-xr-x",
+      "size": 4096,
+      "entries": [
+        "application",
+        "archive",
+        "bootlogo",
+        "conf",
+        "core",
+        "emulator",
+        "filter",
+        "font",
+        "hotkey",
+        "info",
+        "language",
+        "loading.txt",
+        "lookup",
+        "media",
+        "message.txt",
+        "overlay",
+        "profile",
+        "shader",
+        "soundfont",
+        "task",
+        "theme",
+        "volume",
+        "web"
+      ]
+    },
+    {
+      "path": "/opt/muos/share/application",
+      "isDir": true,
+      "mode": "drwxr-xr-x",
+      "size": 4096,
+      "entries": [
+        "2048 Plus",
+        "PPSSPP",
+        "PortMaster",
+        "RetroArch",
+        "ScummVM",
+        "vTree Gold"
+      ]
+    },
+    {
+      "path": "/opt/muos/share/info",
+      "isDir": true,
+      "mode": "drwxr-xr-x",
+      "size": 4096,
+      "entries": [
+        "config",
+        "content",
+        "controller",
+        "fwd_hist.txt",
+        "gamecontrollerdb",
+        "integrity",
+        "manifest",
+        "name",
+        "pass.ini",
+        "skip.ini"
+      ]
+    },
+    {
+      "path": "/opt/muos/share/info/name",
+      "isDir": true,
+      "mode": "drwxr-xr-x",
+      "size": 4096,
+      "entries": [
+        "folder.json",
+        "global.json",
+        "tag.txt"
+      ]
+    },
+    {
+      "path": "/opt/muos/share/application/2048 Plus",
+      "isDir": true,
+      "mode": "drwxr-xr-x",
+      "size": 4096,
+      "entries": [
+        ".game",
+        "glyph",
+        "mux_lang.ini",
+        "mux_launch.sh"
+      ]
+    },
+    {
+      "path": "/opt/muos/share/application/2048 Plus/mux_launch.sh",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 2878,
+      "content": "#!/bin/sh\n# HELP: 2048 Plus\n# ICON: logo_2048\n# GRID: 2048 Plus\n\n. /opt/muos/script/var/stage.sh\n. /opt/muos/script/var/retro.sh\n\nAPP_NAME=\"2048 Plus\"\nAPP_SUBPATH=\"application/$APP_NAME\"\nAPP_DIRECTORY=\"$MUOS_SHARE_DIR/$APP_SUBPATH\"\n[ -d \"$APP_DIRECTORY\" ] || APP_DIRECTORY=\"$MUOS_STORE_DIR/$APP_SUBPATH\"\nAPP_GAME_DIRECTORY=\"$APP_DIRECTORY/.game\"\nAPP_STATIC_DIRECTORY=\"$APP_GAME_DIRECTORY/static\"\nAPP_BINARY_DIRECTORY=\"$APP_GAME_DIRECTORY/bin\"\nLOVE_BINARY=\"$APP_BINARY_DIRECTORY/love\"\nLOG_FILE=\"$APP_GAME_DIRECTORY/$APP_NAME.log\"\nROM_MOUNT=\"$(GET_VAR \"device\" \"storage/rom/mount\")\"\nSCREEN_WIDTH=\"$(GET_VAR device mux/width)\"\nSCREEN_HEIGHT=\"$(GET_VAR device mux/height)\"\nSCREEN_RESOLUTION=\"${SCREEN_WIDTH}x${SCREEN_HEIGHT}\"\nCAFFEINE=\"$(command -v CAFFEINE 2\u003e/dev/null || true)\"\n\nSTOP_MUSIC() {\n    killall -q \"playbgm.sh\" \"mpg123\" 2\u003e/dev/null || true\n}\n\nSET_LOVE_ENVIRONMENT() {\n    export SDL_GAMECONTROLLERCONFIG_FILE=\"/usr/lib/gamecontrollerdb.txt\"\n    export XDG_DATA_HOME=\"$APP_STATIC_DIRECTORY\"\n    export HOME=\"$APP_STATIC_DIRECTORY\"\n    export LD_LIBRARY_PATH=\"$APP_BINARY_DIRECTORY/libs.aarch64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}\"\n}\n\nSET_MALI_EGL_DRIVER() {\n    for MALI_LIBRARY in /usr/lib/libmali.so /usr/lib/aarch64-linux-gnu/libmali.so; do\n        if [ -e \"$MALI_LIBRARY\" ]; then\n            export SDL_VIDEO_EGL_DRIVER=\"$MALI_LIBRARY\"\n            export SDL_OPENGL_ES_DRIVER=1\n            return 0\n        fi\n    done\n}\n\nSTART_LOVE() {\n    [ -n \"$CAFFEINE\" ] \u0026\u0026 \"$CAFFEINE\" on\n    SET_VAR \"system\" \"foreground_process\" \"love\"\n    \"$LOVE_BINARY\" . \"$SCREEN_RESOLUTION\" \u003e \"$LOG_FILE\" 2\u003e\u00261\n    [ -n \"$CAFFEINE\" ] \u0026\u0026 \"$CAFFEINE\" off\n}\n\n# Check for SETUP_APP\nif command -v SETUP_APP \u003e/dev/null 2\u003e\u00261; then\n    # --- Jacaranda Logic ---\n    SETUP_STAGE_OVERLAY\n    SETUP_APP \"love\" \"\"\n\n    cd \"$APP_GAME_DIRECTORY\" || exit\n\n    SET_LOVE_ENVIRONMENT\n\n    # Point SDL at the Mali EGL driver, past the bundled libglvnd\n    SET_MALI_EGL_DRIVER\n\n    START_LOVE\n\nelse\n    # Legacy support\n\n    STOP_MUSIC\n\n    echo app \u003e/tmp/act_go\n\n    SETUP_SDL_ENVIRONMENT\n    SET_LOVE_ENVIRONMENT\n\n    # Mirror glyphs\n    PRIMARY_APP_DIRECTORY=\"$ROM_MOUNT/MUOS/application\"\n    CURRENT_APP_DIRECTORY=\"$APP_DIRECTORY\"\n    SOURCE_GLYPH_DIRECTORY=\"$CURRENT_APP_DIRECTORY/glyph\"\n    DESTINATION_APP_DIRECTORY=\"$PRIMARY_APP_DIRECTORY/$APP_NAME\"\n    DESTINATION_GLYPH_DIRECTORY=\"$DESTINATION_APP_DIRECTORY/glyph\"\n\n    case \"$CURRENT_APP_DIRECTORY/\" in\n    \"$PRIMARY_APP_DIRECTORY\"/*) : ;;\n    *)\n        if [ -d \"$SOURCE_GLYPH_DIRECTORY\" ]; then\n            mkdir -p \"$DESTINATION_GLYPH_DIRECTORY\" 2\u003e/dev/null || true\n            cp -rf \"$SOURCE_GLYPH_DIRECTORY\"/. \"$DESTINATION_GLYPH_DIRECTORY\"/ 2\u003e/dev/null || true\n        fi\n        ;;\n    esac\n\n    cd \"$APP_GAME_DIRECTORY\" || exit\n\n    # Point SDL at the Mali EGL driver, past the bundled libglvnd\n    SET_MALI_EGL_DRIVER\n\n    START_LOVE\nfi\n"
+    },
+    {
+      "path": "/opt/muos/share/application/PPSSPP",
+      "isDir": true,
+      "mode": "drwxr-xr-x",
+      "size": 4096,
+      "entries": [
+        "mux_lang.ini",
+        "mux_launch.sh"
+      ]
+    },
+    {
+      "path": "/opt/muos/share/application/PPSSPP/mux_launch.sh",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 1111,
+      "content": "#!/bin/sh\n# HELP: PPSSPP\n# ICON: ppsspp\n# GRID: PPSSPP\n\n. /opt/muos/script/var/stage.sh\n. /opt/muos/script/var/retro.sh\n\nAPP_BIN=\"PPSSPP\"\nSETUP_APP \"$APP_BIN\" \"\"\n\nSETUP_STAGE_OVERLAY\n\n# -----------------------------------------------------------------------------\n\nPPSSPP_DIR=\"$MUOS_SHARE_DIR/emulator/ppsspp\"\n\nRESET_GRAPHICS_BACKEND() {\n\tsed -i '/^GraphicsBackend\\|^FailedGraphicsBackends\\|^DisabledGraphicsBackends/d' \"$PPSSPP_DIR/.config/ppsspp/PSP/SYSTEM/ppsspp.ini\"\n\trm -f \"$PPSSPP_DIR/.config/ppsspp/PSP/SYSTEM/FailedGraphicsBackends.txt\"\n}\n\ncase \"$(GET_VAR \"device\" \"board/name\")\" in\n\trg-vita*)\n\t\texport SDL_KMSDRM_ORIENTATION=3\n\t\texport PPSSPP_DISPLAY_ROTATION=270\n\t\t;;\n\tmgx* | tui*)\n\t\t# Prevent blackscreen due to \"an issue with the ordering of the RGBA 8888 or something like that\" (acmeplus 2025)\n\t\tsetalpha 0\n\n\t\t# Keep this until we build with Vulkan\n\t\tRESET_GRAPHICS_BACKEND\n\t\t;;\n\trg*) RESET_GRAPHICS_BACKEND ;;\nesac\n\nHOME=\"$PPSSPP_DIR\"\nexport HOME\n\nXDG_CONFIG_HOME=\"$HOME/.config\"\nexport XDG_CONFIG_HOME\n\nrm -rf \"$PPSSPP_DIR/.config/ppsspp/PSP/SYSTEM/CACHE/\"*\ncd \"$PPSSPP_DIR\" || exit\n\n./$APP_BIN\n"
+    },
+    {
+      "path": "/opt/muos/share/application/PortMaster",
+      "isDir": true,
+      "mode": "drwxr-xr-x",
+      "size": 4096,
+      "entries": [
+        "mux_lang.ini",
+        "mux_launch.sh"
+      ]
+    },
+    {
+      "path": "/opt/muos/share/application/PortMaster/mux_launch.sh",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 417,
+      "content": "#!/bin/sh\n# HELP: PortMaster\n# ICON: portmaster\n# GRID: PortMaster\n\n. /opt/muos/script/var/retro.sh\n\nAPP_BIN=\"portmaster\"\nSETUP_APP \"$APP_BIN\" \"\"\n\n# -----------------------------------------------------------------------------\n\nPORTMASTER_DIR=\"$(GET_VAR \"device\" \"storage/rom/mount\")/MUOS/PortMaster\"\ncd \"$PORTMASTER_DIR\" || exit\n\nexport SDL_RENDER_VSYNC=1\nexport SDL_HINT_VIDEO_DOUBLE_BUFFER=1\n\nbash ./PortMaster.sh\n"
+    },
+    {
+      "path": "/run/muos/storage",
+      "isDir": true,
+      "mode": "drwxr-xr-x",
+      "size": 360,
+      "entries": [
+        "application",
+        "bindmap",
+        "bios",
+        "info",
+        "init",
+        "mount_ready",
+        "music",
+        "network",
+        "package",
+        "pickles",
+        "profile",
+        "save",
+        "screenshot",
+        "syncthing",
+        "theme",
+        "wasabi"
+      ]
+    },
+    {
+      "path": "/run/muos/storage/application",
+      "isDir": true,
+      "mode": "drwxr-xr-x",
+      "size": 32768,
+      "entries": [
+        "Pocketstream"
+      ]
+    },
+    {
+      "path": "/run/muos/storage/bios",
+      "isDir": true,
+      "mode": "drwxr-xr-x",
+      "size": 65536,
+      "entries": [
+        "32X_G_BIOS.BIN",
+        "32X_M_BIOS.BIN",
+        "32X_S_BIOS.BIN",
+        "3do_arcade_saot.bin",
+        "5200.rom",
+        "5200a.rom",
+        "64DD_IPL.bin",
+        "7800 BIOS (E).rom",
+        "7800 BIOS (U).rom",
+        "ARAB1.ROM",
+        "ARABIC.rom",
+        "ATARIBAS.ROM",
+        "ATARIOSA.ROM",
+        "ATARIOSB.ROM",
+        "ATARIXL.ROM",
+        "BEERIDE.ROM",
+        "BIOS.BIN",
+        "BS-X.bin",
+        "CARTS.SHA",
+        "CD32 Extended-ROM r40.60 (1993)(Commodore)(CD32).rom",
+        "CDTV Extended-ROM v1.0 (1991)(Commodore)(CDTV)[!].rom",
+        "CYRILLIC.FNT",
+        "DISK.ROM",
+        "DOSBox.rmp",
+        "DOSBoxPureMidiCache.txt",
+        "Databases",
+        "DirkSimple",
+        "Dtlh3000.bin",
+        "Dtlh3002.bin",
+        "ECS.bin",
+        "EDTASM+ (1982) (26-3250) (U) [!].rom",
+        "EROM.BIN",
+        "FMPAC.ROM",
+        "FMPAC16.ROM",
+        "Final Lap 2000 (Japan).sav",
+        "GCVMX80.ROM",
+        "Genesis_OS_ROM.bin",
+        "Glide64mk2.ini",
+        "HANGUL.rom",
+        "ITALIC.FNT",
+        "ITALIC[2].FNT",
+        "IVOICE.bin",
+        "KANJI.ROM",
+        "Kickstart v1.2 r33.180 (1986)(Commodore)(A500-A1000-A2000)[!].rom",
+        "Kickstart v1.2 rev 33.166 (1986)(Commodore)(A1000).rom",
+        "Kickstart v1.3 r34.5 (1987)(Commodore)(A500-A1000-A2000-CDTV)[!].rom",
+        "Kickstart v1.3 r34.5 (1987)(Commodore)(A500-A1000-A2000-CDTV)[o].rom",
+        "Kickstart v2.04 r37.175 (1991)(Commodore)(A500+)[!].rom",
+        "Kickstart v2.05 r37.350 (1992)(Commodore)(A600HD)[!].rom",
+        "Kickstart v3.1 r40.60 (1993)(Commodore)(CD32).rom",
+        "Kickstart v3.1 r40.68 (1993)(Commodore)(A1200)[!].rom",
+        "Kickstart v3.1 r40.68 (1993)(Commodore)(A3000).rom",
+        "Kickstart v3.1 r40.68 (1993)(Commodore)(A4000).rom",
+        "MICROSOLDISK.ROM",
+        "MOONSOUND.rom",
+        "MSX.ROM",
+        "MSX2.ROM",
+        "MSX2AR.ROM",
+        "MSX2AREXT.ROM",
+        "MSX2BR.rom",
+        "MSX2BREXT.rom",
+        "MSX2EXT.ROM",
+        "MSX2FR.rom",
+        "MSX2FREXT.rom",
+        "MSX2G.rom",
+        "MSX2GEXT.rom",
+        "MSX2HAN.rom",
+        "MSX2J.rom",
+        "MSX2JEXT.rom",
+        "MSX2KR.rom",
+        "MSX2KREXT.rom",
+        "MSX2P.ROM",
+        "MSX2PEXT.ROM",
+        "MSX2PMUS.rom",
+        "MSX2R.rom",
+        "MSX2R2.ROM",
+        "MSX2REXT.rom",
+        "MSX2SE.rom",
+        "MSX2SP.rom",
+        "MSX2SPEXT.rom",
+        "MSXAR.ROM",
+        "MSXBR.rom",
+        "MSXDOS2.ROM",
+        "MSXDOS23.ROM",
+        "MSXFR.rom",
+        "MSXG.rom",
+        "MSXHAN.rom",
+        "MSXJ.ROM",
+        "MSXKANJI.rom",
+        "MSXKR.rom",
+        "MSXR.rom",
+        "MSXR2.rom",
+        "MSXSE.ROM",
+        "MSXSP.rom",
+        "MSXTR.ROM",
+        "MSXTREXT.ROM",
+        "MSXTRMUS.ROM",
+        "MSXTROPT.ROM",
+        "Machines",
+        "Mupen64plus",
+        "NATIONALDISK.rom",
+        "NOVAXIS.rom",
+        "NstDatabase.xml",
+        "PAINT.rom",
+        "PAINTER.ROM",
+        "PANASONICDISK.rom",
+        "PHILIPSDISK.ROM",
+        "PPSSPP",
+        "ProSystem.dat",
+        "ProSystem[2].dat",
+        "RGBJVC.ROM",
+        "ROM2.BIN",
+        "RS232.ROM",
+        "RiceVideoLinux.ini",
+        "SCPH30004R.MEC",
+        "SCPH30004R.bin",
+        "STBIOS.bin",
+        "SUNRISEIDE.rom",
+        "SWP.rom",
+        "Super Game Boy (World).sfc",
+        "WHDLoad.prefs",
+        "WHDLoad.prefs_backup",
+        "XBASIC2.rom",
+        "amiga-ext-130-cdtv.rom",
+        "amiga-ext-310-cd32.rom",
+        "amiga-os-120.rom",
+        "amiga-os-130.rom",
+        "amiga-os-204.rom",
+        "amiga-os-205.rom",
+        "amiga-os-310-a1200.rom",
+        "amiga-os-310-a3000.rom",
+        "amiga-os-310-cd32.rom",
+        "amiga-os-310.rom",
+        "areplay.bin",
+        "aros-amiga-m68k-ext.bin",
+        "aros-amiga-m68k-rom.bin",
+        "asia-s3.rom",
+        "awbios.zip",
+        "bas10.rom",
+        "bas12.rom",
+        "bas13.rom",
+        "bios.gg",
+        "bios.min",
+        "bios7.bin",
+        "bios9.bin",
+        "bios_CD_E.bin",
+        "bios_CD_J.bin",
+        "bios_CD_U.bin",
+        "bios_E.sms",
+        "bios_J.sms",
+        "bios_MD.bin",
+        "bios_U.sms",
+        "bluemsx.ini",
+        "bluemsx_history.ini",
+        "bsxbios.smc",
+        "c52.bin",
+        "capsimg.so",
+        "cards.zip",
+        "cart.brm",
+        "cgb_boot.bin",
+        "cgrom.dat",
+        "cx4.data.rom",
+        "cx4.rom",
+        "d32.rom",
+        "d32V31.rom",
+        "d64rom1V31.rom",
+        "d64rom2V31.rom",
+        "d64tano.rom",
+        "d64tano2.rom",
+        "dc",
+        "dc_bios.bin",
+        "dc_boot.bin",
+        "dc_flash.bin",
+        "dc_flash.bin.bak",
+        "dc_nvmem.bin",
+        "disk10.rom",
+        "disk11.rom",
+        "disk12a.rom",
+        "disksys.rom",
+        "dmg_boot.bin",
+        "dplus49b.rom",
+        "dplus50.rom",
+        "drastic_bios_arm7.bin",
+        "drastic_bios_arm9.bin",
+        "dsp1.data.rom",
+        "dsp1.program.rom",
+        "dsp1.rom",
+        "dsp1b.data.rom",
+        "dsp1b.program.rom",
+        "dsp1b.rom",
+        "dsp2.data.rom",
+        "dsp2.program.rom",
+        "dsp2.rom",
+        "dsp3.data.rom",
+        "dsp3.program.rom",
+        "dsp3.rom",
+        "dsp4.data.rom",
+        "dsp4.program.rom",
+        "dsp4.rom",
+        "ecwolf.pk3"
+      ]
+    },
+    {
+      "path": "/run/muos/storage/save/file",
+      "isDir": true,
+      "mode": "drwxr-xr-x",
+      "size": 32768,
+      "entries": [
+        "ChimeraSNES",
+        "Flycast",
+        "Mupen64Plus-Next",
+        "OpenBOR-Ext",
+        "PCSX-ReARMed",
+        "PPSSPP-Ext",
+        "PUAE",
+        "ScummVM-Ext",
+        "YabaSanshiro-Ext",
+        "gpSP",
+        "mGBA"
+      ]
+    },
+    {
+      "path": "/run/muos/storage/save/state",
+      "isDir": true,
+      "mode": "drwxr-xr-x",
+      "size": 32768,
+      "entries": [
+        "Mupen64Plus-Next",
+        "PPSSPP-Ext",
+        "YabaSanshiro-Ext",
+        "gpSP"
+      ]
+    },
+    {
+      "path": "/run/muos/storage/info",
+      "isDir": true,
+      "mode": "drwxr-xr-x",
+      "size": 200,
+      "entries": [
+        "catalogue",
+        "collection",
+        "history",
+        "launch",
+        "manifest",
+        "name",
+        "override",
+        "track"
+      ]
+    },
+    {
+      "path": "/run/muos/storage/info/catalogue",
+      "isDir": true,
+      "mode": "drwxr-xr-x",
+      "size": 32768,
+      "entries": [
+        "2048",
+        "Amstrad",
+        "Apple Macintosh",
+        "Application",
+        "Arcade",
+        "Archive",
+        "Arduboy",
+        "Atari 2600",
+        "Atari 5200",
+        "Atari 7800",
+        "Atari 800",
+        "Atari Jaguar",
+        "Atari Lynx",
+        "Atari ST-STE-TT-Falcon",
+        "Bandai WonderSwan Color",
+        "BennuGD",
+        "Book Reader",
+        "CHIP-8",
+        "Cannonball",
+        "Cave Story",
+        "ChaiLove",
+        "ColecoVision",
+        "Collection",
+        "Commodore Amiga",
+        "Commodore C128",
+        "Commodore C64",
+        "Commodore CBM-II",
+        "Commodore PET",
+        "Commodore Plus-4",
+        "Commodore VIC-20",
+        "Crisp Game Lib Portable",
+        "Discrete Integrated Circuit Emulator",
+        "Doom",
+        "Dragon and Tandy",
+        "Elektronika BK",
+        "Enterprise 128",
+        "Epoch Super Cassette Vision",
+        "External - Ports",
+        "Fairchild Channel F",
+        "Folder",
+        "GCE Vectrex",
+        "Galaksija Retro Computer",
+        "Game Music",
+        "Game Tank",
+        "Handheld Electronic - Game and Watch",
+        "Java J2ME",
+        "Karaoke",
+        "LowRes NX",
+        "Lua Engine",
+        "Magnavox Odyssey - VideoPac",
+        "Mattel Intellivision",
+        "Media Player",
+        "Mega Duck - Cougar Boy",
+        "MicroW8",
+        "Microsoft MSX",
+        "NEC PC Engine",
+        "NEC PC Engine CD",
+        "NEC PC Engine SuperGrafx",
+        "NEC PC-8000 - PC-8800 Series",
+        "NEC PC-FX",
+        "NEC PC98",
+        "Nintendo 3DS",
+        "Nintendo DS",
+        "Nintendo Famicom Disk System",
+        "Nintendo Game Boy",
+        "Nintendo Game Boy Advance",
+        "Nintendo Game Boy Color",
+        "Nintendo N64",
+        "Nintendo NES - Famicom",
+        "Nintendo Pokemon Mini",
+        "Nintendo SNES - SFC",
+        "Nintendo Virtual Boy",
+        "Onscripter",
+        "OpenBOR",
+        "OpenLara",
+        "PC DOS",
+        "PICO-8",
+        "Palm OS",
+        "Philips CDi",
+        "PuzzleScript",
+        "Pyxel",
+        "Quake",
+        "Quake II",
+        "RPG Maker 2000 - 2003",
+        "Root",
+        "SNK Neo Geo",
+        "SNK Neo Geo CD",
+        "SNK Neo Geo Pocket - Color",
+        "SVI - ColecoVision - SG1000",
+        "ScummVM",
+        "Sega 32X",
+        "Sega Atomiswave Naomi",
+        "Sega Dreamcast",
+        "Sega Game Gear",
+        "Sega Master System",
+        "Sega Mega CD - Sega CD",
+        "Sega Mega Drive - Genesis",
+        "Sega Pico",
+        "Sega SG-1000",
+        "Sega Saturn",
+        "Sharp X1",
+        "Sharp X68000",
+        "Sinclair ZX 81",
+        "Sinclair ZX Spectrum",
+        "Sony PlayStation",
+        "Sony PlayStation Portable",
+        "Super Mario War",
+        "TIC-80",
+        "Task",
+        "Texas Instruments TI-83",
+        "The 3DO Company - 3DO",
+        "Theme",
+        "Thomson MO-TO",
+        "Uzebox",
+        "VeMUlator",
+        "Vircon32",
+        "WASM-4",
+        "Watara Supervision",
+        "Wolfenstein 3D",
+        "Zelda Classic"
+      ]
+    },
+    {
+      "path": "/run/muos/storage/info/override",
+      "isDir": true,
+      "mode": "drwxr-xr-x",
+      "size": 32768
+    },
+    {
+      "path": "/run/muos/storage/info/name",
+      "isDir": true,
+      "mode": "drwxr-xr-x",
+      "size": 32768,
+      "entries": [
+        "folder.json",
+        "global.json",
+        "tag.txt"
+      ]
+    },
+    {
+      "path": "/run/muos/storage/application/Pocketstream",
+      "isDir": true,
+      "mode": "drwxr-xr-x",
+      "size": 32768,
+      "entries": [
+        "font.ttf",
+        "glyph",
+        "model.go",
+        "mux_lang",
+        "mux_launch.ini",
+        "mux_launch.sh",
+        "pocketstream-app-arm64",
+        "pocketstream_service.go",
+        "userData.json"
+      ]
+    },
+    {
+      "path": "/run/muos/storage/application/Pocketstream/mux_launch.sh",
+      "isDir": false,
+      "mode": "-rwxr-xr-x",
+      "size": 565,
+      "content": "#!/bin/sh\n# HELP: Pocketstream\n# ICON: pocketstream\n# GRID: Pocketstream\n\n. /opt/muos/script/var/func.sh\n\necho app \u003e/tmp/act_go\n\nGOV_GO=\"/tmp/gov_go\"\n[ -e \"$GOV_GO\" ] \u0026\u0026 cat \"$GOV_GO\" \u003e\"$(GET_VAR \"device\" \"cpu/governor\")\"\n\nSETUP_SDL_ENVIRONMENT\n\nHOME=\"$(GET_VAR \"device\" \"board/home\")\"\nexport HOME\n\nSET_VAR \"system\" \"foreground_process\" \"pocketstream\"\n\nPOCKETSTREAM_DIR=\"$(GET_VAR \"device\" \"storage/rom/mount\")/MUOS/application/Pocketstream\"\ncd \"$POCKETSTREAM_DIR\" || exit\n\n./pocketstream-app-arm64\n\nunset SDL_ASSERT SDL_HQ_SCALER SDL_ROTATION SDL_BLITTER_DISABLED\n"
+    }
+  ],
+  "esSystems": null,
+  "romRoots": [
+    {
+      "path": "/mnt/mmc/ROMS",
+      "folders": null
+    },
+    {
+      "path": "/mnt/sdcard/ROMS",
+      "folders": [
+        {
+          "name": "Atari - 2600",
+          "files": 770,
+          "extensions": {
+            ".bin": 765,
+            ".sta": 5
+          }
+        },
+        {
+          "name": "Commodore - Amiga",
+          "files": 216,
+          "extensions": {
+            ".jpg": 1,
+            ".mp4": 1,
+            ".png": 1,
+            ".rar": 1,
+            ".sqlite": 1,
+            ".xml": 1,
+            ".zip": 210
+          }
+        },
+        {
+          "name": "Dos",
+          "files": 2,
+          "extensions": {
+            ".zip": 2
+          }
+        },
+        {
+          "name": "MAME",
+          "files": 3,
+          "extensions": {
+            ".zip": 3
+          }
+        },
+        {
+          "name": "Nintendo - GBA",
+          "files": 58,
+          "extensions": {
+            ".gba": 58
+          }
+        },
+        {
+          "name": "Nintendo - N64",
+          "files": 213,
+          "extensions": {
+            "": 1,
+            ".v64": 211,
+            ".z64": 1
+          }
+        },
+        {
+          "name": "Nintendo - NES",
+          "files": 6,
+          "extensions": {
+            ".nes": 6
+          }
+        },
+        {
+          "name": "Ports",
+          "files": 7,
+          "extensions": {
+            ".sh": 7
+          }
+        },
+        {
+          "name": "Sega - Dreamcast",
+          "files": 2,
+          "extensions": {
+            ".cdi": 2
+          }
+        },
+        {
+          "name": "Sega - Genesis",
+          "files": 95,
+          "extensions": {
+            ".filepart": 2,
+            ".md": 93
+          }
+        },
+        {
+          "name": "Sony - PS1",
+          "files": 2,
+          "extensions": {
+            ".bin": 2
+          }
+        },
+        {
+          "name": "Sony - PSP",
+          "files": 91,
+          "extensions": {
+            ".cso": 80,
+            ".db": 1,
+            ".docx": 1,
+            ".filepart": 2,
+            ".iso": 2,
+            ".jpg": 1,
+            ".pbp": 1,
+            ".txt": 3
+          }
+        },
+        {
+          "name": "TIC80",
+          "files": 467,
+          "extensions": {
+            ".gif": 231,
+            ".jpg": 1,
+            ".sqlite": 1,
+            ".tic": 231,
+            ".torrent": 1,
+            ".xml": 2
+          }
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

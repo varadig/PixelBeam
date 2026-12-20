@@ -1,0 +1,23 @@
+# Dokumentáció és promptok (helyi)
+docs/
+
+# Build kimenet
+dist/
+*.exe
+*.zip
+
+# Futásidejű adatok
+data/
+*.log
+*.part
+
+# Go
+*.test
+*.out
+coverage.*
+
+# Szerkesztők / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
