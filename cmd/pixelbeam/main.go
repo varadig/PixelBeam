@@ -20,7 +20,7 @@ type flags struct {
 	serve                                      bool
 	httpPort, discoveryPort                    int
 	screenshot                                 string
-	inputTest                                  bool
+	inputTest, fullscreen                      bool
 	peer, get, pin, gameID                     string
 	detect, scan, json                         bool
 	os, device, facts, platform, roms, dataDir string
@@ -44,6 +44,7 @@ func main() {
 	flag.StringVar(&f.get, "get", "", "download: --get <IP[:port]> [game id]; lists the games without an id")
 	flag.StringVar(&f.pin, "pin", "", "PIN of the other device")
 	flag.StringVar(&f.screenshot, "screenshot", "", "simulator: save the screen to a PNG after 3 s and quit")
+	flag.BoolVar(&f.fullscreen, "fullscreen", false, "windowed interface: start full screen")
 	flag.BoolVar(&f.inputTest, "input-test", false, "print the raw input events for 30 s")
 	flag.Parse()
 	f.gameID = flag.Arg(0)

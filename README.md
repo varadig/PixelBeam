@@ -2,9 +2,9 @@
 
 # PixelBeam
 
-Share ROMs between retro handhelds over your local network.
+Share ROMs between retro handhelds and PCs over your local network.
 
-Tested on a GamePi20 (RetroPie 4.8.12) and an Anbernic (muOS 2606.0).
+Tested on a GamePi20 (RetroPie 4.8.12) and an Anbernic (muOS 2606.0). The x86/x64 and 64-bit RetroPie packages are not yet tested on real installations.
 
 ## Install
 
@@ -21,6 +21,20 @@ git clone https://github.com/varadig/PixelBeam.git ~/RetroPie-Setup/ext/pixelbea
 ```
 
 Then install it from RetroPie Setup → Manage packages → optional packages → pixelbeam, and restart EmulationStation. Updates and removal are in the same menu.
+
+The same menu works on 64-bit Raspberry Pi and on x86/x64 PCs running RetroPie.
+
+### Windows
+
+Unpack `pixelbeam-<version>-windows-amd64.zip` (or `-386` for 32-bit) and run `pixelbeam.exe`. Allow it on private networks when the firewall asks. ROMs are taken from `C:\RetroBat\roms`, else `%USERPROFILE%\roms`; to use another folder, set `romRoots` in `%APPDATA%\pixelbeam\config.json`.
+
+### Linux PC
+
+Unpack `pixelbeam-<version>-linux-amd64.tar.gz` (or `-386`) and run `./pixelbeam`. ROMs are taken from `~/roms` or `/roms`; other folders go in `romRoots` in `~/.config/pixelbeam/config.json`.
+
+### Batocera (x86/x64)
+
+Copy `pixelbeam-<version>-batocera-amd64.tar.gz` to the machine, then over SSH: `tar -xzf` it and run `sh install.sh` in the unpacked folder. Refresh the game list; it appears under Ports.
 
 ### Over SSH
 
@@ -44,6 +58,8 @@ From source, on Windows: `scripts\deploy.ps1 -GamePiIP <IP> -AnbernicIP <IP>` (u
 ## Buttons
 
 A: select · B: back · X: transfer queue · Y: filter · L/R: page · Start: menu · Select+Start: quit
+
+In a window: arrows, Enter/Z = A, Esc/X = B, A = X, S = Y, PageUp/PageDown = L/R, Tab/F1 = Start, Shift = Select, F11 = full screen. Gamepads work too (bottom button = A).
 
 The interface is available in English and Hungarian (menu → Language).
 

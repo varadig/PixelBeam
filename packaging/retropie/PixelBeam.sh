@@ -7,4 +7,4 @@ mkdir -p "$HOME/.config/pixelbeam"
 # RetroPie-Setup keeps this script next to the binary; install.sh does not.
 BIN="$(dirname "$(readlink -f "$0")")/pixelbeam"
 [ -x "$BIN" ] || BIN=/opt/pixelbeam/pixelbeam
-"$BIN" >"$HOME/.config/pixelbeam/pixelbeam.log" 2>&1
+"$BIN" --fullscreen >"$HOME/.config/pixelbeam/pixelbeam.log" 2>&1

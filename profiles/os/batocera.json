@@ -1,0 +1,17 @@
+{
+  "id": "batocera",
+  "name": "Batocera",
+  "match": {
+    "all": [{"pathExists": "/userdata/system/batocera.conf"}]
+  },
+  "paths": {
+    "romRoots": ["/userdata/roms"],
+    "bios": "/userdata/bios",
+    "saves": "/userdata/saves",
+    "states": "/userdata/saves",
+    "dataDir": "/userdata/system/pixelbeam"
+  },
+  "systemSource": {"type": "folders"},
+  "systemFolders": {"md": ["megadrive", "genesis"], "arcade": ["arcade", "fbneo", "mame"], "ngp": ["ngp", "ngpc"]},
+  "createMissingFolders": true
+}

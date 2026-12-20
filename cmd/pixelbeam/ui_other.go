@@ -1,4 +1,4 @@
-//go:build !sim && !linux
+//go:build !sim && !linux && !windows
 
 package main
 

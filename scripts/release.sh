@@ -18,15 +18,35 @@ pack() {
     tar -czf "$OUT/pixelbeam-$V-$1.tar.gz" --mode=755 -C "$OUT" "pixelbeam-$V-$1"
 }
 
-build retropie-armv6 arm 6
-d="$OUT/pixelbeam-$V-retropie-armv6"
-text packaging/retropie/PixelBeam.sh "$d/launch.sh"
-text packaging/retropie/install.sh "$d/install.sh"
-text packaging/retropie/gamelist.py "$d/gamelist.py"
-cp packaging/art/cover.png "$d/"
-pack retropie-armv6
-# RetroPie-Setup downloads the latest release by a name without a version.
-cp "$d.tar.gz" "$OUT/pixelbeam-retropie-armv6.tar.gz"
+for t in "armv6 arm 6" "arm64 arm64" "amd64 amd64" "386 386"; do
+    set -- $t
+    build "retropie-$1" "$2" "$3"
+    d="$OUT/pixelbeam-$V-retropie-$1"
+    text packaging/retropie/PixelBeam.sh "$d/launch.sh"
+    text packaging/retropie/install.sh "$d/install.sh"
+    text packaging/retropie/gamelist.py "$d/gamelist.py"
+    cp packaging/art/cover.png "$d/"
+    pack "retropie-$1"
+    # RetroPie-Setup downloads the latest release by a name without a version.
+    cp "$d.tar.gz" "$OUT/pixelbeam-retropie-$1.tar.gz"
+done
+
+for a in amd64 386; do
+    build "linux-$a" "$a"
+    pack "linux-$a"
+
+    build "batocera-$a" "$a"
+    d="$OUT/pixelbeam-$V-batocera-$a"
+    text packaging/batocera/PixelBeam.sh "$d/launch.sh"
+    text packaging/batocera/install.sh "$d/install.sh"
+    pack "batocera-$a"
+
+    app="$OUT/windows-$a/PixelBeam"
+    mkdir -p "$app"
+    GOOS=windows GOARCH=$a CGO_ENABLED=0 "$GO" build -trimpath \
+        -ldflags="-s -w -X main.version=$V" -o "$app/pixelbeam.exe" ./cmd/pixelbeam
+    "$GO" run ./tools/muxapp "$app" "$OUT/pixelbeam-$V-windows-$a.zip"
+done
 
 build muos-arm64 arm64 ""
 d="$OUT/pixelbeam-$V-muos-arm64"
@@ -44,4 +64,4 @@ cp "$d/glyph.png" "$app/glyph/pixelbeam.png"
 cp "$d/box.png" "$d/grid.png" "$app/art/"
 "$GO" run ./tools/muxapp "$app" "$OUT/pixelbeam-$V-muos-arm64.muxapp"
 
-(cd "$OUT" && sha256sum ./*.tar.gz ./*.muxapp >SHA256SUMS)
+(cd "$OUT" && sha256sum ./*.tar.gz ./*.muxapp ./*.zip >SHA256SUMS)

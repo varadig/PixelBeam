@@ -1,0 +1,16 @@
+{
+  "id": "windows",
+  "name": "Windows",
+  "match": {
+    "all": [{"pathExists": "C:/Windows/System32"}]
+  },
+  "paths": {
+    "romRoots": ["C:/RetroBat/roms", "~/roms"],
+    "saves": "{romDir}",
+    "states": "{romDir}",
+    "dataDir": "~/AppData/Roaming/pixelbeam"
+  },
+  "systemSource": {"type": "folders"},
+  "systemFolders": {"md": ["megadrive", "genesis"], "arcade": ["arcade", "fbneo", "mame"], "ngp": ["ngp", "ngpc"]},
+  "createMissingFolders": true
+}

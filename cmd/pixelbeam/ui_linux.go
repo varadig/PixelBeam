@@ -26,7 +26,7 @@ const (
 
 func prepareUI(*flags) error { return nil }
 
-func runUI(p *platform.Platform, f flags) error {
+func runFramebuffer(p *platform.Platform, f flags) error {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM, syscall.SIGHUP)
 	defer stop()
 

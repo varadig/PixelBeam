@@ -3,7 +3,7 @@
   "name": "RetroPie",
   "match": {
     "all": [{"pathExists": "/opt/retropie"}],
-    "any": [{"osRelease": {"ID": "raspbian|debian"}}]
+    "any": [{"osRelease": {"ID": "raspbian|debian|ubuntu|linuxmint|pop"}}]
   },
   "paths": {
     "romRoots": ["~/RetroPie/roms"],

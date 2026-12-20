@@ -4,10 +4,16 @@ rp_module_id="pixelbeam"
 rp_module_desc="PixelBeam - share ROMs between handhelds over Wi-Fi"
 rp_module_help="Start it from the Ports menu."
 rp_module_section="opt"
-rp_module_flags="!all arm !aarch64"
+rp_module_flags=""
 
 function __binary_url_pixelbeam() {
-    echo "https://github.com/varadig/PixelBeam/releases/latest/download/pixelbeam-retropie-armv6.tar.gz"
+    local arch="armv6"
+    case "$(dpkg --print-architecture)" in
+        arm64) arch="arm64" ;;
+        amd64) arch="amd64" ;;
+        i386) arch="386" ;;
+    esac
+    echo "https://github.com/varadig/PixelBeam/releases/latest/download/pixelbeam-retropie-$arch.tar.gz"
 }
 
 function install_bin_pixelbeam() {
