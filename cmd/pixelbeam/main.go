@@ -8,8 +8,10 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"strconv"
 	"time"
 
+	"pixelbeam/internal/bt"
 	"pixelbeam/internal/config"
 	"pixelbeam/internal/detect"
 	"pixelbeam/internal/platform"
@@ -21,7 +23,7 @@ type flags struct {
 	httpPort, discoveryPort                    int
 	screenshot                                 string
 	inputTest, fullscreen                      bool
-	peer, get, pin, gameID                     string
+	peer, get, pin, gameID, bluetooth          string
 	detect, scan, json                         bool
 	os, device, facts, platform, roms, dataDir string
 }
@@ -46,6 +48,7 @@ func main() {
 	flag.StringVar(&f.screenshot, "screenshot", "", "simulator: save the screen to a PNG after 3 s and quit")
 	flag.BoolVar(&f.fullscreen, "fullscreen", false, "windowed interface: start full screen")
 	flag.BoolVar(&f.inputTest, "input-test", false, "print the raw input events for 30 s")
+	flag.StringVar(&f.bluetooth, "bluetooth", "", `internal, needs root: "on", or the settings to restore`)
 	flag.Parse()
 	f.gameID = flag.Arg(0)
 
@@ -56,6 +59,9 @@ func main() {
 }
 
 func run(f flags, w io.Writer) error {
+	if f.bluetooth != "" {
+		return bluetooth(w, f.bluetooth)
+	}
 	if f.inputTest {
 		return detect.InputTest(w, 30*time.Second)
 	}
@@ -92,6 +98,21 @@ func run(f flags, w io.Writer) error {
 		return serve(w, p, f)
 	}
 	return nil
+}
+
+func bluetooth(w io.Writer, arg string) error {
+	if arg == "on" {
+		before, err := bt.Enable()
+		if err == nil {
+			fmt.Fprintln(w, before)
+		}
+		return err
+	}
+	before, err := strconv.ParseUint(arg, 10, 32)
+	if err != nil {
+		return err
+	}
+	return bt.Restore(uint32(before))
 }
 
 func loadFacts(file string) (*detect.Facts, error) {

@@ -23,8 +23,39 @@ const pageRows = bodyH / rowH
 // ---- peers
 
 type peersScreen struct {
-	list   list
-	lastIP string
+	list      list
+	lastIP    string
+	searching bool // Bluetooth
+}
+
+// actions are the rows below the devices.
+func (a *App) actions() []string {
+	if a.backend.HasBluetooth() {
+		return []string{"btSearch", "addIP"}
+	}
+	return []string{"addIP"}
+}
+
+func (s *peersScreen) searchBluetooth(a *App) {
+	if s.searching {
+		return
+	}
+	s.searching = true
+	a.run(func() func() {
+		n, err := a.backend.SearchBluetooth(a.ctx)
+		return func() {
+			s.searching = false
+			switch {
+			case err != nil:
+				a.push(&errorScreen{err.Error()})
+			case n == 0:
+				a.notify(a.tr("btNone"))
+			default:
+				// A device already listed over the network does not change the list.
+				a.notify(fmt.Sprintf("%s: %d", a.tr("btFound"), n))
+			}
+		}
+	})
 }
 
 func (s *peersScreen) header(a *App) string { return "PixelBeam" }
@@ -33,13 +64,18 @@ func (s *peersScreen) footer(a *App) string { return a.hints("hSelect", "hQueue"
 
 func (s *peersScreen) press(a *App, b input.Button) {
 	peers := a.backend.PeerList()
-	s.list.press(b, len(peers)+1, pageRows, a.now)
+	actions := a.actions()
+	s.list.press(b, len(peers)+len(actions), pageRows, a.now)
 	if b != input.A {
 		return
 	}
 	if s.list.sel < len(peers) {
 		p := peers[s.list.sel]
 		a.push(&directionScreen{peer: p})
+		return
+	}
+	if actions[s.list.sel-len(peers)] == "btSearch" {
+		s.searchBluetooth(a)
 		return
 	}
 	a.addByIP(s.lastIP, func(v string) { s.lastIP = v })
@@ -64,7 +100,8 @@ func (a *App) addByIP(value string, keep func(string)) {
 
 func (s *peersScreen) draw(a *App, c gfx.Canvas, now time.Time) bool {
 	peers := a.backend.PeerList()
-	n := len(peers) + 1
+	actions := a.actions()
+	n := len(peers) + len(actions)
 	y := bodyTop
 	searching := len(peers) == 0
 	if searching {
@@ -78,16 +115,20 @@ func (s *peersScreen) draw(a *App, c gfx.Canvas, now time.Time) bool {
 		y += 6
 	}
 	scrolls := s.list.draw(c, y, bodyTop+a.body-y, n, func(i int) row {
-		if i == len(peers) {
-			return row{text: a.tr("addIP")}
+		if i >= len(peers) {
+			key := actions[i-len(peers)]
+			if key == "btSearch" && s.searching {
+				key = "btSearching"
+			}
+			return row{text: a.tr(key)}
 		}
 		p := peers[i]
 		return row{
 			icon: gfx.Device, iconColor: gfx.Accent, text: p.Name,
-			right: fmt.Sprintf("%s · %s · %d %s", p.OS, p.Device, p.Games, a.tr("games")),
+			right: fmt.Sprintf("%s · %d %s", via(p), p.Games, a.tr("games")),
 		}
 	}, now)
-	return scrolls || searching
+	return scrolls || searching || s.searching
 }
 
 // ---- direction
@@ -97,7 +138,14 @@ type directionScreen struct {
 	peer discovery.Peer
 }
 
-func (s *directionScreen) header(a *App) string { return s.peer.Name }
+func (s *directionScreen) header(a *App) string { return s.peer.Name + " · " + via(s.peer) }
+
+func via(p discovery.Peer) string {
+	if p.Bluetooth() {
+		return "Bluetooth"
+	}
+	return "Wi-Fi"
+}
 
 func (s *directionScreen) footer(a *App) string { return a.hints("hSelect", "hBack", "hQueue") }
 
@@ -539,10 +587,14 @@ type menuScreen struct{ list list }
 var menuItems = []string{"name", "pinMode", "offers", "verify", "language", "rescan", "addIP", "info", "quit"}
 
 func (a *App) menu() []string {
-	if a.OpenFolder == nil || len(a.backend.Info().RomRoots) == 0 {
-		return menuItems
+	items := slices.Clone(menuItems)
+	if a.backend.HasBluetooth() {
+		items = slices.Insert(items, slices.Index(items, "rescan"), "bluetooth")
 	}
-	return append([]string{"openFolder"}, menuItems...)
+	if a.OpenFolder != nil && len(a.backend.Info().RomRoots) > 0 {
+		items = slices.Insert(items, 0, "openFolder")
+	}
+	return items
 }
 
 func (a *App) openFolder(dir string) {
@@ -597,6 +649,10 @@ func (s *menuScreen) press(a *App, b input.Button) {
 				c.Lang = "hu"
 			}
 		})
+	case "bluetooth":
+		if err := a.backend.SetBluetooth(!a.backend.Config().Bluetooth); err != nil {
+			a.push(&errorScreen{err.Error()})
+		}
 	case "rescan":
 		a.run(func() func() {
 			a.backend.Rescan()
@@ -634,6 +690,8 @@ func (s *menuScreen) draw(a *App, c gfx.Canvas, now time.Time) bool {
 			r.right = a.tr("offers_" + cfg.AcceptOffers)
 		case "verify":
 			r.right = onOff(cfg.Verify)
+		case "bluetooth":
+			r.right = onOff(cfg.Bluetooth)
 		case "language":
 			r.right = cfg.Lang
 		}

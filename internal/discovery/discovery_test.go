@@ -87,3 +87,14 @@ func TestAddressIsSticky(t *testing.T) {
 		t.Fatal("stuck on", got)
 	}
 }
+
+func TestBluetoothIsListedSeparately(t *testing.T) {
+	r := NewRegistry("self", nil)
+	b := Beacon{ID: "other", Name: "Other", Port: 47801}
+	r.put(Peer{Beacon: b, IP: "001122334455.bt", Manual: true})
+	r.put(Peer{Beacon: b, IP: "192.168.1.2"})
+	list := r.List()
+	if len(list) != 2 || list[0].Bluetooth() || !list[1].Bluetooth() {
+		t.Fatalf("%+v", list)
+	}
+}

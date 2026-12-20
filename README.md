@@ -2,7 +2,7 @@
 
 # PixelBeam
 
-Share ROMs between retro handhelds and PCs over your local network.
+Share ROMs between retro handhelds and PCs over your local network. Without a network, the handhelds can also [share over Bluetooth](#without-a-network-bluetooth), which is much slower and best for small ROMs.
 
 Tested on a GamePi20 (RetroPie 4.8.12) and an Anbernic (muOS 2606.0). The x86/x64 and 64-bit RetroPie packages are not yet tested on real installations.
 
@@ -54,6 +54,14 @@ For RetroPie, do the same with the `pi` user and the `retropie-armv6` package, t
 Start it from: RetroPie → Ports → PixelBeam; muOS → Applications → PixelBeam.
 
 From source, on Windows: `scripts\deploy.ps1 -GamePiIP <IP> -AnbernicIP <IP>` (uninstall: `-Remove`).
+
+## Without a network (Bluetooth)
+
+**Bluetooth is much slower than Wi-Fi, so use it for small ROMs.** About 75 KB/s was measured between a GamePi20 and an Anbernic: a few MB take about a minute, a 700 MB disc image about 2.5 hours. Releases up to 0.2.2 do not include it.
+
+Linux only (handhelds and Linux PCs, not Windows). Keep the two devices close, start PixelBeam on both, turn on menu → Bluetooth on one and choose "Search with Bluetooth…" on the other. A Linux PC is not listed in the search, so start it from the PC. A device reachable both ways is listed twice, as Wi-Fi and as Bluetooth; pick the one to copy over. No pairing is needed; copying works as over the network.
+
+While Bluetooth is on, anyone nearby running PixelBeam can see your games; turn PIN mode on if that matters. It is off by default.
 
 ## Buttons
 

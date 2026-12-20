@@ -3,9 +3,14 @@ package ui
 // Each entry is {Hungarian, English}; English unless the config says "hu".
 var texts = map[string][2]string{
 	"searching":   {"Keresés", "Searching"},
-	"noNetwork":   {"Nincs hálózat – kapcsold be a Wi-Fi-t a rendszer menüjében.", "No network – turn Wi-Fi on in the system menu."},
+	"noNetwork":   {"Nincs hálózat – kapcsold be a Wi-Fi-t, vagy keress Bluetooth-on.", "No network – turn Wi-Fi on, or search with Bluetooth."},
 	"myIP":        {"Saját IP", "My IP"},
 	"addIP":       {"Kézi IP-cím…", "Add by IP address…"},
+	"bluetooth":   {"Bluetooth", "Bluetooth"},
+	"btSearch":    {"Keresés Bluetooth-on…", "Search with Bluetooth…"},
+	"btSearching": {"Bluetooth keresés folyamatban…", "Searching with Bluetooth…"},
+	"btNone":      {"Nincs találat", "No device found"},
+	"btFound":     {"Bluetooth-on talált eszköz", "Found with Bluetooth"},
 	"peers":       {"Eszközök", "Devices"},
 	"games":       {"játék", "games"},
 	"systems":     {"Rendszerek", "Systems"},

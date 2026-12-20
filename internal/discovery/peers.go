@@ -15,6 +15,8 @@ import (
 	"sync"
 	"time"
 	"unicode/utf8"
+
+	"pixelbeam/internal/bt"
 )
 
 const (
@@ -74,6 +76,17 @@ type Peer struct {
 	ipSeen time.Time
 }
 
+// Bluetooth reports whether the peer is reached over Bluetooth. The same device
+// may be listed over the network too.
+func (p Peer) Bluetooth() bool { return bt.Is(p.IP) }
+
+func (p Peer) key() string {
+	if p.Bluetooth() {
+		return p.ID + " bt"
+	}
+	return p.ID
+}
+
 func (p Peer) URL() string { return "http://" + net.JoinHostPort(p.IP, strconv.Itoa(p.Port)) }
 
 // Registry is the list of peers. Changed receives a value after any change.
@@ -111,7 +124,7 @@ func (r *Registry) Handle(data []byte, ip string) {
 func (r *Registry) put(p Peer) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
-	old, known := r.peers[p.ID]
+	old, known := r.peers[p.key()]
 	p.Manual = p.Manual || old.Manual
 	p.seen = r.now()
 	p.ipSeen = p.seen
@@ -120,7 +133,7 @@ func (r *Registry) put(p Peer) {
 	if known && p.IP != old.IP && p.seen.Sub(old.ipSeen) < 2*Interval {
 		p.IP, p.ipSeen = old.IP, old.ipSeen
 	}
-	r.peers[p.ID] = p
+	r.peers[p.key()] = p
 	old.seen, old.ipSeen = p.seen, p.ipSeen
 	if !known || old != p {
 		r.notify()
@@ -130,9 +143,9 @@ func (r *Registry) put(p Peer) {
 func (r *Registry) Expire() {
 	r.mu.Lock()
 	defer r.mu.Unlock()
-	for id, p := range r.peers {
+	for key, p := range r.peers {
 		if !p.Manual && r.now().Sub(p.seen) >= Expiry {
-			delete(r.peers, id)
+			delete(r.peers, key)
 			r.notify()
 		}
 	}
@@ -146,6 +159,13 @@ func (r *Registry) List() []Peer {
 		out = append(out, p)
 	}
 	slices.SortFunc(out, func(a, b Peer) int {
+		// The network entries first, then the Bluetooth ones.
+		if a.Bluetooth() != b.Bluetooth() {
+			if a.Bluetooth() {
+				return 1
+			}
+			return -1
+		}
 		return cmp.Or(strings.Compare(a.Name, b.Name), strings.Compare(a.ID, b.ID))
 	})
 	return out
@@ -162,7 +182,11 @@ func (r *Registry) AddManual(ctx context.Context, addr string, defaultPort int) 
 		return Peer{}, fmt.Errorf("bad port in %q", addr)
 	}
 	p := Peer{Beacon: Beacon{App: app, V: proto, Port: port}, IP: host, Manual: true}
-	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
+	timeout := 5 * time.Second
+	if bt.Is(host) {
+		timeout = bt.DialTimeout + 5*time.Second
+	}
+	ctx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, p.URL()+"/api/info", nil)
 	if err != nil {

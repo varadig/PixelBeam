@@ -23,6 +23,9 @@ type Backend interface {
 	RemoteGames(ctx context.Context, src transfer.Source) ([]library.Game, error)
 	Local() []library.Game
 	Rescan()
+	HasBluetooth() bool
+	SearchBluetooth(ctx context.Context) (int, error)
+	SetBluetooth(on bool) error
 	Enqueue(src transfer.Source, g library.Game)
 	Items() []transfer.Item
 	Send(ctx context.Context, peer discovery.Peer, pin string, ids []string) (int, error)

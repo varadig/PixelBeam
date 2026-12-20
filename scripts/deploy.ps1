@@ -1,14 +1,17 @@
 ﻿# Installs PixelBeam on the handhelds (Ports menu on RetroPie, Applications on muOS), or removes it.
 # Settings and downloaded games stay when removing.
 param(
-    [string]$GamePiIP = '192.168.68.118',
-    [string]$AnbernicIP = '192.168.68.121',
+    [string]$GamePiIP, # default: gamepi20.local, else its last known address
+    [string]$AnbernicIP, # default: muos.local, likewise
     [ValidateSet('all', 'gamepi', 'anbernic')][string]$Only = 'all',
     [switch]$Remove,
     [switch]$SkipBuild
 )
 $ErrorActionPreference = 'Stop'
 Set-Location (Split-Path $PSScriptRoot -Parent)
+. (Join-Path $PSScriptRoot 'find-host.ps1')
+if (-not $GamePiIP) { $GamePiIP = Find-DeviceHost 'gamepi20.local' '192.168.68.118' }
+if (-not $AnbernicIP) { $AnbernicIP = Find-DeviceHost 'muos.local' '192.168.68.121' }
 
 $muosDir = '/mnt/mmc/MUOS/application/PixelBeam'
 $muosArt = '/mnt/mmc/MUOS/info/catalogue/Application'

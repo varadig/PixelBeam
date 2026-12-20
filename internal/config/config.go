@@ -19,6 +19,8 @@ type Config struct {
 	SystemOverrides map[string]string `json:"systemOverrides"`
 	RequirePin      bool              `json:"requirePin"`
 	Verify          bool              `json:"verify"`
+	Bluetooth       bool              `json:"bluetooth"`
+	BluetoothPeers  []string          `json:"bluetoothPeers"` // found earlier
 	AcceptOffers    string            `json:"acceptOffers"` // ask, always, never
 	Rotation        int               `json:"rotation"`
 	Keymap          string            `json:"keymap"`

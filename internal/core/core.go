@@ -20,6 +20,7 @@ import (
 	"sync"
 	"time"
 
+	"pixelbeam/internal/bt"
 	"pixelbeam/internal/config"
 	"pixelbeam/internal/discovery"
 	"pixelbeam/internal/disk"
@@ -30,6 +31,8 @@ import (
 )
 
 var ErrPIN = errors.New("the other device asks for a PIN")
+
+type Config = config.Config
 
 type Options struct {
 	Version       string
@@ -52,6 +55,11 @@ type Core struct {
 	server *server.Server
 	ln     net.Listener
 	rescan sync.Mutex
+	http   *http.Server // set by Start
+
+	btLock     sync.Mutex
+	btListener net.Listener
+	btBefore   uint32
 
 	mu      sync.Mutex
 	trusted map[string]bool // senders accepted since the start
@@ -76,6 +84,7 @@ func New(p *platform.Platform, o Options) (*Core, error) {
 		return nil, err
 	}
 	c.Peers = discovery.NewRegistry(c.id, nil)
+	bt.Install()
 
 	info := server.Info{
 		ID: c.id, Name: c.Name(), Version: o.Version,
@@ -136,7 +145,18 @@ func (c *Core) Start(ctx context.Context) <-chan error {
 	failed := make(chan error, 2)
 
 	// No write timeout: a large disc image takes many minutes.
-	hs := &http.Server{Handler: c.server.Handler(), ReadHeaderTimeout: 10 * time.Second, IdleTimeout: time.Minute}
+	hs := &http.Server{Handler: c.server.Handler(), ReadHeaderTimeout: 10 * time.Second, IdleTimeout: time.Minute, Protocols: bt.Protocols()}
+	c.btLock.Lock()
+	c.http = hs
+	c.btLock.Unlock()
+	if c.Config().Bluetooth {
+		if err := c.startBluetooth(); err != nil {
+			c.mu.Lock()
+			c.Warnings = append(c.Warnings, err.Error())
+			c.Platform.Warnings = append(c.Platform.Warnings, err.Error())
+			c.mu.Unlock()
+		}
+	}
 	go func() {
 		if err := hs.Serve(c.ln); !errors.Is(err, http.ErrServerClosed) {
 			failed <- err
@@ -144,6 +164,7 @@ func (c *Core) Start(ctx context.Context) <-chan error {
 	}()
 	go func() {
 		<-ctx.Done()
+		c.stopBluetooth()
 		hs.Close()
 	}()
 	go func() {

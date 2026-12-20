@@ -87,6 +87,7 @@ func runFramebuffer(p *platform.Platform, f flags) error {
 	}
 	app.SetBackend(c)
 	failed := c.Start(ctx)
+	defer c.Close()
 	if f.peer != "" {
 		if _, err := c.AddPeer(ctx, f.peer); err != nil {
 			fmt.Fprintln(os.Stderr, "manual peer:", err)

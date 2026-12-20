@@ -31,6 +31,7 @@ func serve(w io.Writer, p *platform.Platform, f flags) error {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 	failed := c.Start(ctx)
+	defer c.Close()
 	if f.peer != "" {
 		if _, err := c.AddPeer(ctx, f.peer); err != nil {
 			fmt.Fprintln(w, "manual peer:", err)

@@ -1,12 +1,15 @@
 ﻿# Records the button codes (and on the Anbernic the facts again) over SSH into testdata\facts\.
 param(
-    [string]$GamePiIP = '192.168.68.118',
-    [string]$AnbernicIP = '192.168.68.121',
+    [string]$GamePiIP, # default: gamepi20.local, else its last known address
+    [string]$AnbernicIP, # default: muos.local, likewise
     [ValidateSet('all', 'gamepi', 'anbernic')][string]$Only = 'all',
     [switch]$SkipBuild
 )
 $ErrorActionPreference = 'Stop'
 Set-Location (Split-Path $PSScriptRoot -Parent)
+. (Join-Path $PSScriptRoot 'find-host.ps1')
+if (-not $GamePiIP) { $GamePiIP = Find-DeviceHost 'gamepi20.local' '192.168.68.118' }
+if (-not $AnbernicIP) { $AnbernicIP = Find-DeviceHost 'muos.local' '192.168.68.121' }
 
 if (-not $SkipBuild) { & (Join-Path $PSScriptRoot 'build-probe.ps1') }
 New-Item -ItemType Directory -Force testdata\facts | Out-Null
