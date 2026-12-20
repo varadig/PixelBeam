@@ -267,6 +267,38 @@ func (s *savesScreen) transfer(a *App, pick func() []saves.Set) {
 	}, nil)
 }
 
+func saveBar(c gfx.Canvas, y int, st core.SaveStatus) {
+	c.Fill(12, y, gfx.Width-24, 6, gfx.Selection)
+	c.Fill(12, y, int((gfx.Width-24)*st.Done/max(st.Total, 1)), 6, gfx.Accent)
+	c.Text(12, y+10, gfx.Width-24, 0, size(st.Done)+" / "+size(st.Total), gfx.Small, gfx.Foreground)
+}
+
+// saveStrip shows the copying above the footer on every other screen.
+func (a *App) saveStrip(c gfx.Canvas, st core.SaveStatus) {
+	y := gfx.Height - footerH - stripH
+	c.Fill(0, y, gfx.Width, stripH, gfx.Panel)
+	c.Fill(0, y, int(gfx.Width*st.Done/max(st.Total, 1)), 2, gfx.Accent)
+	text := fmt.Sprintf("%s %d%%  (%s)", a.tr("saving"), st.Done*100/max(st.Total, 1), size(st.Total))
+	c.Text(6, y+4, gfx.Width-12, 0, text, gfx.Small, gfx.Foreground)
+}
+
+// announceSaves tells the receiver how the saves sent to it have arrived.
+func (a *App) announceSaves() {
+	st := a.backend.SaveStatus()
+	if st.Offered == a.offered {
+		return
+	}
+	a.offered = st.Offered
+	switch res := st.Last; {
+	case len(res.Failed) > 0:
+		a.push(&errorScreen{fmt.Sprintf("%s (%d): %s", a.tr("saveFailed"), len(res.Failed), res.Failed[0])})
+	case res.Written == 0:
+		a.notify(a.tr("saveSame"))
+	default:
+		a.notify(fmt.Sprintf("%s: %d", a.tr("saveArrived"), res.Written))
+	}
+}
+
 // kinds tells what a set holds and when it was last written.
 func (a *App) kinds(x saves.Set) string {
 	var out []string

@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"pixelbeam/internal/config"
+	"pixelbeam/internal/core"
 	"pixelbeam/internal/discovery"
 	"pixelbeam/internal/library"
 	"pixelbeam/internal/platform"
@@ -33,6 +34,7 @@ type Backend interface {
 	Send(ctx context.Context, peer discovery.Peer, pin string, ids []string) (int, error)
 	Uploads() []server.Upload
 	LocalSaves() []saves.Set
+	SaveStatus() core.SaveStatus
 	RemoteSaves(ctx context.Context, src transfer.Source) ([]saves.Set, error)
 	FetchSaves(ctx context.Context, src transfer.Source, sets []saves.Set) (server.SaveResult, error)
 	SendSaves(ctx context.Context, peer discovery.Peer, pin string, sets []saves.Set) (server.SaveResult, error)
@@ -64,6 +66,7 @@ type App struct {
 	asks    chan ask
 	offers  chan offer
 	seen    map[string]bool // finished transfers already announced
+	offered int             // batches of sent saves already announced
 	body    int             // height available to the screen
 	hits    []hit           // clickable hints of the footer
 	held    holding
@@ -256,6 +259,7 @@ func (a *App) Update(held input.Held, now time.Time) bool {
 	if now.Sub(a.polled) >= 500*time.Millisecond {
 		a.polled, a.ips, a.dirty = now, a.backend.IPs(), true
 		a.announce()
+		a.announceSaves()
 	}
 	return !a.quit
 }
@@ -305,7 +309,11 @@ func (a *App) Draw(c gfx.Canvas, now time.Time) {
 	s := a.top()
 	j, rest, busy := current(a.jobs())
 	a.body = bodyH
-	if busy {
+	saving := a.backend.SaveStatus()
+	// The busy screen draws its own bar.
+	_, waiting := s.(*busyScreen)
+	showSaves := saving.Active && !waiting
+	if busy || showSaves {
 		a.body -= stripH
 	}
 	a.animating = s.draw(a, c, now)
@@ -323,7 +331,11 @@ func (a *App) Draw(c gfx.Canvas, now time.Time) {
 	room := gfx.Width - ipWidth - 18
 	c.Text(6, 3, room, 0, s.header(a), gfx.Bold, gfx.Accent)
 
-	if busy {
+	switch {
+	case showSaves:
+		a.saveStrip(c, saving)
+		a.animating = true
+	case busy:
 		a.strip(c, j, rest)
 		a.animating = true
 	}

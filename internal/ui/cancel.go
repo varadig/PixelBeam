@@ -58,6 +58,9 @@ func (s *busyScreen) press(a *App, b input.Button) {
 func (s *busyScreen) draw(a *App, c gfx.Canvas, now time.Time) bool {
 	dots := strings.Repeat(".", int(now.UnixMilli()/400%4))
 	paragraph(c, 12, 60, gfx.Width-24, s.text+dots, gfx.Regular)
+	if st := a.backend.SaveStatus(); st.Active && st.Total > 0 {
+		saveBar(c, 120, st)
+	}
 	return true
 }
 

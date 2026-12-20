@@ -67,6 +67,8 @@ type SystemInfo struct {
 type Server struct {
 	OnOffer OfferHandler // set before serving
 	OnSaves SaveHandler
+	// OnSaveSent counts the bytes of saves taken from us.
+	OnSaveSent func(n int)
 	Saves   func() *saves.Box
 
 	info  Info

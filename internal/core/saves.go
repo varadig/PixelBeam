@@ -29,6 +29,66 @@ const saveTime = 10 * time.Minute
 
 var errNoSaves = errors.New("the other device does not keep saves, or needs an update")
 
+// SaveStatus follows the copying of saves, in either direction.
+type SaveStatus struct {
+	Active      bool
+	Incoming    bool
+	Done, Total int64
+	// Offered counts the finished batches another device sent; Last is the
+	// result of the newest one.
+	Offered int
+	Last    server.SaveResult
+}
+
+func (c *Core) SaveStatus() SaveStatus {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	return c.status
+}
+
+// copying starts counting a batch; the returned function ends it.
+func (c *Core) copying(incoming bool, sets []saves.Set) func() {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if c.copies == 0 {
+		c.status.Done, c.status.Total = 0, 0
+	}
+	c.copies++
+	c.status.Active, c.status.Incoming = true, incoming
+	for _, s := range sets {
+		for _, f := range s.Files {
+			c.status.Total += f.Size
+		}
+	}
+	return func() {
+		c.mu.Lock()
+		defer c.mu.Unlock()
+		c.copies--
+		c.status.Active = c.copies > 0
+	}
+}
+
+func (c *Core) addSaveBytes(n int, incoming bool) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if c.status.Active && c.status.Incoming == incoming {
+		c.status.Done = min(c.status.Done+int64(n), c.status.Total)
+	}
+}
+
+func (c *Core) saveSent(n int) { c.addSaveBytes(n, false) }
+
+type countedBody struct {
+	io.ReadCloser
+	add func(int)
+}
+
+func (b countedBody) Read(p []byte) (int, error) {
+	n, err := b.ReadCloser.Read(p)
+	b.add(n)
+	return n, err
+}
+
 // SetSaveStore makes this a server's box: saves of any game, kept in dir. An
 // empty dir keeps none.
 func (c *Core) SetSaveStore(dir string) {
@@ -114,12 +174,17 @@ func (c *Core) RemoteSaves(ctx context.Context, src transfer.Source) ([]saves.Se
 	return slices.DeleteFunc(sets, func(s saves.Set) bool { return s.Name == "" || len(s.Files) == 0 }), nil
 }
 
-func put(ctx context.Context, b *saves.Box, src transfer.Source, sets []saves.Set) server.SaveResult {
+func (c *Core) put(ctx context.Context, b *saves.Box, src transfer.Source, sets []saves.Set) server.SaveResult {
 	var res server.SaveResult
+	defer c.copying(true, sets)()
 	for _, s := range sets {
 		changed, err := b.Put(s, func(f saves.File) (io.ReadCloser, error) {
 			q := url.Values{"device": {s.Device}, "system": {s.System}, "name": {s.Name}, "version": {s.Version}, "core": {f.Core}, "suffix": {f.Suffix}}
-			return get(ctx, src, "/api/savefile?"+q.Encode())
+			body, err := get(ctx, src, "/api/savefile?"+q.Encode())
+			if err != nil {
+				return nil, err
+			}
+			return countedBody{body, func(n int) { c.addSaveBytes(n, true) }}, nil
 		})
 		switch {
 		case err != nil:
@@ -143,7 +208,7 @@ func (c *Core) FetchSaves(ctx context.Context, src transfer.Source, sets []saves
 	defer cancel()
 	c.saving.Lock()
 	defer c.saving.Unlock()
-	return put(ctx, b, src, sets), nil
+	return c.put(ctx, b, src, sets), nil
 }
 
 // savesWithGames: a server keeps saves apart by device, not beside games.
@@ -173,7 +238,7 @@ func (c *Core) gameSaves(ctx context.Context, src transfer.Source, g library.Gam
 	if b.Has(g.System, name) {
 		return transfer.SavesKept
 	}
-	if res := put(ctx, b, src, sets[i:i+1]); len(res.Failed) > 0 {
+	if res := c.put(ctx, b, src, sets[i:i+1]); len(res.Failed) > 0 {
 		return res.Failed[0]
 	}
 	return transfer.SavesCopied
@@ -218,7 +283,11 @@ func (c *Core) onSaves(ctx context.Context, ip string, o server.SaveOffer) (serv
 	for i := range o.Sets {
 		o.Sets[i].Device = device
 	}
-	return put(ctx, b, src, o.Sets), nil
+	res := c.put(ctx, b, src, o.Sets)
+	c.mu.Lock()
+	c.status.Offered, c.status.Last = c.status.Offered+1, res
+	c.mu.Unlock()
+	return res, nil
 }
 
 // SendSaves offers our saves to a peer and waits until it has them.
@@ -226,6 +295,7 @@ func (c *Core) SendSaves(ctx context.Context, peer discovery.Peer, pin string, s
 	var out server.SaveResult
 	ctx, cancel := context.WithTimeout(ctx, answerTime+saveTime)
 	defer cancel()
+	defer c.copying(false, sets)()
 	port, _ := c.Ports()
 	body, err := json.Marshal(server.SaveOffer{ID: c.id, Name: c.Name(), Port: port, PIN: c.PIN(), Sets: sets})
 	if err != nil {

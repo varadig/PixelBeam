@@ -59,6 +59,9 @@ func (s *Server) handleSaveFile(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	w.Header().Set("Content-Type", "application/octet-stream")
+	if s.OnSaveSent != nil {
+		w = counter{w, func(n int) bool { s.OnSaveSent(n); return true }}
+	}
 	http.ServeFile(w, r, p)
 }
 

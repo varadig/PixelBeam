@@ -100,6 +100,12 @@ func TestSaves(t *testing.T) {
 	}
 	r.press(input.A)
 	s.until("sent", func() bool { _, ok := ub.top().(*savesScreen); return ok })
+	r.until("told", func() bool { return ua.offered == 1 && ua.toast != "" })
+	for _, c := range []*core.Core{a, b} {
+		if st := c.SaveStatus(); st.Active || st.Total == 0 || st.Done != st.Total {
+			t.Fatal("progress", st)
+		}
+	}
 	if got := read(t, mine, "snes", "Mario.state.auto"); got != "newer" {
 		t.Fatal(got)
 	}

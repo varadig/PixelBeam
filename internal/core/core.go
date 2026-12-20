@@ -75,6 +75,8 @@ type Core struct {
 	roots   []string // downloads go here
 	shares  []library.Share
 	store   *string // nil: saves stay with the games
+	status  SaveStatus
+	copies  int // batches of saves being copied
 	reports []library.ShareReport
 	pin     string
 	ctx     context.Context
@@ -108,6 +110,7 @@ func New(p *platform.Platform, o Options) (*Core, error) {
 	c.server = server.New(info, p.RomRoots, "", c.FreeBytes)
 	c.server.OnOffer = c.onOffer
 	c.server.OnSaves, c.server.Saves = c.onSaves, c.saveBox
+	c.server.OnSaveSent = c.saveSent
 	if cfg.RequirePin {
 		if err := c.newPIN(); err != nil {
 			return nil, err

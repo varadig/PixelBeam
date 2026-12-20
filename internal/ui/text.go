@@ -100,6 +100,7 @@ var texts = map[string][2]string{
 	"savesCopying":   {"Mentés és save state másolása…", "Copying saves and save states…"},
 	"savesCopied":    {"A mentés és a save state is átjött.", "Saves and save states copied too."},
 	"savesKept":      {"A meglévő mentésed megmaradt.", "Your existing save was kept."},
+	"saveArrived":    {"Megérkezett mentések", "Saves received"},
 	"savesFrom":      {"mentést küldene:", "wants to send saves:"},
 	"offering":       {"Felajánlva, várakozás", "Offered, waiting"},
 	"sending":        {"Küldés indul", "Sending"},
