@@ -63,6 +63,26 @@ Linux only (handhelds and Linux PCs, not Windows). Keep the two devices close, s
 
 While Bluetooth is on, anyone nearby running PixelBeam can see your games; turn PIN mode on if that matters. It is off by default.
 
+## Server (NAS, single-board computer, Linux box)
+
+`pixelbeam-server` shares ROM folders from a Linux machine without a screen; the handhelds and PCs list it like any other device. Packages: `pixelbeam-<version>-server-<arch>.tar.gz` for `armv5` (any 32-bit ARM: Banana Pi, Raspberry Pi, old NAS such as the D-Link DNS-323), `arm64`, `amd64` and `386`. It installs as a systemd, OpenRC or SysV service:
+
+```sh
+scp pixelbeam-<version>-server-armv5.tar.gz root@<IP>:/tmp/
+ssh root@<IP>
+cd /tmp && tar -xzf pixelbeam-<version>-server-armv5.tar.gz && sh pixelbeam-<version>-server-armv5/install.sh
+```
+
+The installer prints the address of the web interface (port 47802) and the password of `admin`. There you choose:
+
+- Shared folders: a ROM folder with a subfolder per system, or a single system's folder. If its name does not tell the system, pick it from the list. Folders of unknown systems are not shared.
+- Games sent to this server: the folder that receives what devices send. Off by default.
+- Name and PIN mode.
+
+Open ports 47800/udp, 47801/tcp and 47802/tcp if the machine has a firewall. A server on another subnet is not found by itself: add it on the device by IP address.
+
+The web interface is plain HTTP: keep it on your home network. Uninstall with `sh install.sh remove`. On Alt-F the service survives a reboot only if Alt-F's settings are stored on a disk.
+
 ## Buttons
 
 A: select · B: back · X: transfer queue · Y: filter · L/R: page · Start: menu · Select+Start: quit

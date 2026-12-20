@@ -1,0 +1,12 @@
+[Unit]
+Description=PixelBeam ROM sharing server
+After=network-online.target local-fs.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/pixelbeam-server
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

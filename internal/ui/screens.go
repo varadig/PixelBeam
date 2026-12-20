@@ -83,9 +83,9 @@ func (s *peersScreen) press(a *App, b input.Button) {
 
 func (a *App) addByIP(value string, keep func(string)) {
 	if value == "" && len(a.ips) > 0 {
-		value = a.ips[0][:strings.LastIndex(a.ips[0], ".")+1] + "1"
+		value = a.ips[0][:strings.LastIndex(a.ips[0], ".")+1]
 	}
-	a.push(newEditor(a.tr("ipTitle"), "0123456789.:", value, func(v string) {
+	a.push(newIPEditor(value, func(v string) {
 		keep(v)
 		a.run(func() func() {
 			_, err := a.backend.AddPeer(a.ctx, v)

@@ -5,6 +5,7 @@ import (
 	"image/png"
 	"os"
 	"path/filepath"
+	"slices"
 	"testing"
 	"time"
 
@@ -176,6 +177,12 @@ func TestWholeFlow(t *testing.T) {
 	d.save("info")
 	d.press(input.B, input.Up, input.A)
 	d.save("editor")
+	d.press(input.B, input.Start)
+	for app.top().(*menuScreen).list.sel != slices.Index(menuItems, "addIP") {
+		d.press(input.Down)
+	}
+	d.press(input.A)
+	d.save("ip")
 
 	var quit input.Held
 	quit[input.Start], quit[input.Select] = true, true

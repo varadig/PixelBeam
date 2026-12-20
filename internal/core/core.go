@@ -65,6 +65,9 @@ type Core struct {
 	trusted map[string]bool // senders accepted since the start
 	cfg     config.Config
 	local   []library.Game
+	roots   []string // downloads go here
+	shares  []library.Share
+	reports []library.ShareReport
 	pin     string
 	ctx     context.Context
 }
@@ -78,7 +81,7 @@ func New(p *platform.Platform, o Options) (*Core, error) {
 	if o.DiscoveryPort != 0 {
 		cfg.DiscoveryPort = o.DiscoveryPort
 	}
-	c := &Core{Platform: p, cfg: cfg, o: o, ctx: context.Background(), trusted: map[string]bool{}}
+	c := &Core{Platform: p, cfg: cfg, o: o, ctx: context.Background(), trusted: map[string]bool{}, roots: p.RomRoots}
 	var err error
 	if c.id, err = deviceID(p.DataDir); err != nil {
 		return nil, err
@@ -106,7 +109,7 @@ func New(p *platform.Platform, o Options) (*Core, error) {
 		Free: disk.Free,
 		Target: func(system string) (string, string, error) {
 			return transfer.Layout{
-				Roots: p.RomRoots, Folders: p.OS.SystemFolders, Overrides: c.Config().SystemOverrides,
+				Roots: c.romRoots(), Folders: p.OS.SystemFolders, Overrides: c.Config().SystemOverrides,
 				Local: c.Local(), MuOS: p.OS.ID == "muos",
 			}.Target(system)
 		},
@@ -205,11 +208,64 @@ func (c *Core) Rescan() {
 	c.rescan.Lock()
 	defer c.rescan.Unlock()
 	p := c.Platform
-	games, problems := library.Scan(p.RomRoots, library.Options{Folders: p.OS.SystemFolders, Extensions: p.Extensions})
+	o := library.Options{Folders: p.OS.SystemFolders, Extensions: p.Extensions}
+	c.mu.Lock()
+	roots, shares := c.roots, c.shares
+	c.mu.Unlock()
+	var games []library.Game
+	var problems []string
+	var reports []library.ShareReport
+	if shares == nil {
+		games, problems = library.Scan(roots, o)
+	} else {
+		games, reports, problems = library.ScanShares(shares, o)
+	}
 	c.server.SetGames(games)
 	c.mu.Lock()
 	defer c.mu.Unlock()
-	c.local, c.Warnings = games, problems
+	c.local, c.Warnings, c.reports = games, problems, reports
+}
+
+// SetShares replaces the ROM roots with a list of shared folders. Games sent by
+// other devices are accepted without asking into incoming, or declined if it is
+// empty. It does not rescan.
+func (c *Core) SetShares(shares []library.Share, incoming string) {
+	all := append([]library.Share{}, shares...)
+	var roots []string
+	c.mu.Lock()
+	c.cfg.AcceptOffers = "never"
+	if incoming != "" {
+		roots = []string{incoming}
+		all = append(all, library.Share{Path: incoming})
+		c.cfg.AcceptOffers = "always"
+	}
+	c.roots, c.shares = roots, all
+	c.mu.Unlock()
+	dirs := make([]string, len(all))
+	for i, s := range all {
+		dirs[i] = s.Path
+	}
+	c.server.SetRoots(dirs)
+}
+
+func (c *Core) romRoots() []string {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	return c.roots
+}
+
+// Reports are per shared folder, in the order of SetShares, from the last scan.
+func (c *Core) Reports() []library.ShareReport {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	return c.reports
+}
+
+// Problems are those of the last scan.
+func (c *Core) Problems() []string {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	return c.Warnings
 }
 
 func (c *Core) Local() []library.Game {
@@ -287,10 +343,11 @@ func (c *Core) Ports() (http, discoveryPort int) {
 }
 
 func (c *Core) FreeBytes() uint64 {
-	if len(c.Platform.RomRoots) == 0 {
+	roots := c.romRoots()
+	if len(roots) == 0 {
 		return 0
 	}
-	free, _ := disk.Free(c.Platform.RomRoots[0])
+	free, _ := disk.Free(roots[0])
 	return free
 }
 

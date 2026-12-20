@@ -211,9 +211,10 @@ func (a *App) Press(b input.Button) {
 	a.dirty = true
 	_, asking := a.top().(*confirmScreen)
 	_, editing := a.top().(*editor)
+	_, typingIP := a.top().(*ipEditor)
 	_, offered := a.top().(*offerScreen)
 	switch {
-	case asking || editing || offered:
+	case asking || editing || typingIP || offered:
 	case b == input.X:
 		if _, ok := a.top().(*queueScreen); !ok {
 			a.push(&queueScreen{})

@@ -1,0 +1,11 @@
+#!/sbin/openrc-run
+description="PixelBeam ROM sharing server"
+command=/usr/local/bin/pixelbeam-server
+command_background=true
+pidfile=/run/pixelbeam-server.pid
+output_log=/var/log/pixelbeam-server.log
+error_log=/var/log/pixelbeam-server.log
+
+depend() {
+    need net localmount
+}

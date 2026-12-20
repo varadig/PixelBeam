@@ -114,6 +114,15 @@ func Get(id string) (System, bool) {
 	return table[i], true
 }
 
+// IDs lists the known systems.
+func IDs() []string {
+	out := make([]string, len(table))
+	for i, s := range table {
+		out[i] = s.ID
+	}
+	return out
+}
+
 // DefaultFolder is the folder to create for a system that has none locally. An
 // unknown system can only go into a folder of the same name.
 func DefaultFolder(platform map[string][]string, id string) string {

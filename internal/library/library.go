@@ -75,16 +75,9 @@ func Scan(roots []string, o Options) ([]Game, []string) {
 			if info, err := os.Stat(dir); err != nil || !info.IsDir() {
 				continue
 			}
-			id := systems.Lookup(o.Folders, name)
-			f := &folder{dir: dir, exts: o.Extensions[id], byName: map[string]int{}, claimed: map[int]bool{}}
-			if len(f.exts) == 0 {
-				s, _ := systems.Get(id)
-				f.exts = s.Extensions
-			}
-			warnings = append(warnings, f.read("")...)
-			for _, g := range f.games() {
-				g.System, g.Folder, g.Dir = id, name, dir
-				g.ID = name + "/" + g.ID
+			found, problems := scanFolder(dir, name, systems.Lookup(o.Folders, name), o)
+			warnings = append(warnings, problems...)
+			for _, g := range found {
 				if !seen[g.ID] {
 					seen[g.ID] = true
 					games = append(games, g)
@@ -92,6 +85,26 @@ func Scan(roots []string, o Options) ([]Game, []string) {
 			}
 		}
 	}
+	sortGames(games)
+	return games, warnings
+}
+
+func scanFolder(dir, name, id string, o Options) ([]Game, []string) {
+	f := &folder{dir: dir, exts: o.Extensions[id], byName: map[string]int{}, claimed: map[int]bool{}}
+	if len(f.exts) == 0 {
+		s, _ := systems.Get(id)
+		f.exts = s.Extensions
+	}
+	warnings := f.read("")
+	games := f.games()
+	for i := range games {
+		games[i].System, games[i].Folder, games[i].Dir = id, name, dir
+		games[i].ID = name + "/" + games[i].ID
+	}
+	return games, warnings
+}
+
+func sortGames(games []Game) {
 	slices.SortFunc(games, func(a, b Game) int {
 		if c := strings.Compare(a.System, b.System); c != 0 {
 			return c
@@ -101,7 +114,6 @@ func Scan(roots []string, o Options) ([]Game, []string) {
 		}
 		return strings.Compare(a.ID, b.ID)
 	})
-	return games, warnings
 }
 
 // aliasLinks finds the folders that are only a symlink to a sibling, such as
@@ -220,7 +232,8 @@ func (f *folder) folderGames() []Game {
 			case ".cue", ".gdi", ".ccd":
 				rank = 2
 			}
-			if strings.HasPrefix(strings.ToLower(path.Base(rel)), strings.ToLower(dir)) {
+			// "A", "B"... are alphabetical sorting folders, not games.
+			if len(dir) > 1 && strings.HasPrefix(strings.ToLower(path.Base(rel)), strings.ToLower(dir)) {
 				named = true
 			}
 			if rank > best {

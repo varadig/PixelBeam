@@ -87,4 +87,5 @@ var texts = map[string][2]string{
 	"hEdit":         {"Nyilak Írás", "Arrows Edit"},
 	"hOK":           {"A Kész", "A Done"},
 	"hDelete":       {"X Töröl", "X Delete"},
+	"hField":        {"L/R Mező", "L/R Field"},
 }

@@ -11,7 +11,7 @@ import (
 var hintButtons = map[string]input.Button{
 	"hSelect": input.A, "hGet": input.A, "hSend": input.A, "hRetry": input.A, "hOK": input.A,
 	"hBack": input.B, "hQueue": input.X, "hDelete": input.X, "hMenu": input.Start,
-	"hFilter": input.Y, "hFolder": input.Y,
+	"hFilter": input.Y, "hFolder": input.Y, "hField": input.R,
 }
 
 type hit struct {
@@ -76,7 +76,10 @@ func (a *App) Click(x, y int) {
 		// The strip of the running transfer.
 		a.Press(input.X)
 	default:
-		if e, ok := a.top().(*editor); ok {
+		if e, ok := a.top().(*ipEditor); ok {
+			e.click(a, x, y)
+			a.dirty = true
+		} else if e, ok := a.top().(*editor); ok {
 			e.click(x, y)
 			a.dirty = true
 		} else if a.Hover(x, y) {

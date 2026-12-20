@@ -108,6 +108,12 @@ func (s *Server) SetPIN(pin string) {
 	s.pin, s.bad = pin, map[string]badPin{}
 }
 
+func (s *Server) SetRoots(roots []string) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.roots = roots
+}
+
 func (s *Server) SetName(name string) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -252,7 +258,10 @@ func (s *Server) open(w http.ResponseWriter, r *http.Request) (*os.File, os.File
 // inside reports whether the resolved path stays under a ROM root or under the
 // game's system folder, which may itself be a symlink to another disk.
 func (s *Server) inside(real, dir string) bool {
-	for _, base := range append([]string{dir}, s.roots...) {
+	s.mu.RLock()
+	bases := append([]string{dir}, s.roots...)
+	s.mu.RUnlock()
+	for _, base := range bases {
 		base, err := filepath.EvalSymlinks(base)
 		if err != nil {
 			continue

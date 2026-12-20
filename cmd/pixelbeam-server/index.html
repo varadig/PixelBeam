@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PixelBeam server</title>
+<style>
+body{font:15px/1.5 system-ui,sans-serif;background:#14121f;color:#eae8f5;max-width:46rem;margin:0 auto;padding:1rem}
+h1{font-size:1.4rem;margin:0}h2{font-size:1.05rem;margin:1.5rem 0 .4rem}
+input,select,button{font:inherit;background:#221f33;color:inherit;border:1px solid #453f66;border-radius:5px;padding:.25rem .6rem}
+button{cursor:pointer}button.main{background:#6c4cf0;border-color:#6c4cf0}
+.row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;padding:.4rem 0;border-bottom:1px solid #2c2842}
+.path{flex:1;min-width:12rem;word-break:break-all}.dim{color:#9d98b8;font-size:.88rem;width:100%;white-space:pre-line}.warn{color:#ffb86b}
+#browser{border:1px solid #453f66;border-radius:6px;padding:.6rem;margin-top:.6rem}
+#dirs{max-height:18rem;overflow:auto}#dirs button{display:block;width:100%;text-align:left;border:0;background:none}
+</style>
+</head>
+<body>
+<h1>PixelBeam server</h1>
+<div id="status" class="dim"></div>
+
+<h2 data-t="shared"></h2>
+<div id="shares"></div>
+<p><button id="add" data-t="add"></button></p>
+
+<h2 data-t="incoming"></h2>
+<div class="dim" data-t="incomingHelp"></div>
+<div class="row"><span class="path" id="incoming"></span><button id="pick" data-t="choose"></button><button id="off" data-t="turnOff"></button></div>
+
+<div id="browser" hidden>
+  <div class="row"><button id="up">⬆</button><span class="path" id="cwd"></span><button id="use" class="main" data-t="use"></button><button id="close">✕</button></div>
+  <div id="dirs"></div>
+</div>
+
+<h2 data-t="device"></h2>
+<div class="row"><label for="name" data-t="name"></label><input id="name" maxlength="40"><label><input type="checkbox" id="pinMode"> <span data-t="pinMode"></span></label><b id="pin"></b></div>
+
+<p><button id="save" class="main" data-t="save"></button> <button id="rescan" data-t="rescan"></button> <span id="msg" class="warn"></span></p>
+<div id="problems" class="dim warn"></div>
+
+<script>
+const T = {
+en: {shared:"Shared folders", add:"Add folder…", incoming:"Games sent to this server", incomingHelp:"A ROM folder with one subfolder per system (snes, nes…). Games sent from a device are saved there without asking. Off: they are refused.", choose:"Choose folder…", turnOff:"Turn off", off:"Off", use:"Use this folder", device:"Server", name:"Name", pinMode:"Ask devices for a PIN", save:"Save", rescan:"Save and rescan", saved:"Saved.", unsaved:"Unsaved changes", auto:"Automatic (by folder name)", games:"games", missing:"folder not found", skipped:"Not shared (unknown system, add them one by one):", scanning:"scanning…", peers:"devices seen", remove:"Remove", none:"Nothing is shared yet."},
+hu: {shared:"Megosztott mappák", add:"Mappa hozzáadása…", incoming:"A szerverre küldött játékok", incomingHelp:"ROM mappa, rendszerenként egy almappával (snes, nes…). A készülékekről küldött játékok kérdés nélkül ide kerülnek. Kikapcsolva a szerver elutasítja őket.", choose:"Mappa választása…", turnOff:"Kikapcsolás", off:"Kikapcsolva", use:"Ezt a mappát", device:"Szerver", name:"Név", pinMode:"PIN kérése a készülékektől", save:"Mentés", rescan:"Mentés és újraolvasás", saved:"Elmentve.", unsaved:"Nem mentett módosítás", auto:"Automatikus (mappanév alapján)", games:"játék", missing:"a mappa nem található", skipped:"Nincs megosztva (ismeretlen rendszer, egyenként add hozzá):", scanning:"beolvasás…", peers:"látott készülék", remove:"Törlés", none:"Még nincs megosztott mappa."}
+}[navigator.language.startsWith("hu") ? "hu" : "en"];
+const $ = id => document.getElementById(id);
+for (const e of document.querySelectorAll("[data-t]")) e.textContent = T[e.dataset.t];
+
+let state, draft, dirty = false, target, cwd = "/";
+
+function el(tag, text, cls) {
+  const e = document.createElement(tag);
+  if (text) e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+}
+
+function touch() { dirty = true; $("msg").textContent = T.unsaved; render(); }
+
+function render() {
+  $("status").textContent = `${state.games} ${T.games} · ${(state.peers||[]).length} ${T.peers}` + (state.scanning ? ` · ${T.scanning}` : "");
+  const list = $("shares");
+  list.textContent = "";
+  if (!draft.shares.length) list.append(el("div", T.none, "dim"));
+  draft.shares.forEach((share, i) => {
+    const row = el("div", "", "row"), select = el("select");
+    select.append(new Option(T.auto, ""));
+    for (const [id, name] of state.systems) select.append(new Option(name, id));
+    select.value = share.system;
+    select.onchange = () => { share.system = select.value; select.blur(); touch(); };
+    const remove = el("button", T.remove);
+    remove.onclick = () => { draft.shares.splice(i, 1); touch(); };
+    row.append(el("span", share.path, "path"), select, remove);
+    const r = !dirty && state.reports && state.reports[i];
+    if (r) {
+      row.append(el("div", r.missing ? T.missing : `${r.games} ${T.games}`, r.missing || !r.games ? "dim warn" : "dim"));
+      if (r.skipped.length) row.append(el("div", `${T.skipped} ${r.skipped.join(", ")}`, "dim"));
+    }
+    list.append(row);
+  });
+  $("incoming").textContent = draft.incoming || T.off;
+  $("pin").textContent = state.pin ? "PIN: " + state.pin : "";
+  $("problems").textContent = dirty ? "" : (state.problems || []).slice(0, 10).join("\n");
+}
+
+async function load() {
+  const res = await fetch("api/state");
+  if (!res.ok) return;
+  state = await res.json();
+  if (!dirty) {
+    draft = {shares: state.shares, incoming: state.incoming};
+    if (document.activeElement !== $("name")) $("name").value = state.name;
+    $("pinMode").checked = state.pinMode;
+  }
+  // Redrawing would close an open list.
+  if (document.activeElement.tagName !== "SELECT") render();
+}
+
+async function browse(path) {
+  const res = await fetch("api/dirs?path=" + encodeURIComponent(path));
+  if (!res.ok) { $("msg").textContent = await res.text(); return; }
+  const data = await res.json();
+  cwd = data.path;
+  $("cwd").textContent = cwd;
+  $("dirs").textContent = "";
+  for (const name of data.dirs) {
+    const b = el("button", "📁 " + name);
+    b.onclick = () => browse(cwd.replace(/\/$/, "") + "/" + name);
+    $("dirs").append(b);
+  }
+  $("use").disabled = cwd === "/";
+}
+
+function open(what) { target = what; $("browser").hidden = false; browse(cwd); $("browser").scrollIntoView(); }
+
+$("add").onclick = () => open("share");
+$("pick").onclick = () => open("incoming");
+$("off").onclick = () => { draft.incoming = ""; touch(); };
+$("close").onclick = () => $("browser").hidden = true;
+$("up").onclick = () => browse(cwd.replace(/\/[^/]*$/, "") || "/");
+$("use").onclick = () => {
+  $("browser").hidden = true;
+  if (target === "incoming") draft.incoming = cwd;
+  else if (!draft.shares.some(s => s.path === cwd)) draft.shares.push({path: cwd, system: ""});
+  touch();
+};
+$("name").oninput = $("pinMode").onchange = touch;
+
+async function save() {
+  const res = await fetch("api/settings", {method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({...draft, name: $("name").value, pinMode: $("pinMode").checked})});
+  if (!res.ok) { $("msg").textContent = await res.text(); return; }
+  dirty = false;
+  $("msg").textContent = T.saved;
+  load();
+}
+$("save").onclick = $("rescan").onclick = save;
+
+load();
+setInterval(load, 3000);
+</script>
+</body>
+</html>

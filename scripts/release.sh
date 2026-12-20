@@ -68,4 +68,17 @@ cp "$d/glyph.png" "$app/glyph/pixelbeam.png"
 cp "$d/box.png" "$d/grid.png" "$app/art/"
 "$GO" run ./tools/muxapp "$app" "$OUT/pixelbeam-$V-muos-arm64.muxapp"
 
+# The armv5 build also runs on newer 32-bit ARM.
+for t in "armv5 arm 5" "arm64 arm64" "amd64 amd64" "386 386"; do
+    set -- $t
+    d="$OUT/pixelbeam-$V-server-$1"
+    mkdir -p "$d"
+    GOOS=linux GOARCH=$2 GOARM=$3 CGO_ENABLED=0 "$GO" build -trimpath \
+        -ldflags="-s -w -X main.version=$V" -o "$d/pixelbeam-server" ./cmd/pixelbeam-server
+    for f in install.sh pixelbeam-server.service openrc sysv; do
+        text "packaging/server/$f" "$d/$f"
+    done
+    pack "server-$1"
+done
+
 (cd "$OUT" && sha256sum ./*.tar.gz ./*.muxapp ./*.zip >SHA256SUMS)
