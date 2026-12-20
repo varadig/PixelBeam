@@ -78,6 +78,7 @@ func runFramebuffer(p *platform.Platform, f flags) error {
 	defer reader.Close()
 	app := ui.New(ctx, nil)
 	app.Splash(started.Add(ui.SplashTime))
+	app.RawPresses, app.Version = reader.Presses, version
 	o := coreOptions(f)
 	o.Decide = app.Decide
 	o.Accept = app.Accept

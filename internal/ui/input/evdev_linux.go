@@ -3,6 +3,7 @@ package input
 import (
 	"encoding/binary"
 	"errors"
+	"fmt"
 	"io"
 	"os"
 	"path/filepath"
@@ -22,6 +23,7 @@ type Reader struct {
 	mu    sync.Mutex
 	m     *mapper
 	files []*os.File
+	raw   []string
 }
 
 func Open(keys map[uint16]Button) (*Reader, error) {
@@ -49,7 +51,7 @@ func Open(keys map[uint16]Button) (*Reader, error) {
 			continue
 		}
 		r.files = append(r.files, f)
-		go r.read(len(r.files)-1, f, dev.Abs)
+		go r.read(len(r.files)-1, f, dev)
 	}
 	if len(r.files) == 0 {
 		return nil, errors.Join(append([]error{errors.New("no usable input device")}, problems...)...)
@@ -57,17 +59,34 @@ func Open(keys map[uint16]Button) (*Reader, error) {
 	return r, nil
 }
 
-func (r *Reader) read(device int, f *os.File, axes []detect.AbsAxis) {
+func (r *Reader) read(device int, f *os.File, dev detect.InputDevice) {
 	buf := make([]byte, timevalSize+8)
 	for {
 		if _, err := io.ReadFull(f, buf); err != nil {
 			return
 		}
+		typ := binary.NativeEndian.Uint16(buf[timevalSize:])
+		code := binary.NativeEndian.Uint16(buf[timevalSize+2:])
+		value := int32(binary.NativeEndian.Uint32(buf[timevalSize+4:]))
+		// For bug reports about wrong buttons. Codes below BTN_MISC are
+		// keyboard keys: logging those would record what the user types.
+		pressed := typ == evKey && value == 1 && code >= 0x100
+		if pressed {
+			name := "unmapped"
+			if b, ok := r.m.keys[code]; ok {
+				name = names[b]
+			}
+			fmt.Fprintf(os.Stderr, "button %d (%s) on %q\n", code, name, dev.Name)
+		}
 		r.mu.Lock()
-		r.m.event(device,
-			binary.NativeEndian.Uint16(buf[timevalSize:]),
-			binary.NativeEndian.Uint16(buf[timevalSize+2:]),
-			int32(binary.NativeEndian.Uint32(buf[timevalSize+4:])), axes)
+		if pressed && len(r.raw) < 64 {
+			name := "?"
+			if b, ok := r.m.keys[code]; ok {
+				name = names[b]
+			}
+			r.raw = append(r.raw, fmt.Sprintf("%d=%s", code, name))
+		}
+		r.m.event(device, typ, code, value, dev.Abs)
 		r.mu.Unlock()
 	}
 }
@@ -76,6 +95,15 @@ func (r *Reader) Held() Held {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	return r.m.held()
+}
+
+// Presses drains the codes of the buttons pressed since the last call.
+func (r *Reader) Presses() []string {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	out := r.raw
+	r.raw = nil
+	return out
 }
 
 func (r *Reader) Close() {

@@ -46,6 +46,7 @@ func runWindow(p *platform.Platform, f flags) error {
 	defer stop()
 
 	app := ui.New(ctx, nil)
+	app.Version = version
 	o := coreOptions(f)
 	o.Decide = app.Decide
 	o.Accept = app.Accept

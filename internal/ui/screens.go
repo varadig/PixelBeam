@@ -31,9 +31,10 @@ type peersScreen struct {
 // actions are the rows below the devices.
 func (a *App) actions() []string {
 	if a.backend.HasBluetooth() {
-		return []string{"btSearch", "addIP"}
+		return []string{"btSearch", "addIP", "menu"}
 	}
-	return []string{"addIP"}
+	// The menu row is for devices where Start is not recognised.
+	return []string{"addIP", "menu"}
 }
 
 func (s *peersScreen) searchBluetooth(a *App) {
@@ -76,6 +77,10 @@ func (s *peersScreen) press(a *App, b input.Button) {
 	}
 	if actions[s.list.sel-len(peers)] == "btSearch" {
 		s.searchBluetooth(a)
+		return
+	}
+	if actions[s.list.sel-len(peers)] == "menu" {
+		a.push(&menuScreen{})
 		return
 	}
 	a.addByIP(s.lastIP, func(v string) { s.lastIP = v })
@@ -584,7 +589,7 @@ func (s *confirmScreen) draw(a *App, c gfx.Canvas, now time.Time) bool {
 
 type menuScreen struct{ list list }
 
-var menuItems = []string{"name", "pinMode", "offers", "verify", "language", "rescan", "addIP", "info", "quit"}
+var menuItems = []string{"name", "pinMode", "offers", "verify", "language", "rescan", "addIP", "info", "debug", "quit"}
 
 func (a *App) menu() []string {
 	items := slices.Clone(menuItems)
@@ -662,6 +667,8 @@ func (s *menuScreen) press(a *App, b input.Button) {
 		a.addByIP("", func(string) {})
 	case "info":
 		a.push(&infoScreen{})
+	case "debug":
+		a.push(&debugScreen{})
 	case "quit":
 		a.quit = true
 	}

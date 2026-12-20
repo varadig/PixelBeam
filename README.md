@@ -95,6 +95,7 @@ The interface is available in English and Hungarian (menu → Language).
 
 ## Troubleshooting
 
+- Wrong buttons or other problems: menu → Debug. The button test (ends by itself) and "Send the log" show a QR code; scan it with a phone to file a public GitHub issue, already filled in. Check the text before you submit it.
 - The devices don't see each other: put both on the same Wi-Fi, turn off client isolation on the router, or add the other device by IP address.
 - Ports: 47800/udp (discovery), 47801/tcp (transfer).
 - Log file: RetroPie `~/.config/pixelbeam/pixelbeam.log`, muOS `MUOS/application/PixelBeam/data/pixelbeam.log`.

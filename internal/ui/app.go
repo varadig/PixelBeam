@@ -60,6 +60,9 @@ type App struct {
 
 	// OpenFolder shows a folder in the file manager; nil where there is none.
 	OpenFolder func(dir string) error
+	// RawPresses drains the raw button codes; nil where they are not known.
+	RawPresses func() []string
+	Version    string
 	repeat     input.Repeater
 	now        time.Time
 	quit       bool
@@ -190,11 +193,15 @@ func (a *App) Update(held input.Held, now time.Time) bool {
 		}
 		break
 	}
-	if held[input.Start] && held[input.Select] {
+	_, testing := a.top().(*buttonTest)
+	if held[input.Start] && held[input.Select] && !testing {
 		return false
 	}
 	for _, b := range a.repeat.Update(held, now) {
 		a.Press(b)
+	}
+	if t, ok := a.top().(ticker); ok {
+		t.tick(a, now)
 	}
 	if now.Sub(a.polled) >= 500*time.Millisecond {
 		a.polled, a.ips, a.dirty = now, a.backend.IPs(), true
@@ -213,8 +220,9 @@ func (a *App) Press(b input.Button) {
 	_, editing := a.top().(*editor)
 	_, typingIP := a.top().(*ipEditor)
 	_, offered := a.top().(*offerScreen)
+	_, testing := a.top().(*buttonTest)
 	switch {
-	case asking || editing || typingIP || offered:
+	case testing || asking || editing || typingIP || offered:
 	case b == input.X:
 		if _, ok := a.top().(*queueScreen); !ok {
 			a.push(&queueScreen{})
@@ -250,6 +258,9 @@ func (a *App) Draw(c gfx.Canvas, now time.Time) {
 		a.body -= stripH
 	}
 	a.animating = s.draw(a, c, now)
+	if _, full := s.(*reportScreen); full {
+		return
+	}
 
 	c.Fill(0, 0, gfx.Width, headerH, gfx.Panel)
 	ip := ""
