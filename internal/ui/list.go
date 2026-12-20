@@ -2,6 +2,7 @@ package ui
 
 import (
 	"image/color"
+	"math"
 	"time"
 
 	"pixelbeam/internal/ui/gfx"
@@ -26,6 +27,17 @@ type row struct {
 type list struct {
 	sel, top int
 	moved    time.Time // the selected title starts scrolling after this
+
+	y, shown, n int // as last drawn, for the mouse
+}
+
+// at returns the row drawn at that height.
+func (l *list) at(y int) (int, bool) {
+	if y < l.y {
+		return 0, false
+	}
+	i := (y - l.y) / rowH
+	return l.top + i, i < l.shown && l.top+i < l.n
 }
 
 func (l *list) press(b input.Button, n, page int, now time.Time) {
@@ -57,6 +69,7 @@ func (l *list) draw(c gfx.Canvas, y, height, n int, at func(int) row, now time.T
 	if l.sel >= l.top+visible {
 		l.top = l.sel - visible + 1
 	}
+	l.y, l.shown, l.n = y, visible, n
 	scrolling := false
 	for i := l.top; i < n && i < l.top+visible; i++ {
 		r := at(i)
@@ -94,9 +107,7 @@ func (l *list) draw(c gfx.Canvas, y, height, n int, at func(int) row, now time.T
 func marquee(t time.Duration, over int) int {
 	const pause, speed = 1.0, 40.0
 	run := float64(over) / speed
-	s := t.Seconds()
-	for s > run+2*pause {
-		s -= run + 2*pause
-	}
+	// Not a loop: t is centuries if the selection has never moved.
+	s := math.Mod(t.Seconds(), run+2*pause)
 	return int(max(0, min(s-pause, run)) * speed)
 }

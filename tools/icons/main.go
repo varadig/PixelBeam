@@ -172,4 +172,9 @@ func main() {
 			log.Fatal(err)
 		}
 	}
+	for file, m := range map[string][2]uint16{"rsrc_windows_amd64.syso": {0x8664, 3}, "rsrc_windows_386.syso": {0x14c, 7}} {
+		if err := os.WriteFile(filepath.Join("cmd/pixelbeam", file), syso(tile(256, 8), m[0], m[1]), 0o644); err != nil {
+			log.Fatal(err)
+		}
+	}
 }

@@ -75,6 +75,8 @@ var texts = map[string][2]string{
 	"hMenu":         {"Start Menü", "Start Menu"},
 	"hGet":          {"A Letölt", "A Download"},
 	"hFilter":       {"Y Szűrő", "Y Filter"},
+	"openFolder":    {"Letöltési mappa megnyitása", "Open download folder"},
+	"hFolder":       {"Y Mappa", "Y Folder"},
 	"hPage":         {"L/R Lapoz", "L/R Page"},
 	"hRetry":        {"A Újra", "A Retry"},
 	"hEdit":         {"Nyilak Írás", "Arrows Edit"},

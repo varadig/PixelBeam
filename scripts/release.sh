@@ -33,6 +33,10 @@ done
 
 for a in amd64 386; do
     build "linux-$a" "$a"
+    d="$OUT/pixelbeam-$V-linux-$a"
+    text packaging/linux/install.sh "$d/install.sh"
+    text packaging/linux/pixelbeam.desktop "$d/pixelbeam.desktop"
+    cp packaging/art/box.png "$d/pixelbeam.png"
     pack "linux-$a"
 
     build "batocera-$a" "$a"

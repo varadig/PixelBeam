@@ -69,6 +69,8 @@ type Canvas interface {
 	Text(x, y, width, offset int, s string, f Font, c color.RGBA)
 	TextWidth(s string, f Font) int
 	Icon(x, y int, i Icon, c color.RGBA)
+	// Picture covers the screen with an image of its size.
+	Picture(img image.Image)
 }
 
 type glyph struct {
@@ -136,6 +138,10 @@ type Image struct{ *image.RGBA }
 func New() *Image {
 	once.Do(loadFaces)
 	return &Image{image.NewRGBA(image.Rect(0, 0, Width, Height))}
+}
+
+func (m *Image) Picture(img image.Image) {
+	draw.Draw(m.RGBA, m.Bounds(), img, image.Point{}, draw.Src)
 }
 
 func (m *Image) Fill(x, y, w, h int, c color.RGBA) {

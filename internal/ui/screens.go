@@ -388,7 +388,12 @@ type queueScreen struct{ list list }
 
 func (s *queueScreen) header(a *App) string { return a.tr("queue") }
 
-func (s *queueScreen) footer(a *App) string { return a.hints("hRetry", "hBack") }
+func (s *queueScreen) footer(a *App) string {
+	if a.OpenFolder != nil {
+		return a.hints("hRetry", "hBack", "hFolder")
+	}
+	return a.hints("hRetry", "hBack")
+}
 
 func (s *queueScreen) press(a *App, b input.Button) {
 	jobs := a.jobs()
@@ -398,6 +403,8 @@ func (s *queueScreen) press(a *App, b input.Button) {
 		a.pop()
 	case b == input.A && s.list.sel < len(jobs) && !jobs[s.list.sel].out:
 		a.backend.Retry(jobs[s.list.sel].id)
+	case b == input.Y && s.list.sel < len(jobs) && jobs[s.list.sel].dir != "":
+		a.openFolder(jobs[s.list.sel].dir)
 	}
 }
 
@@ -531,6 +538,22 @@ type menuScreen struct{ list list }
 
 var menuItems = []string{"name", "pinMode", "offers", "verify", "language", "rescan", "addIP", "info", "quit"}
 
+func (a *App) menu() []string {
+	if a.OpenFolder == nil || len(a.backend.Info().RomRoots) == 0 {
+		return menuItems
+	}
+	return append([]string{"openFolder"}, menuItems...)
+}
+
+func (a *App) openFolder(dir string) {
+	if a.OpenFolder == nil {
+		return
+	}
+	if err := a.OpenFolder(dir); err != nil {
+		a.push(&errorScreen{err.Error()})
+	}
+}
+
 func (s *menuScreen) header(a *App) string { return a.tr("menu") }
 
 func (s *menuScreen) footer(a *App) string { return a.hints("hSelect", "hBack") }
@@ -538,7 +561,8 @@ func (s *menuScreen) footer(a *App) string { return a.hints("hSelect", "hBack") 
 const nameAlphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 -_áéíóöőúüűÁÉÍÓÖŐÚÜŰ"
 
 func (s *menuScreen) press(a *App, b input.Button) {
-	s.list.press(b, len(menuItems), pageRows, a.now)
+	items := a.menu()
+	s.list.press(b, len(items), pageRows, a.now)
 	if b == input.B || b == input.Start {
 		a.pop()
 		return
@@ -546,7 +570,9 @@ func (s *menuScreen) press(a *App, b input.Button) {
 	if b != input.A {
 		return
 	}
-	switch menuItems[s.list.sel] {
+	switch items[s.list.sel] {
+	case "openFolder":
+		a.openFolder(a.backend.Info().RomRoots[0])
 	case "name":
 		a.push(newEditor(a.tr("name"), nameAlphabet, a.backend.Name(), func(v string) {
 			a.save(func(c *config.Config) { c.DeviceName = v })
@@ -593,9 +619,10 @@ func (s *menuScreen) draw(a *App, c gfx.Canvas, now time.Time) bool {
 		}
 		return a.tr("off")
 	}
-	return s.list.draw(c, bodyTop, a.body, len(menuItems), func(i int) row {
-		r := row{text: a.tr(menuItems[i])}
-		switch menuItems[i] {
+	items := a.menu()
+	return s.list.draw(c, bodyTop, a.body, len(items), func(i int) row {
+		r := row{text: a.tr(items[i])}
+		switch items[i] {
 		case "name":
 			r.right = a.backend.Name()
 		case "pinMode":

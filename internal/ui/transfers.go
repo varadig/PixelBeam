@@ -22,6 +22,7 @@ type job struct {
 	speed       float64
 	eta         time.Duration
 	note        string
+	dir         string // where a download goes
 }
 
 func (a *App) jobs() []job {
@@ -29,7 +30,7 @@ func (a *App) jobs() []job {
 	for _, it := range a.backend.Items() {
 		out = append(out, job{
 			id: it.ID, title: it.Game.Title, state: it.State, done: it.Done, total: it.Total,
-			speed: it.Speed, eta: it.ETA, note: strings.TrimSpace(it.Err + " " + it.Warning),
+			speed: it.Speed, eta: it.ETA, dir: it.Dir, note: strings.TrimSpace(it.Err + " " + it.Warning),
 		})
 	}
 	for _, u := range a.backend.Uploads() {

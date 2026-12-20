@@ -53,9 +53,13 @@ type App struct {
 	offers  chan offer
 	seen    map[string]bool // finished transfers already announced
 	body    int             // height available to the screen
-	repeat  input.Repeater
-	now     time.Time
-	quit    bool
+	hits    []hit           // clickable hints of the footer
+
+	// OpenFolder shows a folder in the file manager; nil where there is none.
+	OpenFolder func(dir string) error
+	repeat     input.Repeater
+	now        time.Time
+	quit       bool
 
 	ips        []string
 	polled     time.Time
@@ -65,6 +69,8 @@ type App struct {
 	toast      string
 	toastUntil time.Time
 	ctx        context.Context
+
+	splashUntil time.Time
 }
 
 type ask struct {
@@ -196,6 +202,9 @@ func (a *App) Update(held input.Held, now time.Time) bool {
 
 // Press handles one button.
 func (a *App) Press(b input.Button) {
+	if a.now.Before(a.splashUntil) {
+		return
+	}
 	a.dirty = true
 	_, asking := a.top().(*confirmScreen)
 	_, editing := a.top().(*editor)
@@ -224,6 +233,11 @@ func (a *App) NeedsDraw(now time.Time) bool {
 
 func (a *App) Draw(c gfx.Canvas, now time.Time) {
 	a.now, a.drawn, a.dirty = now, now, false
+	if now.Before(a.splashUntil) {
+		c.Picture(SplashImage())
+		a.animating = true
+		return
+	}
 	c.Fill(0, 0, gfx.Width, gfx.Height, gfx.Background)
 	s := a.top()
 	j, rest, busy := current(a.jobs())
@@ -249,7 +263,9 @@ func (a *App) Draw(c gfx.Canvas, now time.Time) {
 	}
 
 	c.Fill(0, gfx.Height-footerH, gfx.Width, footerH, gfx.Panel)
-	c.Text(6, gfx.Height-footerH+3, gfx.Width-12, 0, s.footer(a), gfx.Small, gfx.Muted)
+	footer := s.footer(a)
+	a.footerHits(c, footer)
+	c.Text(6, gfx.Height-footerH+3, gfx.Width-12, 0, footer, gfx.Small, gfx.Muted)
 
 	if a.toast != "" && now.Before(a.toastUntil) {
 		w := min(c.TextWidth(a.toast, gfx.Regular), gfx.Width-32)

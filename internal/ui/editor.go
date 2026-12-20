@@ -16,6 +16,19 @@ type editor struct {
 	value    []rune
 	pos      int
 	done     func(string)
+	ends     []int // right edge of each drawn character, for the mouse
+}
+
+func (e *editor) click(x, y int) {
+	if y < 98 || y >= 122 || x < 11 {
+		return
+	}
+	for i, end := range e.ends {
+		if x < end {
+			e.pos = i
+			return
+		}
+	}
 }
 
 func newEditor(title, alphabet, value string, done func(string)) *editor {
@@ -64,6 +77,7 @@ func (e *editor) press(a *App, b input.Button) {
 func (e *editor) draw(a *App, c gfx.Canvas, _ time.Time) bool {
 	c.Text(12, 50, gfx.Width-24, 0, e.title, gfx.Bold, gfx.Foreground)
 	x := 12
+	e.ends = e.ends[:0]
 	for i, r := range e.value {
 		s := string(r)
 		w := max(9, c.TextWidth(s, gfx.Bold)+1)
@@ -76,6 +90,7 @@ func (e *editor) draw(a *App, c gfx.Canvas, _ time.Time) bool {
 		}
 		c.Text(x, 101, w+4, 0, s, gfx.Bold, gfx.Foreground)
 		x += w + 2
+		e.ends = append(e.ends, x-1)
 	}
 	return false
 }

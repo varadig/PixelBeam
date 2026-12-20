@@ -66,14 +66,18 @@ func runFramebuffer(p *platform.Platform, f flags) error {
 		return err
 	}
 
+	started := time.Now()
+	canvas.Picture(ui.SplashImage())
+	display.Show(canvas.RGBA)
+	display.Refresh()
+
 	reader, err := input.Open(keys)
 	if err != nil {
 		return fail(err)
 	}
 	defer reader.Close()
-	message("Scanning games...")
-
 	app := ui.New(ctx, nil)
+	app.Splash(started.Add(ui.SplashTime))
 	o := coreOptions(f)
 	o.Decide = app.Decide
 	o.Accept = app.Accept

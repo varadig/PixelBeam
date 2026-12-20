@@ -4,17 +4,21 @@
 package window
 
 import (
+	"bytes"
 	"context"
+	"image"
 	"image/png"
 	"os"
 	"path/filepath"
 	"time"
 
 	"github.com/hajimehoshi/ebiten/v2"
+	"github.com/hajimehoshi/ebiten/v2/inpututil"
 
 	"pixelbeam/internal/ui"
 	"pixelbeam/internal/ui/gfx"
 	"pixelbeam/internal/ui/input"
+	"pixelbeam/packaging/art"
 )
 
 const (
@@ -65,6 +69,7 @@ type game struct {
 	screenshot string
 	started    time.Time
 	f11        bool
+	cursor     image.Point
 }
 
 func (g *game) Update() error {
@@ -94,6 +99,7 @@ func (g *game) Update() error {
 	if !g.app.Update(held, now) {
 		return ebiten.Termination
 	}
+	g.mouse()
 	if g.app.NeedsDraw(now) {
 		g.app.Draw(g.canvas, now)
 	}
@@ -104,6 +110,27 @@ func (g *game) Update() error {
 		return ebiten.Termination
 	}
 	return nil
+}
+
+func (g *game) mouse() {
+	at := image.Pt(ebiten.CursorPosition())
+	// A resting pointer must not take the selection from the keys.
+	if at != g.cursor {
+		g.cursor = at
+		g.app.Hover(at.X, at.Y)
+	}
+	if inpututil.IsMouseButtonJustPressed(ebiten.MouseButtonLeft) {
+		g.app.Click(at.X, at.Y)
+	}
+	if inpututil.IsMouseButtonJustPressed(ebiten.MouseButtonRight) {
+		g.app.Press(input.B)
+	}
+	switch _, dy := ebiten.Wheel(); {
+	case dy > 0:
+		g.app.Press(input.Up)
+	case dy < 0:
+		g.app.Press(input.Down)
+	}
 }
 
 func (g *game) save() error {
@@ -126,10 +153,19 @@ func (g *game) Draw(screen *ebiten.Image) { screen.WritePixels(g.canvas.Pix) }
 func (g *game) Layout(int, int) (int, int) { return gfx.Width, gfx.Height }
 
 func Run(ctx context.Context, app *ui.App, failed <-chan error, screenshot string, fullscreen bool) error {
+	app.OpenFolder = opener()
+	app.Splash(time.Now().Add(ui.SplashTime))
+	icon, err := png.Decode(bytes.NewReader(art.Icon))
+	if err != nil {
+		return err
+	}
+	ebiten.SetWindowIcon([]image.Image{icon})
 	ebiten.SetFullscreen(fullscreen)
 	ebiten.SetWindowResizingMode(ebiten.WindowResizingModeEnabled)
 	ebiten.SetWindowSize(gfx.Width*scale, gfx.Height*scale)
 	ebiten.SetWindowTitle("PixelBeam")
 	ebiten.SetRunnableOnUnfocused(true)
-	return ebiten.RunGame(&game{ctx: ctx, app: app, canvas: gfx.New(), failed: failed, screenshot: screenshot, started: time.Now()})
+	g := &game{ctx: ctx, app: app, canvas: gfx.New(), failed: failed, screenshot: screenshot, started: time.Now()}
+	// The class name ties the window to the desktop entry, and so to its icon.
+	return ebiten.RunGameWithOptions(g, &ebiten.RunGameOptions{X11ClassName: "PixelBeam", X11InstanceName: "PixelBeam"})
 }

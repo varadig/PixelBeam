@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=PixelBeam
+Comment=Share ROMs over the local network
+Exec=BIN
+Icon=pixelbeam
+Terminal=false
+Categories=Game;Network;
+StartupWMClass=PixelBeam
