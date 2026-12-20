@@ -59,3 +59,24 @@ func TestCustomKeymap(t *testing.T) {
 		t.Error("unknown keymap accepted")
 	}
 }
+
+func TestH700RawLayout(t *testing.T) {
+	// The key sets of muOS 2601 and 2606 on the H700.
+	old := []detect.InputDevice{{Keys: []int{304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316}}}
+	new := []detect.InputDevice{{Keys: []int{114, 115, 304, 305, 307, 308, 310, 311, 312, 313, 314, 315, 316}}}
+	if got := layoutFor("muos-h700", new); got != "muos-h700" {
+		t.Fatal(got)
+	}
+	keys, err := Keymap(layoutFor("muos-h700", old), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for code, b := range map[uint16]Button{308: L, 309: R, 310: Select, 311: Start, 307: X, 306: Y} {
+		if keys[code] != b {
+			t.Fatalf("%d: %v", code, keys[code])
+		}
+	}
+	if _, ok := keys[315]; ok {
+		t.Fatal("R2 is mapped")
+	}
+}

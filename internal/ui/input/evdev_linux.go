@@ -26,10 +26,12 @@ type Reader struct {
 	raw   []string
 }
 
-func Open(keys map[uint16]Button) (*Reader, error) {
-	r := &Reader{m: newMapper(keys)}
+// Open follows the devices with the buttons of the named layout.
+func Open(layout string, custom map[string]int) (*Reader, error) {
 	paths, _ := filepath.Glob("/dev/input/event*")
 	var problems []error
+	var files []*os.File
+	var devices []detect.InputDevice
 	for _, path := range paths {
 		f, err := os.Open(path)
 		if err != nil {
@@ -40,8 +42,19 @@ func Open(keys map[uint16]Button) (*Reader, error) {
 		if err != nil {
 			problems = append(problems, err)
 		}
+		files, devices = append(files, f), append(devices, dev)
+	}
+	keys, err := Keymap(layoutFor(layout, devices), custom)
+	if err != nil {
+		for _, f := range files {
+			f.Close()
+		}
+		return nil, err
+	}
+	r := &Reader{m: newMapper(keys)}
+	for i, f := range files {
 		usable := false
-		for _, code := range dev.Keys {
+		for _, code := range devices[i].Keys {
 			if _, ok := keys[uint16(code)]; ok {
 				usable = true
 			}
@@ -51,7 +64,7 @@ func Open(keys map[uint16]Button) (*Reader, error) {
 			continue
 		}
 		r.files = append(r.files, f)
-		go r.read(len(r.files)-1, f, dev)
+		go r.read(len(r.files)-1, f, devices[i])
 	}
 	if len(r.files) == 0 {
 		return nil, errors.Join(append([]error{errors.New("no usable input device")}, problems...)...)

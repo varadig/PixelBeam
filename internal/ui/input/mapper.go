@@ -2,6 +2,7 @@ package input
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 
 	"pixelbeam/internal/detect"
@@ -18,6 +19,24 @@ var names = [Count]string{"up", "down", "left", "right", "a", "b", "x", "y", "l"
 var gamepad = map[uint16]Button{
 	304: A, 305: B, 308: X, 307: Y, 310: L, 311: R, 315: Start, 314: Select,
 	544: Up, 545: Down, 546: Left, 547: Right,
+}
+
+// muOS 2601 passes the H700 kernel codes through; later versions translate them.
+// Measured on an RG35XX H, https://github.com/varadig/PixelBeam/issues/1
+var h700Raw = map[uint16]Button{
+	304: A, 305: B, 307: X, 306: Y, 308: L, 309: R, 311: Start, 310: Select,
+	544: Up, 545: Down, 546: Left, 547: Right,
+}
+
+// layoutFor corrects the profile's layout by what the devices report: only the
+// untranslated H700 pad has both BTN_C and BTN_Z.
+func layoutFor(name string, devices []detect.InputDevice) string {
+	for _, d := range devices {
+		if name == "muos-h700" && slices.Contains(d.Keys, 306) && slices.Contains(d.Keys, 309) {
+			return "muos-h700-raw"
+		}
+	}
+	return name
 }
 
 var keyboard = map[uint16]Button{
@@ -37,6 +56,8 @@ func Keymap(name string, custom map[string]int) (map[uint16]Button, error) {
 	switch name {
 	case "gamepi20", "muos-h700":
 		add(gamepad)
+	case "muos-h700-raw":
+		add(h700Raw)
 	case "keyboard":
 		add(keyboard)
 		add(gamepad)

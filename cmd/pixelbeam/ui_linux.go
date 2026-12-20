@@ -34,10 +34,6 @@ func runFramebuffer(p *platform.Platform, f flags) error {
 	if name == "auto" || name == "" {
 		name = p.Device.Input.Keymap
 	}
-	keys, err := input.Keymap(name, p.Config.CustomKeymap)
-	if err != nil {
-		return err
-	}
 	device := p.Device.Display.FB
 	if device == "" {
 		device = "/dev/fb0"
@@ -71,7 +67,7 @@ func runFramebuffer(p *platform.Platform, f flags) error {
 	display.Show(canvas.RGBA)
 	display.Refresh()
 
-	reader, err := input.Open(keys)
+	reader, err := input.Open(name, p.Config.CustomKeymap)
 	if err != nil {
 		return fail(err)
 	}
