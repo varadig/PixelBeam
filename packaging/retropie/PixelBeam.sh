@@ -4,4 +4,7 @@ if command -v fbcp >/dev/null && ! pgrep -x fbcp >/dev/null; then
     fbcp &
 fi
 mkdir -p "$HOME/.config/pixelbeam"
-/opt/pixelbeam/pixelbeam >"$HOME/.config/pixelbeam/pixelbeam.log" 2>&1
+# RetroPie-Setup keeps this script next to the binary; install.sh does not.
+BIN="$(dirname "$(readlink -f "$0")")/pixelbeam"
+[ -x "$BIN" ] || BIN=/opt/pixelbeam/pixelbeam
+"$BIN" >"$HOME/.config/pixelbeam/pixelbeam.log" 2>&1

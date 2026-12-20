@@ -25,6 +25,8 @@ text packaging/retropie/install.sh "$d/install.sh"
 text packaging/retropie/gamelist.py "$d/gamelist.py"
 cp packaging/art/cover.png "$d/"
 pack retropie-armv6
+# RetroPie-Setup downloads the latest release by a name without a version.
+cp "$d.tar.gz" "$OUT/pixelbeam-retropie-armv6.tar.gz"
 
 build muos-arm64 arm64 ""
 d="$OUT/pixelbeam-$V-muos-arm64"
@@ -34,4 +36,12 @@ text packaging/muos/install.sh "$d/install.sh"
 cp packaging/art/glyph.png packaging/art/box.png packaging/art/grid.png "$d/"
 pack muos-arm64
 
-(cd "$OUT" && sha256sum ./*.tar.gz >SHA256SUMS)
+app="$OUT/muxapp/PixelBeam"
+mkdir -p "$app/glyph" "$app/art"
+cp "$d/pixelbeam" "$d/mux_launch.ini" "$app/"
+cp "$d/launch.sh" "$app/mux_launch.sh"
+cp "$d/glyph.png" "$app/glyph/pixelbeam.png"
+cp "$d/box.png" "$d/grid.png" "$app/art/"
+"$GO" run ./tools/muxapp "$app" "$OUT/pixelbeam-$V-muos-arm64.muxapp"
+
+(cd "$OUT" && sha256sum ./*.tar.gz ./*.muxapp >SHA256SUMS)

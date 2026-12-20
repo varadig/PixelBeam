@@ -8,7 +8,21 @@ Tested on a GamePi20 (RetroPie 4.8.12) and an Anbernic (muOS 2606.0).
 
 ## Install
 
-Download the package for your device from [Releases](../../releases). You need SSH access to the device.
+### muOS
+
+Download `pixelbeam-<version>-muos-arm64.muxapp` from [Releases](../../releases), copy it to the `ARCHIVE` folder on the SD card, then install it with Applications → Archive Manager.
+
+### RetroPie
+
+Add PixelBeam to RetroPie-Setup once:
+
+```sh
+git clone https://github.com/varadig/PixelBeam.git ~/RetroPie-Setup/ext/pixelbeam
+```
+
+Then install it from RetroPie Setup → Manage packages → optional packages → pixelbeam, and restart EmulationStation. Updates and removal are in the same menu.
+
+### Over SSH
 
 | Device | Package | User |
 |---|---|---|
