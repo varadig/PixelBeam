@@ -270,7 +270,12 @@ func (s *savesScreen) transfer(a *App, pick func() []saves.Set) {
 func saveBar(c gfx.Canvas, y int, st core.SaveStatus) {
 	c.Fill(12, y, gfx.Width-24, 6, gfx.Selection)
 	c.Fill(12, y, int((gfx.Width-24)*st.Done/max(st.Total, 1)), 6, gfx.Accent)
-	c.Text(12, y+10, gfx.Width-24, 0, size(st.Done)+" / "+size(st.Total), gfx.Small, gfx.Foreground)
+	line := size(st.Done) + " / " + size(st.Total)
+	if st.Speed > 0 {
+		line += "  " + size(st.Speed) + "/s"
+	}
+	c.Text(12, y+10, gfx.Width-24, 0, line, gfx.Small, gfx.Foreground)
+	c.Text(12, y+25, gfx.Width-24, 0, st.Name, gfx.Small, gfx.Muted)
 }
 
 // saveStrip shows the copying above the footer on every other screen.
@@ -278,8 +283,17 @@ func (a *App) saveStrip(c gfx.Canvas, st core.SaveStatus) {
 	y := gfx.Height - footerH - stripH
 	c.Fill(0, y, gfx.Width, stripH, gfx.Panel)
 	c.Fill(0, y, int(gfx.Width*st.Done/max(st.Total, 1)), 2, gfx.Accent)
-	text := fmt.Sprintf("%s %d%%  (%s)", a.tr("saving"), st.Done*100/max(st.Total, 1), size(st.Total))
-	c.Text(6, y+4, gfx.Width-12, 0, text, gfx.Small, gfx.Foreground)
+	right := fmt.Sprintf("%d%%", st.Done*100/max(st.Total, 1))
+	if st.Speed > 0 {
+		right += "  " + size(st.Speed) + "/s"
+	}
+	w := c.TextWidth(right, gfx.Small)
+	c.Text(gfx.Width-6-w, y+4, w+2, 0, right, gfx.Small, gfx.Foreground)
+	name := st.Name
+	if name == "" {
+		name = a.tr("saving")
+	}
+	c.Text(6, y+4, gfx.Width-20-w, 0, name, gfx.Small, gfx.Foreground)
 }
 
 // announceSaves tells the receiver how the saves sent to it have arrived.

@@ -460,9 +460,15 @@ func (b *Box) Put(s Set, fetch func(File) (io.ReadCloser, error)) (changed bool,
 	}
 	have := b.current(r, listing{})
 	var in []incoming
+	var made []string
+	seen := map[string]bool{}
 	defer func() {
 		for _, f := range in {
 			os.Remove(f.part)
+		}
+		// A failed copy leaves no empty folders behind.
+		for _, dir := range slices.Backward(made) {
+			os.Remove(dir)
 		}
 	}()
 	// Two emulators of the sender may map to one file here: the newer wins.
@@ -476,9 +482,19 @@ func (b *Box) Put(s Set, fetch func(File) (io.ReadCloser, error)) (changed bool,
 		if err != nil {
 			return false, err
 		}
-		if slices.ContainsFunc(in, func(x incoming) bool { return x.dest == dest }) {
+		if seen[dest] {
 			continue
 		}
+		seen[dest] = true
+		if b.unchanged(have, dest, f) {
+			continue
+		}
+		var missing []string
+		for d := filepath.Dir(dest); !isDir(d) && d != filepath.Dir(d); d = filepath.Dir(d) {
+			missing = append(missing, d)
+		}
+		slices.Reverse(missing)
+		made = append(made, missing...)
 		if err := os.MkdirAll(filepath.Dir(dest), 0o755); err != nil {
 			return false, err
 		}
@@ -521,6 +537,47 @@ func (b *Box) Put(s Set, fetch func(File) (io.ReadCloser, error)) (changed bool,
 		}
 	}
 	return true, nil
+}
+
+// unchanged spares a server copying a file that has arrived before. A device
+// compares the contents instead, as what it replaces may differ only in them.
+func (b *Box) unchanged(have []located, dest string, f File) bool {
+	return b.apart && f.MTime > 0 && slices.ContainsFunc(have, func(h located) bool {
+		return h.path == dest && h.Size == f.Size && h.MTime == f.MTime
+	})
+}
+
+// Wanted returns the indexes of the files of s that Put would fetch, in the
+// order it asks for them.
+func (b *Box) Wanted(s Set) []int {
+	r := ref{s.Device, s.System, s.Name}
+	if !b.apart {
+		r.device = ""
+	}
+	have := b.current(r, listing{})
+	order := make([]int, len(s.Files))
+	for i := range order {
+		order[i] = i
+	}
+	slices.SortStableFunc(order, func(x, y int) int { return int(s.Files[y].MTime - s.Files[x].MTime) })
+	seen := map[string]bool{}
+	out := []int{}
+	for _, i := range order {
+		f := s.Files[i]
+		// What cannot be placed is asked for, so that Put reports why.
+		dest, err := b.dest(r, f, have)
+		if err == nil {
+			if seen[dest] {
+				continue
+			}
+			seen[dest] = true
+			if b.unchanged(have, dest, f) {
+				continue
+			}
+		}
+		out = append(out, i)
+	}
+	return out
 }
 
 func download(dest string, f File, fetch func(File) (io.ReadCloser, error)) error {

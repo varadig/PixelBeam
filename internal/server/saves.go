@@ -4,9 +4,12 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"io"
 	"mime"
+	"mime/multipart"
 	"net"
 	"net/http"
+	"strconv"
 
 	"pixelbeam/internal/saves"
 )
@@ -66,6 +69,91 @@ func (s *Server) handleSaveFile(w http.ResponseWriter, r *http.Request) {
 	http.ServeContent(w, r, "", content.MTime, content)
 }
 
+// SetPush carries one game of an accepted push; its files follow it.
+type SetPush struct {
+	ID    string    `json:"id"`
+	Name  string    `json:"name"`
+	Set   saves.Set `json:"set"`
+	Final bool      `json:"final,omitempty"` // the last one of the batch
+}
+
+// PushReply lists, per set, the files the receiver does not have yet.
+type PushReply struct {
+	Want [][]int `json:"want"`
+}
+
+// Pushing lets a sender upload its saves, which works where the receiver cannot
+// connect back to it, such as from behind a router.
+type Pushing interface {
+	Accept(ctx context.Context, ip string, o SaveOffer) (PushReply, error)
+	Take(ctx context.Context, ip string, p SetPush, fetch func(int) (io.ReadCloser, error)) (SaveResult, error)
+}
+
+func (s *Server) handleSavePush(w http.ResponseWriter, r *http.Request) {
+	kind, _, _ := mime.ParseMediaType(r.Header.Get("Content-Type"))
+	if kind != "application/json" {
+		http.Error(w, "want application/json", http.StatusUnsupportedMediaType)
+		return
+	}
+	var o SaveOffer
+	err := json.NewDecoder(http.MaxBytesReader(w, r.Body, maxSaveOffer)).Decode(&o)
+	if err != nil || len(o.Sets) == 0 {
+		http.Error(w, "bad offer", http.StatusBadRequest)
+		return
+	}
+	if s.Pushes == nil {
+		http.Error(w, "declined", http.StatusForbidden)
+		return
+	}
+	ip, _, _ := net.SplitHostPort(r.RemoteAddr)
+	res, err := s.Pushes.Accept(r.Context(), ip, o)
+	answer(w, res, err)
+}
+
+func (s *Server) handleSaveSet(w http.ResponseWriter, r *http.Request) {
+	// multipart/mixed cannot be sent across origins without being refused,
+	// unlike multipart/form-data.
+	kind, params, _ := mime.ParseMediaType(r.Header.Get("Content-Type"))
+	if kind != "multipart/mixed" {
+		http.Error(w, "want multipart/mixed", http.StatusUnsupportedMediaType)
+		return
+	}
+	body := multipart.NewReader(r.Body, params["boundary"])
+	var p SetPush
+	head, err := body.NextPart()
+	if err == nil {
+		err = json.NewDecoder(io.LimitReader(head, maxSaveOffer)).Decode(&p)
+	}
+	if err != nil || s.Pushes == nil {
+		http.Error(w, "bad save", http.StatusBadRequest)
+		return
+	}
+	ip, _, _ := net.SplitHostPort(r.RemoteAddr)
+	res, err := s.Pushes.Take(r.Context(), ip, p, func(i int) (io.ReadCloser, error) {
+		for {
+			part, err := body.NextPart()
+			if err != nil {
+				return nil, errors.New("the save did not arrive")
+			}
+			if part.FileName() == strconv.Itoa(i) {
+				return part, nil
+			}
+		}
+	})
+	answer(w, res, err)
+}
+
+func answer(w http.ResponseWriter, v any, err error) {
+	switch {
+	case errors.Is(err, ErrDeclined):
+		http.Error(w, "declined", http.StatusForbidden)
+	case err != nil:
+		http.Error(w, err.Error(), http.StatusBadGateway)
+	default:
+		reply(w, v)
+	}
+}
+
 // SaveHandler takes the offered saves and answers when they are written.
 type SaveHandler func(ctx context.Context, ip string, o SaveOffer) (SaveResult, error)
 
@@ -87,12 +175,5 @@ func (s *Server) handleSaveOffer(w http.ResponseWriter, r *http.Request) {
 	}
 	ip, _, _ := net.SplitHostPort(r.RemoteAddr)
 	res, err := s.OnSaves(r.Context(), ip, o)
-	switch {
-	case errors.Is(err, ErrDeclined):
-		http.Error(w, "declined", http.StatusForbidden)
-	case err != nil:
-		http.Error(w, err.Error(), http.StatusBadGateway)
-	default:
-		reply(w, res)
-	}
+	answer(w, res, err)
 }

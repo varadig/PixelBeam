@@ -68,18 +68,21 @@ type Core struct {
 	btListener net.Listener
 	btBefore   uint32
 
-	mu      sync.Mutex
-	trusted map[string]bool // senders accepted since the start
-	cfg     config.Config
-	local   []library.Game
-	roots   []string // downloads go here
-	shares  []library.Share
-	store   *string // nil: saves stay with the games
-	status  SaveStatus
-	copies  int // batches of saves being copied
-	reports []library.ShareReport
-	pin     string
-	ctx     context.Context
+	mu        sync.Mutex
+	trusted   map[string]bool // senders accepted since the start
+	cfg       config.Config
+	local     []library.Game
+	roots     []string // downloads go here
+	shares    []library.Share
+	store     *string // nil: saves stay with the games
+	status    SaveStatus
+	copyStart time.Time
+	copied    int64
+	pushed    map[string]server.SaveResult
+	copies    int // batches of saves being copied
+	reports   []library.ShareReport
+	pin       string
+	ctx       context.Context
 }
 
 // New scans the library and binds the HTTP port.
@@ -111,6 +114,7 @@ func New(p *platform.Platform, o Options) (*Core, error) {
 	c.server.OnOffer = c.onOffer
 	c.server.OnSaves, c.server.Saves = c.onSaves, c.saveBox
 	c.server.OnSaveSent = c.saveSent
+	c.server.Pushes = pushes{c}
 	if cfg.RequirePin {
 		if err := c.newPIN(); err != nil {
 			return nil, err

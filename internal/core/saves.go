@@ -24,8 +24,13 @@ import (
 	"pixelbeam/internal/transfer"
 )
 
-// Saves are small, but Bluetooth is slow and "all" may be many.
-const saveTime = 10 * time.Minute
+const (
+	// For receivers that fetch the saves themselves.
+	saveTime = 30 * time.Minute
+	// A copy this long without a byte is stuck.
+	saveIdle = 2 * time.Minute
+	tries    = 3
+)
 
 var errNoSaves = errors.New("the other device does not keep saves, or needs an update")
 
@@ -34,6 +39,8 @@ type SaveStatus struct {
 	Active      bool
 	Incoming    bool
 	Done, Total int64
+	Name        string // the game being copied
+	Speed       int64  // bytes per second
 	// Offered counts the finished batches another device sent; Last is the
 	// result of the newest one.
 	Offered int
@@ -43,7 +50,32 @@ type SaveStatus struct {
 func (c *Core) SaveStatus() SaveStatus {
 	c.mu.Lock()
 	defer c.mu.Unlock()
-	return c.status
+	st := c.status
+	if d := time.Since(c.copyStart).Seconds(); st.Active && d >= 1 {
+		st.Speed = int64(float64(c.copied) / d)
+	}
+	return st
+}
+
+func setSize(s saves.Set) (n int64) {
+	for _, f := range s.Files {
+		n += f.Size
+	}
+	return n
+}
+
+// copyingSet names the game being copied; the returned function counts it whole,
+// including what did not have to be copied.
+func (c *Core) copyingSet(s saves.Set) func() {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	c.status.Name = s.Name
+	before := c.status.Done
+	return func() {
+		c.mu.Lock()
+		defer c.mu.Unlock()
+		c.status.Done = min(max(c.status.Done, before+setSize(s)), c.status.Total)
+	}
 }
 
 // copying starts counting a batch; the returned function ends it.
@@ -51,7 +83,8 @@ func (c *Core) copying(incoming bool, sets []saves.Set) func() {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	if c.copies == 0 {
-		c.status.Done, c.status.Total = 0, 0
+		c.status.Done, c.status.Total, c.status.Name = 0, 0, ""
+		c.copyStart, c.copied = time.Now(), 0
 	}
 	c.copies++
 	c.status.Active, c.status.Incoming = true, incoming
@@ -73,6 +106,7 @@ func (c *Core) addSaveBytes(n int, incoming bool) {
 	defer c.mu.Unlock()
 	if c.status.Active && c.status.Incoming == incoming {
 		c.status.Done = min(c.status.Done+int64(n), c.status.Total)
+		c.copied += int64(n)
 	}
 }
 
@@ -180,14 +214,16 @@ func (c *Core) put(ctx context.Context, b *saves.Box, src transfer.Source, sets 
 	var res server.SaveResult
 	defer c.copying(true, sets)()
 	for _, s := range sets {
+		done := c.copyingSet(s)
 		changed, err := b.Put(s, func(f saves.File) (io.ReadCloser, error) {
 			q := url.Values{"device": {s.Device}, "system": {s.System}, "name": {s.Name}, "version": {s.Version}, "core": {f.Core}, "suffix": {f.Suffix}}
-			body, err := get(ctx, src, "/api/savefile?"+q.Encode())
+			body, err := getIdle(ctx, src, "/api/savefile?"+q.Encode())
 			if err != nil {
 				return nil, err
 			}
 			return countedBody{body, func(n int) { c.addSaveBytes(n, true) }}, nil
 		})
+		done()
 		switch {
 		case err != nil:
 			res.Failed = append(res.Failed, s.Name+": "+err.Error())
@@ -206,8 +242,6 @@ func (c *Core) FetchSaves(ctx context.Context, src transfer.Source, sets []saves
 	if b == nil {
 		return server.SaveResult{}, errors.New("saves are not kept here")
 	}
-	ctx, cancel := context.WithTimeout(ctx, saveTime)
-	defer cancel()
 	c.saving.Lock()
 	defer c.saving.Unlock()
 	return c.put(ctx, b, src, sets), nil
@@ -294,10 +328,13 @@ func (c *Core) onSaves(ctx context.Context, ip string, o server.SaveOffer) (serv
 
 // SendSaves offers our saves to a peer and waits until it has them.
 func (c *Core) SendSaves(ctx context.Context, peer discovery.Peer, pin string, sets []saves.Set) (server.SaveResult, error) {
-	var out server.SaveResult
+	defer c.copying(false, sets)()
+	out, err := c.pushSaves(ctx, peer, pin, sets)
+	if !errors.Is(err, errNoPush) {
+		return out, err
+	}
 	ctx, cancel := context.WithTimeout(ctx, answerTime+saveTime)
 	defer cancel()
-	defer c.copying(false, sets)()
 	port, _ := c.Ports()
 	body, err := json.Marshal(server.SaveOffer{ID: c.id, Name: c.Name(), Port: port, PIN: c.PIN(), Sets: sets})
 	if err != nil {

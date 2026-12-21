@@ -75,6 +75,8 @@ Menu → "Saves with games" (off by default) makes a downloaded or sent game bri
 
 A server can keep them too: set "Save backups" in its web interface. "Back up all saves" then uploads everything, apart for every device, and any device can download from there, older versions included.
 
+The sender uploads the saves itself, so sending works from behind a router too (both sides need 0.6.3 or newer). A server skips the files it already has.
+
 Save states depend on the emulator and often on the processor, so one made on another device may not load; in-game saves usually do. On muOS, a save from another kind of device goes to the emulator core the other games of that system use, else to the usual one.
 
 ## Server (NAS, single-board computer, Linux box)
