@@ -57,7 +57,7 @@ func TestRun(t *testing.T) {
 	if !strings.HasPrefix(out.String(), want) {
 		t.Fatal(out.String())
 	}
-	for _, line := range []string{`netplay_public_announce = "false"`, `netplay_nat_traversal = "false"`, `savestate_auto_save = "false"`, `log_to_file = "false"`, `core_info_savestate_bypass = "true"`} {
+	for _, line := range []string{`netplay_public_announce = "false"`, `netplay_nat_traversal = "false"`, `savestate_auto_save = "false"`, `log_to_file = "false"`, `core_info_savestate_bypass = "true"`, `netplay_input_latency_frames_min = "2"`, `netplay_input_latency_frames_range = "3"`} {
 		if !strings.Contains(out.String(), line) {
 			t.Fatal("missing", line)
 		}

@@ -92,6 +92,7 @@ Start PixelBeam on both. Choose the other device, then "Play together", a game a
 - Works for NES, Famicom Disk System, SNES, Mega Drive, Master System, PC Engine, Atari 2600, arcade and Neo Geo, with RetroArch, on muOS too (not with its own runtime).
 - Both devices need the same version of the core. Between a RetroPie device and a muOS device the Mega Drive cores (`genesis_plus_gx`, `picodrive`) match; the NES cores (`fceumm`, `nestopia`) did not, and RetroArch then drops the connection. PixelBeam says so when that happens, and the other core may work on other pairs of devices.
 - On a Linux PC it needs RetroArch from your distribution or of your own (not a Flatpak or Snap, which cannot read the ROM folder freely) and its cores, which PixelBeam looks for in `~/.config/retroarch/cores` (where RetroArch's core downloader puts them) and the system's `libretro` folders. If RetroArch is elsewhere, set `retroarch` to its folder or program in `~/.config/pixelbeam/config.json`.
+- Your own input is held back by 2 frames (about 33 ms) at least, and more when the connection needs it, so that the game does not stutter when a packet is late. If the game feels slow to react, lower it with `playDelay` in `config.json` (1 is the least; the default is 2); if it still stutters, raise it.
 - Your saves and save states are neither used nor changed.
 - RetroArch's port, 55435/tcp, must be free between the two devices. The game is not announced on the internet.
 

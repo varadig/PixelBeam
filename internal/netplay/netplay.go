@@ -19,6 +19,16 @@ import (
 // Port is RetroArch's default; the host listens on it.
 const Port = 55435
 
+// DefaultDelay is how many frames the own input is held back at least, so that
+// the other side's input has mostly arrived when it is needed. Without it every
+// late packet makes RetroArch go back and compute the frames again, which a
+// small device feels as a stutter. A frame is 17 ms; RetroArch adds more by
+// itself, up to delayRange frames, when the ping asks for it.
+const (
+	DefaultDelay = 2
+	delayRange   = 3
+)
+
 const coreName = "_libretro"
 
 // Systems without a second controller port, and those too heavy to replay
@@ -65,6 +75,7 @@ type Runtime struct {
 	Script string // shell script that starts RetroArch; empty: Exe is run directly
 	Wake   string // opens PixelBeam from the menu of the device; exit code 3: a game is running
 	Exe    string // RetroArch's program, where there is no shell to run a script
+	Delay  int    // frames of input delay at least; 0: DefaultDelay
 }
 
 // ErrBusy: the device is not at its menu, so PixelBeam cannot be opened.
@@ -141,7 +152,7 @@ type Session struct {
 // The user's own RetroArch settings announce a hosted game in the public lobby
 // and open a port on the router. The saves are kept apart because the guest gets
 // the host's memory, which must not replace the guest's save.
-func settings(dir string, toFile bool) string {
+func settings(dir string, toFile bool, delay int) string {
 	var b strings.Builder
 	for _, kv := range [][2]string{
 		{"netplay_public_announce", "false"},
@@ -151,6 +162,8 @@ func settings(dir string, toFile bool) string {
 		{"netplay_password", ""},
 		{"netplay_spectate_password", ""},
 		{"netplay_max_connections", "1"},
+		{"netplay_input_latency_frames_min", fmt.Sprint(delay)},
+		{"netplay_input_latency_frames_range", fmt.Sprint(delayRange)},
 		{"savestate_auto_load", "false"},
 		{"savestate_auto_save", "false"},
 		{"savefiles_in_content_dir", "false"},
@@ -238,7 +251,7 @@ func (r *Runtime) Run(s Session, log io.Writer) (Outcome, error) {
 	defer os.RemoveAll(dir)
 	native := r.Script == ""
 	cfg := filepath.Join(dir, "play.cfg")
-	if err := os.WriteFile(cfg, []byte(settings(dir, native)), 0o644); err != nil {
+	if err := os.WriteFile(cfg, []byte(settings(dir, native, cmp.Or(r.Delay, DefaultDelay))), 0o644); err != nil {
 		return Outcome{}, err
 	}
 	var cmd *exec.Cmd

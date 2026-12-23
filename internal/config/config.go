@@ -21,6 +21,7 @@ type Config struct {
 	Verify          bool              `json:"verify"`
 	SavesWithGames  bool              `json:"savesWithGames"`
 	Bluetooth       bool              `json:"bluetooth"`
+	PlayDelay       int               `json:"playDelay"`   // frames of input delay when playing together; 0: the default
 	RetroArch       string            `json:"retroarch"`   // folder of RetroArch, where it is not found by itself (Windows)
 	Background      bool              `json:"background"` // take invitations to play when the interface is closed
 	BluetoothPeers  []string          `json:"bluetoothPeers"` // found earlier
