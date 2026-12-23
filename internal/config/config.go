@@ -21,6 +21,8 @@ type Config struct {
 	Verify          bool              `json:"verify"`
 	SavesWithGames  bool              `json:"savesWithGames"`
 	Bluetooth       bool              `json:"bluetooth"`
+	RetroArch       string            `json:"retroarch"`   // folder of RetroArch, where it is not found by itself (Windows)
+	Background      bool              `json:"background"` // take invitations to play when the interface is closed
 	BluetoothPeers  []string          `json:"bluetoothPeers"` // found earlier
 	SavedPeers      []SavedPeer       `json:"savedPeers"`     // added by address
 	AcceptOffers    string            `json:"acceptOffers"`   // ask, always, never

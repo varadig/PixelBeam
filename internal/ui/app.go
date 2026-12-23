@@ -11,6 +11,7 @@ import (
 	"pixelbeam/internal/core"
 	"pixelbeam/internal/discovery"
 	"pixelbeam/internal/library"
+	"pixelbeam/internal/netplay"
 	"pixelbeam/internal/platform"
 	"pixelbeam/internal/saves"
 	"pixelbeam/internal/server"
@@ -38,6 +39,14 @@ type Backend interface {
 	RemoteSaves(ctx context.Context, src transfer.Source) ([]saves.Set, error)
 	FetchSaves(ctx context.Context, src transfer.Source, sets []saves.Set) (server.SaveResult, error)
 	SendSaves(ctx context.Context, peer discovery.Peer, pin string, sets []saves.Set) (server.SaveResult, error)
+	CanPlay(peer discovery.Peer) bool
+	PlayCores(ctx context.Context, src transfer.Source) ([]string, error)
+	Invite(ctx context.Context, src transfer.Source, g library.Game, core string) (netplay.Session, error)
+	WaitHost(ctx context.Context, s netplay.Session) error
+	Answer(ctx context.Context, inv core.Invitation, yes bool) error
+	Session(inv core.Invitation) (netplay.Session, error)
+	PendingInvite() (core.Invitation, bool)
+	CanBackground() bool
 	Retry(id int)
 	Cancel(id int)
 	CancelAll()
@@ -65,6 +74,8 @@ type App struct {
 	async   chan func()
 	asks    chan ask
 	offers  chan offer
+	invites chan core.Invitation
+	checked bool // the invitation left by the background service was looked for
 	seen    map[string]bool // finished transfers already announced
 	offered int             // batches of sent saves already announced
 	body    int             // height available to the screen
@@ -81,6 +92,7 @@ type App struct {
 	repeat     input.Repeater
 	now        time.Time
 	quit       bool
+	launch     *netplay.Session
 
 	ips        []string
 	polled     time.Time
@@ -100,7 +112,7 @@ type ask struct {
 }
 
 func New(ctx context.Context, b Backend) *App {
-	a := &App{backend: b, async: make(chan func(), 16), asks: make(chan ask), offers: make(chan offer), seen: map[string]bool{}, body: bodyH, dirty: true, ctx: ctx}
+	a := &App{backend: b, async: make(chan func(), 16), asks: make(chan ask), offers: make(chan offer), invites: make(chan core.Invitation, 1), seen: map[string]bool{}, body: bodyH, dirty: true, ctx: ctx}
 	a.stack = []screen{&peersScreen{}}
 	return a
 }
@@ -131,6 +143,8 @@ type offer struct {
 	answer chan bool
 	// withSaves: the saves of the games come along
 	withSaves bool
+	invite    *core.Invitation // instead of a transfer
+	cancel    context.CancelFunc
 	ctx       context.Context // done: nobody waits for the answer
 }
 
@@ -225,9 +239,20 @@ func (a *App) Update(held input.Held, now time.Time) bool {
 			a.push(&offerScreen{offer: q, asked: now})
 			a.dirty = true
 			continue
+		case inv := <-a.invites:
+			a.now = now
+			a.ask(inv)
+			a.dirty = true
+			continue
 		default:
 		}
 		break
+	}
+	if !a.checked && !now.Before(a.splashUntil) {
+		a.checked = true
+		if inv, ok := a.backend.PendingInvite(); ok {
+			a.ask(inv)
+		}
 	}
 	before := len(a.stack)
 	a.stack = slices.DeleteFunc(a.stack, func(s screen) bool {

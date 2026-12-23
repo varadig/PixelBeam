@@ -26,11 +26,11 @@ The same menu works on 64-bit Raspberry Pi and on x86/x64 PCs running RetroPie.
 
 ### Windows
 
-Unpack `pixelbeam-<version>-windows-amd64.zip` (or `-386` for 32-bit) and run `pixelbeam.exe`. Allow it on private networks when the firewall asks. ROMs are taken from `C:\RetroBat\roms`, else `%USERPROFILE%\PixelBeam\roms`, which is created on first start; to use another folder, set `romRoots` in `%APPDATA%\pixelbeam\config.json`.
+Unpack `pixelbeam-<version>-windows-amd64.zip` (or `-386` for 32-bit) and run `pixelbeam.exe`. Allow it on private networks when the firewall asks. ROMs are taken from `C:\RetroBat\roms`, else `%USERPROFILE%\PixelBeam\roms`, which is created on first start with a folder per system (`nes`, `snes`, `megadrive`, …): copy the games into the matching one (menu → "Create system folders" adds the ones that are missing later). To use another folder, set `romRoots` in `%APPDATA%\pixelbeam\config.json`; that folder is left as it is.
 
 ### Linux PC
 
-Unpack `pixelbeam-<version>-linux-amd64.tar.gz` (or `-386`) and run `./pixelbeam`, or `sh install.sh` to add it to the application menu. ROMs are taken from `~/PixelBeam/roms` (created on first start) or `/roms`; other folders go in `romRoots` in `~/.config/pixelbeam/config.json`.
+Unpack `pixelbeam-<version>-linux-amd64.tar.gz` (or `-386`) and run `./pixelbeam`, or `sh install.sh` to add it to the application menu. ROMs are taken from `~/PixelBeam/roms` (created on first start with a folder per system, such as `nes`, `snes` and `megadrive`: copy the games into the matching one; menu → "Create system folders" adds the ones that are missing later) or `/roms`; other folders go in `romRoots` in `~/.config/pixelbeam/config.json` and are left as they are.
 
 ### Batocera (x86/x64)
 
@@ -52,6 +52,8 @@ cd /tmp && tar -xzf pixelbeam-0.1.0-muos-arm64.tar.gz && sh pixelbeam-0.1.0-muos
 For RetroPie, do the same with the `pi` user and the `retropie-armv6` package, then restart EmulationStation.
 
 Start it from: RetroPie → Ports → PixelBeam; muOS → Applications → PixelBeam.
+
+On a Linux machine, `sh scripts/setup-linux.sh` installs git and Go, checks the project out (`-b <branch>`) and builds it, so that it can be built there too; `-n` only says what it would do.
 
 Build and deploy scripts are in `build/`: `.ps1` for Windows, `.sh` for macOS, for example `build\build-windows.ps1` or `sh build/deploy-muos.sh`. There is no native macOS build yet.
 
@@ -78,6 +80,28 @@ A server can keep them too: set "Save backups" in its web interface. "Back up al
 The sender uploads the saves itself, so sending works from behind a router too (both sides need 0.6.3 or newer). A server skips the files it already has.
 
 Save states depend on the emulator and often on the processor, so one made on another device may not load; in-game saves usually do. On muOS, a save from another kind of device goes to the emulator core the other games of that system use, else to the usual one.
+
+## Play together
+
+Two devices on the same Wi-Fi can play one two-player game together, each on its own screen. RetroPie, muOS, Windows and Linux PCs.
+
+Start PixelBeam on both. Choose the other device, then "Play together", a game and, if there is a choice, an emulator core. After the other side accepts, the game starts on both: the device that invited is player 1. PixelBeam returns when you quit the game.
+
+- Only games both devices have, in the same version, are listed: send the game first if it is missing.
+- On Windows it needs [RetroArch](https://www.retroarch.com/) and its cores, downloaded in RetroArch (Online Updater → Core Downloader): `PicoDrive` for the Mega Drive, `Snes9x 2010` for the SNES. PixelBeam finds RetroArch in the usual places (such as `C:\RetroArch-Win64`, `%APPDATA%\RetroArch`, Steam); if yours is elsewhere, set `retroarch` to its folder in `%APPDATA%\pixelbeam\config.json`. The cores must be of the same version as on the other device, which was the case for the Mega Drive and SNES cores between RetroPie and muOS, not for the NES ones.
+- Works for NES, Famicom Disk System, SNES, Mega Drive, Master System, PC Engine, Atari 2600, arcade and Neo Geo, with RetroArch, on muOS too (not with its own runtime).
+- Both devices need the same version of the core. Between a RetroPie device and a muOS device the Mega Drive cores (`genesis_plus_gx`, `picodrive`) match; the NES cores (`fceumm`, `nestopia`) did not, and RetroArch then drops the connection. PixelBeam says so when that happens, and the other core may work on other pairs of devices.
+- On a Linux PC it needs RetroArch from your distribution or of your own (not a Flatpak or Snap, which cannot read the ROM folder freely) and its cores, which PixelBeam looks for in `~/.config/retroarch/cores` (where RetroArch's core downloader puts them) and the system's `libretro` folders. If RetroArch is elsewhere, set `retroarch` to its folder or program in `~/.config/pixelbeam/config.json`.
+- Your saves and save states are neither used nor changed.
+- RetroArch's port, 55435/tcp, must be free between the two devices. The game is not announced on the internet.
+
+### In the background
+
+Menu → "Background service" (RetroPie and muOS, off by default) keeps a small service running when PixelBeam is closed, so that an invitation arrives anyway. When one comes while the device is at its menu, PixelBeam opens and asks; it never accepts by itself. While a game is running the invitation is refused and the other side is told the device is busy.
+
+The service steps aside whenever PixelBeam is open and starts again when you quit. It also starts with the device: on RetroPie through a line in `autostart.sh`, on muOS through a script in `MUOS/init`, which muOS only runs if "User Init" is on in its settings.
+
+Switching it off in the menu stops it for good. Over SSH, `pixelbeam --daemon-stop` stops it until the next time PixelBeam closes or the device starts. Its log is `daemon.log` in the data folder.
 
 ## Server (NAS, single-board computer, Linux box)
 
@@ -118,5 +142,5 @@ The interface is available in English and Hungarian (menu → Language).
 
 - Wrong buttons or other problems: menu → Debug. The button test (ends by itself) and "Send the log" show a QR code; scan it with a phone to file a public GitHub issue, already filled in. Check the text before you submit it.
 - The devices don't see each other: put both on the same Wi-Fi, turn off client isolation on the router, or add the other device by IP address.
-- Ports: 47800/udp (discovery), 47801/tcp (transfer).
+- Ports: 47800/udp (discovery), 47801/tcp (transfer), 55435/tcp (playing together).
 - Log file: RetroPie `~/.config/pixelbeam/pixelbeam.log`, muOS `MUOS/application/PixelBeam/data/pixelbeam.log`.

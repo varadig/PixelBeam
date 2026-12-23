@@ -24,6 +24,8 @@ if [ -d "$OLD" ]; then
 fi
 rm -f "$ART/box/RetroGameShare.png" "$ART/grid/RetroGameShare.png"
 
+# The service holds the binary and the ports.
+[ -x "$APP/pixelbeam" ] && { "$APP/pixelbeam" --daemon-stop || true; }
 cp pixelbeam "$APP/pixelbeam.new"
 mv "$APP/pixelbeam.new" "$APP/pixelbeam"
 cp launch.sh "$APP/mux_launch.sh"
@@ -32,3 +34,4 @@ chmod +x "$APP/pixelbeam" "$APP/mux_launch.sh"
 cp glyph.png "$APP/glyph/pixelbeam.png"
 cp box.png "$ART/box/PixelBeam.png"
 cp grid.png "$ART/grid/PixelBeam.png"
+"$APP/pixelbeam" --daemon-start || true

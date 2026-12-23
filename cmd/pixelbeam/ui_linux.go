@@ -26,7 +26,14 @@ const (
 
 func prepareUI(*flags) error { return nil }
 
-func runFramebuffer(p *platform.Platform, f flags) error {
+func runFramebuffer(p *platform.Platform, f flags) (err error) {
+	var app *ui.App
+	// Runs last, when the display and the ports are free.
+	defer func() {
+		if err == nil && app != nil {
+			err = play(playRuntime(p), app.Launch())
+		}
+	}()
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM, syscall.SIGHUP)
 	defer stop()
 
@@ -72,17 +79,20 @@ func runFramebuffer(p *platform.Platform, f flags) error {
 		return fail(err)
 	}
 	defer reader.Close()
-	app := ui.New(ctx, nil)
+	app = ui.New(ctx, nil)
 	app.Splash(started.Add(ui.SplashTime))
 	app.RawPresses, app.Version = reader.Presses, version
 	o := coreOptions(f)
 	o.Decide = app.Decide
 	o.Accept, o.AcceptSaves = app.Accept, app.AcceptSaves
+	o.Play, o.OnInvite = playRuntime(p), app.Invited
+	o.Background = func(on bool) error { return setBoot(p, on) }
 	c, err := core.New(p, o)
 	if err != nil {
 		return fail(err)
 	}
 	app.SetBackend(c)
+	showNotice(app)
 	failed := c.Start(ctx)
 	defer c.Close()
 	if f.peer != "" {

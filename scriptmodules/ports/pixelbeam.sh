@@ -25,6 +25,8 @@ function configure_pixelbeam() {
 
     local cover="$home/.emulationstation/downloaded_images/ports/PixelBeam.png"
     if [[ "$md_mode" == "remove" ]]; then
+        [[ -x "$md_inst/pixelbeam" ]] && sudo -u "$__user" "$md_inst/pixelbeam" --daemon-stop
+        sed -i "/# pixelbeam\$/d" "$configdir/all/autostart.sh"
         rm -f "$cover"
         return
     fi

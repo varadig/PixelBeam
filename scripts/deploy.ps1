@@ -20,14 +20,14 @@ $devices = @(
         Key = 'gamepi'; Name = 'GamePi20'; Target = "pi@$GamePiIP"; Arch = 'arm'; Arm = '6'
         Binary = 'dist/pixelbeam-armv6'
         Files = @{ 'launch.sh' = 'packaging/retropie/PixelBeam.sh'; 'install.sh' = 'packaging/retropie/install.sh'; 'gamelist.py' = 'packaging/retropie/gamelist.py'; 'cover.png' = 'packaging/art/cover.png' }
-        Uninstall = 'sudo rm -f /opt/pixelbeam/pixelbeam && rm -f "$HOME/RetroPie/roms/ports/PixelBeam.sh" "$HOME/.emulationstation/downloaded_images/ports/PixelBeam.png"'
+        Uninstall = 'if [ -x /opt/pixelbeam/pixelbeam ]; then /opt/pixelbeam/pixelbeam --daemon-stop; fi; sed -i "/# pixelbeam\$/d" /opt/retropie/configs/all/autostart.sh; sudo rm -f /opt/pixelbeam/pixelbeam && rm -f "$HOME/RetroPie/roms/ports/PixelBeam.sh" "$HOME/.emulationstation/downloaded_images/ports/PixelBeam.png"'
         After = 'Restart EmulationStation (Start -> Quit -> Restart EmulationStation), then: Ports -> PixelBeam.'
     }
     @{
         Key = 'anbernic'; Name = 'Anbernic'; Target = "root@$AnbernicIP"; Arch = 'arm64'; Arm = ''
         Binary = 'dist/pixelbeam-arm64'
         Files = @{ 'launch.sh' = 'packaging/muos/mux_launch.sh'; 'mux_launch.ini' = 'packaging/muos/mux_launch.ini'; 'install.sh' = 'packaging/muos/install.sh'; 'glyph.png' = 'packaging/art/glyph.png'; 'box.png' = 'packaging/art/box.png'; 'grid.png' = 'packaging/art/grid.png' }
-        Uninstall = "rm -f $muosDir/pixelbeam $muosDir/mux_launch.sh $muosDir/mux_launch.ini $muosDir/glyph/pixelbeam.png $muosArt/box/PixelBeam.png $muosArt/grid/PixelBeam.png"
+        Uninstall = "$muosDir/pixelbeam --daemon-stop; rm -f /mnt/mmc/MUOS/init/PixelBeam.sh $muosDir/pixelbeam $muosDir/mux_launch.sh $muosDir/mux_launch.ini $muosDir/glyph/pixelbeam.png $muosArt/box/PixelBeam.png $muosArt/grid/PixelBeam.png"
         After = 'Start it from: Applications -> PixelBeam.'
     }
 )

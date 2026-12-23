@@ -68,6 +68,7 @@ type Server struct {
 	OnOffer OfferHandler // set before serving
 	OnSaves SaveHandler
 	Pushes  Pushing
+	Play    Playing // nil: not here
 	// OnSaveSent counts the bytes of saves taken from us.
 	OnSaveSent func(n int)
 	Saves      func() *saves.Box
@@ -142,6 +143,9 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/file", s.guard(s.handleFile))
 	mux.HandleFunc("GET /api/hash", s.guard(s.handleHash))
 	mux.HandleFunc("POST /api/offer", s.guard(s.handleOffer))
+	mux.HandleFunc("GET /api/play", s.guard(s.handlePlayInfo))
+	mux.HandleFunc("POST /api/play", s.guard(s.handleInvite))
+	mux.HandleFunc("POST /api/play/answer", s.guard(s.handleAnswer))
 	mux.HandleFunc("GET /api/saves", s.guard(s.handleSaves))
 	mux.HandleFunc("GET /api/savefile", s.guard(s.handleSaveFile))
 	mux.HandleFunc("POST /api/saveoffer", s.guard(s.handleSaveOffer))

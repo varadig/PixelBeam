@@ -147,7 +147,7 @@ func via(p discovery.Peer) string {
 func (s *directionScreen) footer(a *App) string { return a.hints("hSelect", "hBack", "hQueue") }
 
 func (s *directionScreen) press(a *App, b input.Button) {
-	rows := s.rows()
+	rows := s.rows(a)
 	s.list.press(b, len(rows), pageRows, a.now)
 	switch b {
 	case input.B:
@@ -155,6 +155,10 @@ func (s *directionScreen) press(a *App, b input.Button) {
 	case input.A:
 		src := transfer.Source{URL: s.peer.URL()}
 		switch key := rows[s.list.sel]; key {
+		case "playTogether":
+			g := &systemsScreen{peer: s.peer, src: src, send: true, playing: true}
+			a.push(g)
+			g.load(a)
 		case "backupSaves":
 			g := &savesScreen{peer: s.peer, src: src, send: true}
 			g.transfer(a, a.backend.LocalSaves)
@@ -170,21 +174,27 @@ func (s *directionScreen) press(a *App, b input.Button) {
 	}
 }
 
-func (s *directionScreen) rows() []string {
+func (s *directionScreen) rows(a *App) []string {
 	rows := []string{"getFrom", "sendTo", "getSaves", "sendSaves"}
 	// The server's beacon names its device profile.
 	if s.peer.Device == "server" {
 		rows = slices.Insert(rows, 2, "backupSaves")
 	}
+	if a.backend.CanPlay(s.peer) {
+		rows = append(rows, "playTogether")
+	}
 	return rows
 }
 
 func (s *directionScreen) draw(a *App, c gfx.Canvas, now time.Time) bool {
-	rows := s.rows()
+	rows := s.rows(a)
 	return s.list.draw(c, bodyTop, a.body, len(rows), func(i int) row {
 		icon := gfx.Download
 		if rows[i] == "sendTo" || rows[i] == "sendSaves" || rows[i] == "backupSaves" {
 			icon = gfx.Upload
+		}
+		if rows[i] == "playTogether" {
+			icon = gfx.Device
 		}
 		return row{icon: icon, iconColor: gfx.Accent, text: a.tr(rows[i])}
 	}, now)
@@ -204,12 +214,14 @@ type systemsScreen struct {
 	loading bool
 	systems []systemCount
 	send    bool // list our games, to send them
+	playing bool // list the games both have, to play together
+	play    []string
 	theirs  map[string]bool
 	marked  marks // nil: not marking
 	cancel  context.CancelFunc
 }
 
-func (s *systemsScreen) canHold() bool { return s.marked == nil && !s.loading && len(s.systems) > 0 }
+func (s *systemsScreen) canHold() bool { return !s.playing && s.marked == nil && !s.loading && len(s.systems) > 0 }
 
 func (s *systemsScreen) hold(a *App) { s.marked = marks{s.systems[s.list.sel].id: true} }
 
@@ -221,7 +233,14 @@ func (s *systemsScreen) load(a *App) {
 	a.run(func() func() {
 		defer cancel()
 		games, err := a.backend.RemoteGames(ctx, src)
-		return func() { s.loaded(a, games, err) }
+		var play []string
+		if err == nil && s.playing {
+			play, err = a.backend.PlayCores(ctx, src)
+		}
+		return func() {
+			s.play = play
+			s.loaded(a, games, err)
+		}
 	})
 }
 
@@ -254,6 +273,10 @@ func (s *systemsScreen) loaded(a *App, games []library.Game, err error) {
 				s.theirs[core.Key(g)] = true
 			}
 			games = a.backend.Local()
+			if s.playing {
+				// The check marks of a transfer mean nothing here.
+				games, s.theirs = playable(games, s.theirs, s.play), map[string]bool{}
+			}
 		}
 		index := map[string]int{}
 		s.systems = nil
@@ -275,6 +298,9 @@ func (s *systemsScreen) header(a *App) string {
 	if s.marked != nil {
 		return fmt.Sprintf("%s: %d", a.tr("marked"), len(s.marked))
 	}
+	if s.playing {
+		return a.tr("playTogether") + ": " + s.peer.Name
+	}
 	if s.send {
 		return a.tr("sendTo") + ": " + s.peer.Name
 	}
@@ -285,6 +311,8 @@ func (s *systemsScreen) footer(a *App) string {
 	switch {
 	case s.loading:
 		return a.hints("hCancel")
+	case s.playing:
+		return a.hints("hSelect", "hBack")
 	case s.marked == nil:
 		return a.hints("hSelect", "hHold", "hBack", "hQueue")
 	case s.send:
@@ -340,17 +368,23 @@ func (s *systemsScreen) press(a *App, b input.Button) {
 		}
 		a.pop()
 	case b == input.A && s.list.sel < len(s.systems):
-		a.push(&gamesScreen{peer: s.peer, src: s.src, send: s.send, theirs: s.theirs, system: s.systems[s.list.sel], offered: map[string]bool{}})
+		a.push(&gamesScreen{peer: s.peer, src: s.src, send: s.send, theirs: s.theirs, play: s.play, system: s.systems[s.list.sel], offered: map[string]bool{}})
 	}
 }
 
 func (s *systemsScreen) draw(a *App, c gfx.Canvas, now time.Time) bool {
 	if s.loading || len(s.systems) == 0 {
 		key := "empty"
+		if s.playing {
+			key = "playNone"
+			if len(s.play) == 0 {
+				key = "playNoCores"
+			}
+		}
 		if s.loading {
 			key = "loading"
 		}
-		c.Text(12, 50, gfx.Width-24, 0, a.tr(key), gfx.Regular, gfx.Muted)
+		paragraph(c, 12, 50, gfx.Width-24, a.tr(key), gfx.Regular)
 		return false
 	}
 	return s.list.draw(c, bodyTop, a.body, len(s.systems), func(i int) row {
@@ -374,6 +408,7 @@ type gamesScreen struct {
 	send    bool
 	theirs  map[string]bool // what the peer has, when sending
 	offered map[string]bool
+	play    []string // cores both have, when choosing a game to play
 
 	dir    string // the subfolder shown, "" for the system folder
 	marked marks  // nil: not marking; shared with the subfolders opened while marking
@@ -417,7 +452,7 @@ func (s *gamesScreen) toggle(games []library.Game) {
 }
 
 func (s *gamesScreen) canHold() bool {
-	return s.marked == nil && s.list.sel < len(s.entries) && !s.entries[s.list.sel].up
+	return s.play == nil && s.marked == nil && s.list.sel < len(s.entries) && !s.entries[s.list.sel].up
 }
 
 func (s *gamesScreen) hold(a *App) {
@@ -470,6 +505,9 @@ func (s *gamesScreen) footer(a *App) string {
 	if s.send {
 		do, marked = "hSend", "hSendMarked"
 	}
+	if s.play != nil {
+		return a.hints("hPlay", "hBack", "hFilter")
+	}
 	if s.marked == nil {
 		return a.hints(do, "hHold", "hBack", "hFilter")
 	}
@@ -505,6 +543,8 @@ func (s *gamesScreen) press(a *App, b input.Button) {
 		case e == nil:
 		case e.folder != "":
 			s.open(a, e.folder)
+		case s.play != nil:
+			a.invite(s, e.game)
 		case there[core.Key(e.game)]:
 			key := "owned"
 			if s.send {
@@ -743,7 +783,12 @@ type offerScreen struct {
 	asked time.Time
 }
 
-func (s *offerScreen) header(a *App) string { return a.tr("incoming") }
+func (s *offerScreen) header(a *App) string {
+	if s.offer.invite != nil {
+		return a.tr("playTogether")
+	}
+	return a.tr("incoming")
+}
 
 func (s *offerScreen) footer(a *App) string { return a.hints("hSelect", "hBack") }
 
@@ -753,11 +798,29 @@ func (s *offerScreen) press(a *App, b input.Button) {
 	if (b != input.A && b != input.B) || a.now.Sub(s.asked) < 500*time.Millisecond {
 		return
 	}
-	s.offer.answer <- b == input.A && s.list.sel == 0
+	yes := b == input.A && s.list.sel == 0
+	if inv := s.offer.invite; inv != nil {
+		if yes && a.transferring() {
+			a.notify(a.tr("playBusy"))
+			return
+		}
+		s.offer.cancel()
+		a.stack = slices.DeleteFunc(a.stack, func(x screen) bool { return x == screen(s) })
+		if yes {
+			a.join(*inv)
+		} else {
+			go a.backend.Answer(a.ctx, *inv, false)
+		}
+		return
+	}
+	s.offer.answer <- yes
 	a.stack = slices.DeleteFunc(a.stack, func(x screen) bool { return x == screen(s) })
 }
 
 func (s *offerScreen) draw(a *App, c gfx.Canvas, now time.Time) bool {
+	if s.offer.invite != nil {
+		return s.drawPlay(a, c, now)
+	}
 	title, system, total, n := "", "", int64(0), 0
 	if sets := s.offer.saves; len(sets) > 0 {
 		title, system, total, n = sets[0].Name, sets[0].System, saveSize(sets[0]), len(sets)-1
@@ -780,14 +843,18 @@ func (s *offerScreen) draw(a *App, c gfx.Canvas, now time.Time) bool {
 	if s.offer.withSaves {
 		c.Text(12, 80, gfx.Width-24, 0, a.tr("withSavesOffer"), gfx.Small, gfx.Accent)
 	}
-	scrolls := s.list.draw(c, 92, 2*rowH, 2, func(i int) row {
+	scrolls := s.drawAnswers(a, c, now)
+	paragraph(c, 12, 138, gfx.Width-24, a.tr("trustNote"), gfx.Small)
+	return scrolls
+}
+
+func (s *offerScreen) drawAnswers(a *App, c gfx.Canvas, now time.Time) bool {
+	return s.list.draw(c, 92, 2*rowH, 2, func(i int) row {
 		if i == 0 {
 			return row{text: a.tr("accept")}
 		}
 		return row{text: a.tr("decline")}
 	}, now)
-	paragraph(c, 12, 138, gfx.Width-24, a.tr("trustNote"), gfx.Small)
-	return scrolls
 }
 
 // ---- conflict
@@ -835,14 +902,18 @@ func (s *confirmScreen) draw(a *App, c gfx.Canvas, now time.Time) bool {
 
 type menuScreen struct{ list list }
 
-var menuItems = []string{"name", "pinMode", "offers", "withSaves", "verify", "language", "rescan", "addIP", "info", "debug", "quit"}
+var menuItems = []string{"name", "pinMode", "background", "offers", "withSaves", "verify", "language", "rescan", "addIP", "info", "debug", "quit"}
 
 func (a *App) menu() []string {
 	items := slices.Clone(menuItems)
+	if !a.backend.CanBackground() {
+		items = slices.DeleteFunc(items, func(s string) bool { return s == "background" })
+	}
 	if a.backend.HasBluetooth() {
 		items = slices.Insert(items, slices.Index(items, "rescan"), "bluetooth")
 	}
 	if a.OpenFolder != nil && len(a.backend.Info().RomRoots) > 0 {
+		items = slices.Insert(items, 0, "makeFolders")
 		items = slices.Insert(items, 0, "openFolder")
 	}
 	return items
@@ -876,12 +947,28 @@ func (s *menuScreen) press(a *App, b input.Button) {
 	switch items[s.list.sel] {
 	case "openFolder":
 		a.openFolder(a.backend.Info().RomRoots[0])
+	case "makeFolders":
+		p := a.backend.Info()
+		n, err := library.AddFolders(p.RomRoots[0], p.OS.SystemFolders)
+		switch {
+		case err != nil:
+			a.push(&errorScreen{err.Error()})
+		case n == 0:
+			a.notify(a.tr("foldersAll"))
+		default:
+			a.notify(fmt.Sprintf("%s: %d", a.tr("foldersMade"), n))
+		}
 	case "name":
 		a.push(newEditor(a.tr("name"), nameAlphabet, a.backend.Name(), func(v string) {
 			a.save(func(c *config.Config) { c.DeviceName = v })
 		}))
 	case "pinMode":
 		a.save(func(c *config.Config) { c.RequirePin = !c.RequirePin })
+	case "background":
+		a.save(func(c *config.Config) { c.Background = !c.Background })
+		if a.backend.Config().Background {
+			a.notify(a.tr("backgroundOn"))
+		}
 	case "offers":
 		a.save(func(c *config.Config) {
 			next := map[string]string{"ask": "always", "always": "never", "never": "ask"}[c.AcceptOffers]
@@ -944,6 +1031,8 @@ func (s *menuScreen) draw(a *App, c gfx.Canvas, now time.Time) bool {
 			if pin := a.backend.PIN(); pin != "" {
 				r.right = "PIN: " + pin
 			}
+		case "background":
+			r.right = onOff(cfg.Background)
 		case "offers":
 			r.right = a.tr("offers_" + cfg.AcceptOffers)
 		case "withSaves":

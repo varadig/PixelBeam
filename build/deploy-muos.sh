@@ -10,7 +10,7 @@ target="root@${1:-muos.local}"
 if [ -n "$remove" ]; then
     d=/mnt/mmc/MUOS/application/PixelBeam
     art=/mnt/mmc/MUOS/info/catalogue/Application
-    ssh -t "$target" "rm -f $d/pixelbeam $d/mux_launch.sh $d/mux_launch.ini $d/glyph/pixelbeam.png $art/box/PixelBeam.png $art/grid/PixelBeam.png"
+    ssh -t "$target" "$d/pixelbeam --daemon-stop; rm -f /mnt/mmc/MUOS/init/PixelBeam.sh $d/pixelbeam $d/mux_launch.sh $d/mux_launch.ini $d/glyph/pixelbeam.png $art/box/PixelBeam.png $art/grid/PixelBeam.png"
     exit
 fi
 

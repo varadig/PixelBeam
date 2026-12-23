@@ -25,6 +25,7 @@ type flags struct {
 	inputTest, fullscreen                      bool
 	peer, get, pin, gameID, bluetooth          string
 	detect, scan, json                         bool
+	daemon, daemonStart, daemonStop            bool
 	os, device, facts, platform, roms, dataDir string
 }
 
@@ -39,6 +40,9 @@ func main() {
 	flag.StringVar(&f.platform, "platform", "", `"sim": simulator profile`)
 	flag.StringVar(&f.roms, "roms", "", "ROM root(s)")
 	flag.StringVar(&f.dataDir, "data", "", "data directory (config.json, profiles/)")
+	flag.BoolVar(&f.daemon, "daemon", false, "run the background service, which takes invitations to play")
+	flag.BoolVar(&f.daemonStart, "daemon-start", false, "start the background service, if it is switched on")
+	flag.BoolVar(&f.daemonStop, "daemon-stop", false, "stop the background service")
 	flag.BoolVar(&f.serve, "serve", false, "share and discover without the interface")
 	flag.IntVar(&f.httpPort, "port", 0, "HTTP port (default: config.json)")
 	flag.IntVar(&f.discoveryPort, "discovery-port", 0, "discovery UDP port (default: config.json)")
@@ -65,7 +69,7 @@ func run(f flags, w io.Writer) error {
 	if f.inputTest {
 		return detect.InputTest(w, 30*time.Second)
 	}
-	gui := !f.detect && !f.scan && !f.serve && f.get == ""
+	gui := !f.detect && !f.scan && !f.serve && f.get == "" && !f.daemon && !f.daemonStart && !f.daemonStop
 	if gui {
 		if err := prepareUI(&f); err != nil {
 			return err
@@ -88,8 +92,31 @@ func run(f flags, w io.Writer) error {
 	if f.scan {
 		return scan(w, p, f.json)
 	}
+	switch {
+	case f.daemonStop:
+		if stopDaemon(p.DataDir) {
+			fmt.Fprintln(w, "stopped; it starts again with the device, or when PixelBeam closes, unless you switch it off in the menu")
+		} else {
+			fmt.Fprintln(w, "not running")
+		}
+		return nil
+	case f.daemonStart:
+		return startDaemon(p, f)
+	case f.daemon:
+		return runDaemon(w, p, f)
+	}
 	if gui {
-		return runUI(p, f)
+		// The service holds the ports the interface needs.
+		stopDaemon(p.DataDir)
+		err := runUI(p, f)
+		// The menu may have switched the service on or off meanwhile.
+		if cfg, _, e := config.Load(p.DataDir); e == nil {
+			p.Config.Background = cfg.Background
+		}
+		if e := startDaemon(p, f); e != nil {
+			fmt.Fprintln(os.Stderr, "background service:", e)
+		}
+		return err
 	}
 	if f.get != "" {
 		return get(w, p, f)

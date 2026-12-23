@@ -26,6 +26,7 @@ import (
 	"pixelbeam/internal/discovery"
 	"pixelbeam/internal/disk"
 	"pixelbeam/internal/library"
+	"pixelbeam/internal/netplay"
 	"pixelbeam/internal/platform"
 	"pixelbeam/internal/saves"
 	"pixelbeam/internal/server"
@@ -48,6 +49,13 @@ type Options struct {
 	Accept func(ctx context.Context, from string, games []library.Game, withSaves bool) bool
 	// AcceptSaves is the same for saves, which replace ours.
 	AcceptSaves func(ctx context.Context, from string, sets []saves.Set) bool
+	// Play is nil where playing together is not possible.
+	Play *netplay.Runtime
+	// OnInvite is told of an invitation to play. It returns once the user is
+	// being asked, and server.ErrBusy if that is not possible now.
+	OnInvite func(Invitation) error
+	// Background is called when the background service is switched.
+	Background func(on bool) error
 }
 
 type Core struct {
@@ -70,6 +78,7 @@ type Core struct {
 
 	mu        sync.Mutex
 	trusted   map[string]bool // senders accepted since the start
+	waits     map[string]chan bool // invitations sent, by token
 	cfg       config.Config
 	local     []library.Game
 	roots     []string // downloads go here
@@ -94,7 +103,7 @@ func New(p *platform.Platform, o Options) (*Core, error) {
 	if o.DiscoveryPort != 0 {
 		cfg.DiscoveryPort = o.DiscoveryPort
 	}
-	c := &Core{Platform: p, cfg: cfg, o: o, ctx: context.Background(), trusted: map[string]bool{}, roots: p.RomRoots}
+	c := &Core{Platform: p, cfg: cfg, o: o, ctx: context.Background(), trusted: map[string]bool{}, waits: map[string]chan bool{}, roots: p.RomRoots}
 	var err error
 	if c.id, err = deviceID(p.DataDir); err != nil {
 		return nil, err
@@ -115,6 +124,9 @@ func New(p *platform.Platform, o Options) (*Core, error) {
 	c.server.OnSaves, c.server.Saves = c.onSaves, c.saveBox
 	c.server.OnSaveSent = c.saveSent
 	c.server.Pushes = pushes{c}
+	if o.Play != nil {
+		c.server.Play = playing{c}
+	}
 	if cfg.RequirePin {
 		if err := c.newPIN(); err != nil {
 			return nil, err
@@ -312,7 +324,7 @@ func (c *Core) Config() config.Config {
 // SetConfig changes and saves the settings. The ports apply after a restart.
 func (c *Core) SetConfig(change func(*config.Config)) error {
 	c.mu.Lock()
-	before := c.cfg.RequirePin
+	before, background := c.cfg.RequirePin, c.cfg.Background
 	change(&c.cfg)
 	cfg := c.cfg
 	c.mu.Unlock()
@@ -333,7 +345,13 @@ func (c *Core) SetConfig(change func(*config.Config)) error {
 	if c.o.DiscoveryPort != 0 {
 		cfg.DiscoveryPort = c.Platform.Config.DiscoveryPort
 	}
-	return config.Save(c.Platform.DataDir, cfg)
+	if err := config.Save(c.Platform.DataDir, cfg); err != nil {
+		return err
+	}
+	if cfg.Background != background && c.o.Background != nil {
+		return c.o.Background(cfg.Background)
+	}
+	return nil
 }
 
 func (c *Core) Name() string {

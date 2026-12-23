@@ -8,7 +8,7 @@ remove=
 if [ "${1:-}" = --remove ]; then remove=1; shift; fi
 target="pi@${1:-gamepi20.local}"
 if [ -n "$remove" ]; then
-    ssh -t "$target" 'sudo rm -f /opt/pixelbeam/pixelbeam && rm -f "$HOME/RetroPie/roms/ports/PixelBeam.sh" "$HOME/.emulationstation/downloaded_images/ports/PixelBeam.png"'
+    ssh -t "$target" 'if [ -x /opt/pixelbeam/pixelbeam ]; then /opt/pixelbeam/pixelbeam --daemon-stop; fi; sed -i "/# pixelbeam\$/d" /opt/retropie/configs/all/autostart.sh; sudo rm -f /opt/pixelbeam/pixelbeam && rm -f "$HOME/RetroPie/roms/ports/PixelBeam.sh" "$HOME/.emulationstation/downloaded_images/ports/PixelBeam.png"'
     exit
 fi
 

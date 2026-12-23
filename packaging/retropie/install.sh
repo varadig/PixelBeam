@@ -20,7 +20,10 @@ sudo rm -f /opt/retrogameshare/rgs
 [ -d /opt/retrogameshare ] && { sudo rmdir /opt/retrogameshare 2>/dev/null || true; }
 rm -f "$HOME/RetroPie/roms/ports/RetroGameShare.sh" "$HOME/.emulationstation/downloaded_images/ports/RetroGameShare.png"
 
+# The service holds the binary and the ports.
+if [ -x /opt/pixelbeam/pixelbeam ]; then /opt/pixelbeam/pixelbeam --daemon-stop || true; fi
 sudo install -D -m 755 pixelbeam /opt/pixelbeam/pixelbeam
 install -m 755 launch.sh "$HOME/RetroPie/roms/ports/PixelBeam.sh"
 install -D -m 644 cover.png "$HOME/.emulationstation/downloaded_images/ports/PixelBeam.png"
 python3 gamelist.py || echo "The cover could not be added to the game list; the program itself is installed."
+/opt/pixelbeam/pixelbeam --daemon-start || true
