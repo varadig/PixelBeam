@@ -4,6 +4,8 @@
 
 Share ROMs between retro handhelds and PCs over your local network. Without a network, the handhelds can also [share over Bluetooth](#without-a-network-bluetooth), which is much slower and best for small ROMs.
 
+<p align="center"><img src="packaging/art/demo.gif" alt="Picking a device and downloading a game with PixelBeam" width="640"></p>
+
 Tested on a GamePi20 (RetroPie 4.8.12) and an Anbernic (muOS 2606.0). The x86/x64 and 64-bit RetroPie packages are not yet tested on real installations.
 
 ## Install
